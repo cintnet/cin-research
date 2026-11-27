@@ -1,4 +1,4 @@
-\begin{thebibliography}{36}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -25,6 +25,24 @@ Yochai Benkler.
   2002.
 \newblock \doi{10.2307/1562247}.
 
+\bibitem[Bostrom(2019)]{bostrom2019vulnerable}
+Nick Bostrom.
+\newblock The vulnerable world hypothesis.
+\newblock \emph{Global Policy}, 10\penalty0 (4):\penalty0 455--476, 2019.
+\newblock \doi{10.1111/1758-5899.12718}.
+
+\bibitem[Brin(1998)]{brin1998transparent}
+David Brin.
+\newblock \emph{The Transparent Society: Will Technology Force Us to Choose
+  Between Privacy and Freedom?}
+\newblock Addison-Wesley, Reading, MA, 1998.
+
+\bibitem[Clark and Chalmers(1998)]{clark1998extended}
+Andy Clark and David~J. Chalmers.
+\newblock The extended mind.
+\newblock \emph{Analysis}, 58\penalty0 (1):\penalty0 7--19, 1998.
+\newblock \doi{10.1093/analys/58.1.7}.
+
 \bibitem[Coase(1937)]{coase1937firm}
 Ronald~H. Coase.
 \newblock The nature of the firm.
@@ -38,6 +56,16 @@ Edward~L. Deci, Richard Koestner, and Richard~M. Ryan.
 \newblock \emph{Psychological Bulletin}, 125\penalty0 (6):\penalty0 627--668,
   1999.
 \newblock \doi{10.1037/0033-2909.125.6.627}.
+
+\bibitem[Dell'Acqua et~al.(2023)Dell'Acqua, McFowland~III, Mollick,
+  Lifshitz-Assaf, Kellogg, Rajendran, Krayer, Candelon, and
+  Lakhani]{dellacqua2023jagged}
+Fabrizio Dell'Acqua, Edward McFowland~III, Ethan~R. Mollick, Hila
+  Lifshitz-Assaf, Katherine Kellogg, Saran Rajendran, Lisa Krayer, Fran\c{c}ois
+  Candelon, and Karim~R. Lakhani.
+\newblock Navigating the jagged technological frontier: Field experimental
+  evidence of the effects of {AI} on knowledge worker productivity and quality.
+\newblock Working Paper 24-013, Harvard Business School, 2023.
 
 \bibitem[Dennis and Van~Horn(1966)]{dennis1966programming}
 Jack~B. Dennis and Earl~C. Van~Horn.
@@ -72,11 +100,6 @@ Kevin Fu and Wenyuan Xu.
   2018.
 \newblock \doi{10.1145/3176402}.
 
-\bibitem[Graeber(2011)]{graeber2011debt}
-David Graeber.
-\newblock \emph{Debt: The First 5,000 Years}.
-\newblock Melville House, Brooklyn, NY, 2011.
-
 \bibitem[Hayek(1945)]{hayek1945knowledge}
 Friedrich~A. Hayek.
 \newblock The use of knowledge in society.
@@ -103,12 +126,6 @@ George Iosifidis, Yanick Charette, Edoardo~M. Airoldi, Giuseppe Littera,
 \newblock \emph{Nature Human Behaviour}, 2:\penalty0 822--829, 2018.
 \newblock \doi{10.1038/s41562-018-0450-0}.
 
-\bibitem[Jayadev and Mason(2018)]{jayadev2018mmt}
-Arjun Jayadev and J.~W. Mason.
-\newblock Mainstream macroeconomics and {Modern Monetary Theory}: What really
-  divides them?
-\newblock Working Paper~6, Institute for New Economic Thinking, 2018.
-
 \bibitem[Keynes(1933)]{keynes1933monetary}
 John~Maynard Keynes.
 \newblock A monetary theory of production.
@@ -116,11 +133,6 @@ John~Maynard Keynes.
   Zukunft der Konjunkturforschung: Festschrift f{\"u}r Arthur Spiethoff}, pages
   123--125. Duncker \& Humblot (reprinted in Collected Writings, Vol.~XIII,
   1973, pp.~408--411), 1933.
-
-\bibitem[Keynes(1936)]{keynes1936general}
-John~Maynard Keynes.
-\newblock \emph{The General Theory of Employment, Interest, and Money}.
-\newblock Macmillan, London, 1936.
 
 \bibitem[Kleppmann et~al.(2019)Kleppmann, Wiggins, van Hardenberg, and
   McGranaghan]{kleppmann2019local}
@@ -138,12 +150,19 @@ Narayana~R. Kocherlakota.
   232--251, 1998.
 \newblock \doi{10.1006/jeth.1997.2357}.
 
-\bibitem[Mason and Jayadev(2014)]{mason2014fisher}
-J.~W. Mason and Arjun Jayadev.
-\newblock ``{Fisher} dynamics'' in {US} household debt, 1929--2011.
-\newblock \emph{American Economic Journal: Macroeconomics}, 6\penalty0
-  (3):\penalty0 214--234, 2014.
-\newblock \doi{10.1257/mac.6.3.214}.
+\bibitem[Lamport et~al.(1982)Lamport, Shostak, and Pease]{lamport1982byzantine}
+Leslie Lamport, Robert Shostak, and Marshall Pease.
+\newblock The {Byzantine} generals problem.
+\newblock \emph{ACM Transactions on Programming Languages and Systems},
+  4\penalty0 (3):\penalty0 382--401, 1982.
+\newblock \doi{10.1145/357172.357176}.
+
+\bibitem[Levin(2019)]{levin2019computational}
+Michael Levin.
+\newblock The computational boundary of a ``self'': Developmental
+  bioelectricity drives multicellularity and scale-free cognition.
+\newblock \emph{Frontiers in Psychology}, 10:\penalty0 2688, 2019.
+\newblock \doi{10.3389/fpsyg.2019.02688}.
 
 \bibitem[Mason and Jayadev(2026)]{mason2026against}
 J.~W. Mason and Arjun Jayadev.
@@ -151,12 +170,6 @@ J.~W. Mason and Arjun Jayadev.
 \newblock University of Chicago Press, Chicago, 2026.
 \newblock URL
   \url{https://press.uchicago.edu/ucp/books/book/chicago/A/bo265118979.html}.
-
-\bibitem[Medina(2011)]{medina2011cybernetic}
-Eden Medina.
-\newblock \emph{Cybernetic Revolutionaries: Technology and Politics in
-  {Allende}'s {Chile}}.
-\newblock MIT Press, Cambridge, MA, 2011.
 
 \bibitem[Meidner(1978)]{meidner1978funds}
 Rudolf Meidner.
@@ -175,13 +188,6 @@ A.~Mitchell-Innes.
 \newblock What is money?
 \newblock \emph{The Banking Law Journal}, 30\penalty0 (5):\penalty0 377--408,
   1913.
-
-\bibitem[Neurath(2004)]{neurath2004economic}
-Otto Neurath.
-\newblock \emph{Economic Writings: Selections 1904--1945}.
-\newblock Kluwer Academic Publishers, 2004.
-\newblock Edited by Thomas E. Uebel and Robert S. Cohen; includes ``Through War
-  Economy to Economy in Kind'' (1919).
 
 \bibitem[Ostrom(1990)]{ostrom1990governing}
 Elinor Ostrom.
@@ -203,18 +209,6 @@ Eduardo Perez-Richet and Vasiliki Skreta.
 \newblock \emph{Econometrica}, 90\penalty0 (3):\penalty0 1109--1142, 2022.
 \newblock \doi{10.3982/ECTA16346}.
 
-\bibitem[Polanyi(1944)]{polanyi1944great}
-Karl Polanyi.
-\newblock \emph{The Great Transformation: The Political and Economic Origins of
-  Our Time}.
-\newblock Farrar \& Rinehart, 1944.
-
-\bibitem[Saros(2014)]{saros2014information}
-Daniel~E. Saros.
-\newblock \emph{Information Technology and Socialist Construction: The End of
-  Capital and the Transition to Socialism}.
-\newblock Routledge, London, 2014.
-
 \bibitem[Stodder(2009)]{stodder2009wir}
 James Stodder.
 \newblock Complementary credit networks and macroeconomic stability:
@@ -227,18 +221,5 @@ James Stodder.
 Marilyn Strathern.
 \newblock `{I}mproving ratings': Audit in the {British} university system.
 \newblock \emph{European Review}, 5\penalty0 (3):\penalty0 305--321, 1997.
-
-\bibitem[von Mises(1920)]{mises1920calculation}
-Ludwig von Mises.
-\newblock Die {Wirtschaftsrechnung} im sozialistischen {Gemeinwesen} ({Economic
-  Calculation in the Socialist Commonwealth}).
-\newblock \emph{Archiv f{\"u}r Sozialwissenschaft und Sozialpolitik},
-  47\penalty0 (1):\penalty0 86--121, 1920.
-
-\bibitem[Zuboff(2019)]{zuboff2019surveillance}
-Shoshana Zuboff.
-\newblock \emph{The Age of Surveillance Capitalism: The Fight for a Human
-  Future at the New Frontier of Power}.
-\newblock PublicAffairs, 2019.
 
 \end{thebibliography}

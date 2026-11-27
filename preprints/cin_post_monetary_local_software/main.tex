@@ -1,10 +1,8 @@
 \documentclass[11pt]{article}
 
 % ---------------------------------------------------------------
-% Post-Monetary Political Economy & Local-First Software Monograph
+% CIN Systems & Architecture Working Paper (Version 2.0.0)
 % Compiles cleanly with Tectonic / XeLaTeX / pdfLaTeX + BibTeX.
-% Target repositories/venues: Zenodo, SSRN, PhilArchive,
-% Journal of Institutional Economics, New Political Economy, Big Data & Society.
 % ---------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -38,241 +36,263 @@
 \definecolor{forest}{HTML}{0B3F30}
 \definecolor{sienna}{HTML}{8B3A1B}
 \definecolor{slate}{HTML}{2B6CB0}
-\definecolor{sand}{HTML}{F4EBDD}
 
-\title{\textbf{From Money-as-Veto to Memory-as-Protocol}\\[4pt]
-\large Local Open-Source Software, Polycentric Demand Coordination, and Trust-Based Clearing}
+\title{\textbf{Local Malleable Software, Non-Executable Data Layers, and Network-Measured Trust}\\[4pt]
+\large Demand Coordination, Reciprocal Transparency, and the Future Utility of Money in the Collective Intelligence Network}
 
 \author{\textbf{Dima Baker}\\
 Collective Intelligence Network\\
 {\small\texttt{https://cintnet.org} $\cdot$ Companion Technical Archive: \texttt{doi:10.5281/zenodo.24560618}}}
 
-\date{November 2026}
+\date{November 2026 (Version 2.0)}
 
 \begin{document}
 \maketitle
 
 % ===============================================================
 \begin{abstract}
-Orthodox economics treats money as a neutral veil over barter, while contemporary software markets treat software as a rented cloud service. Building on Mason and Jayadev's \emph{Against Money} (2026), Keynes's monetary theory of production, and Kocherlakota's formal theorem that \emph{money is memory} (1998), we argue that legacy monetary institutions and proprietary Software-as-a-Service (SaaS) enact twin artificial scarcities: financial balance sheets exercise an oligopolistic veto over real cooperation, while cloud platforms impose rent-extracting tollbooths over non-rivalrous mathematical instructions. Yet critiques of money historically stalled because critics offered no decentralized mechanism capable of replacing price signals without reverting to blind central planning. We resolve this impasse by articulating a three-layer post-monetary architecture grounded in the Collective Intelligence Network (CIN): (1)~\emph{local-first, open-source personal software} running strictly on user hardware as a polycentric demand-coordination layer; (2)~\emph{thin, open-source federated protocols} carrying cryptographically attested institutional memory governed by risk-scaled asymmetric transparency; and (3)~\emph{physical-unit multilateral clearing} paired with bounded zero-interest mutual credit and cooperative productive equity. Throughout, we confront four sharp failure modes---social-credit panopticon drift, hard physical rivalry, open-source maintenance exhaustion alongside shared-state network physics, and institutional transition---demonstrating how progressive dual-layer expansion unbundles money's veto power without sacrificing privacy, scarcity discipline, or decentralized local knowledge.
+Money performs two operational jobs in a large economy: it signals demand across distant producers, and it acts as a compressed record of past contribution when trading partners do not know or trust each other. Standard internet architecture solves a parallel coordination problem through client/server applications, compressing shared logic onto remote servers because human programming labor has been scarce. Both designs rely on selective opacity and third-party intermediaries. This paper specifies an alternative architecture grounded in the Collective Intelligence Network (CIN) five-primitive stack. In this model, the shared network plane holds strictly non-executable data (demand records, physical capacity envelopes, cryptographic delivery receipts, and open schemas) iterated and optimized continuously by agents. Execution moves entirely to local open-source software: each person's cognitive model and local agent fleet build, adapt, and sandbox a malleable software layer on local hardware in direct support of that human. Trading away some centralized functional compression increases local compute overhead, while optimizing human knowledge and extending a person's operational reach through their environment. To replace legacy exchange and prevent asymmetric capability escalation as uneven AI capabilities enter the physical world, participants make a reciprocal privacy-for-neutrality trade: interior personal memory stays sealed on local hardware, while external resource claims, physical actuation, and fulfillment history become verifiably visible under one neutral protocol scaled by physical leverage. We detail the data objects, local sandbox boundaries, demand-matching protocols, physical-scarcity arbitration rules, and trust-measurement mechanics, and trace which utilities of money fade as this network matures.
 \end{abstract}
 
-\noindent\textbf{Keywords:} post-monetary economics, money is memory, local-first software, open-source commons, polycentric demand coordination, mutual credit, asymmetric transparency, institutional trust.
+\noindent\textbf{Keywords:} Collective Intelligence Network, non-executable data layer, malleable local software, agent-managed sandboxes, demand coordination, reciprocal transparency, money is memory, mutual credit.
 
 % ===============================================================
-\section{Introduction: The Twin Artificial Scarcities}\label{sec:intro}
+\section{Introduction}\label{sec:intro}
 
-Two background myths quietly govern the modern digital economy. The first is the \textbf{barter myth of money}: the textbook story that human societies began by trading fish for grain on desert islands, invented coins purely as a frictionless convenience, and now rely on prices as a neutral mirror of physical reality. The second is the \textbf{service myth of software}: the commercial assumption that computational tools naturally exist as centralized, subscription-gated cloud platforms operated by corporate intermediaries who hold custody of user data, workflows, and social graphs.
+Two engineering constraints shaped twentieth-century economic and computational infrastructure. First, human societies lacked low-cost, tamper-evident memory of commitments kept across strangers. Money filled that gap by providing a portable token that encoded past credit and signaled demand without requiring counterparties to inspect one another \citep{kocherlakota1998memory}. Second, writing and maintaining software required scarce human programmers. Networked computing therefore converged on client/server applications that compressed shared logic onto central servers operated as services for remote users.
 
-Both myths collapse under historical and technical scrutiny. As economic historians, anthropologists, and monetary theorists have documented for over a century, no pure barter economy has ever existed \citep{innes1913money, humphrey1985barter, graeber2011debt}. Following John Maynard \citet{keynes1933monetary, keynes1936general}, \citet{mason2026against} demonstrate in \emph{Against Money} that money is never a neutral veil over an already-settled ``real economy.'' Production runs in reverse of the textbook fable: what gets built depends on what gets financed. Private credit hierarchies already operate as centralized economic planning by a handful of financial balance sheets---steering hundreds of billions of dollars toward speculative computing clusters while decarbonization, preventive medicine, and resilient civic infrastructure struggle for credit \citep{mason2014fisher, jayadev2018mmt, mason2026against}. In this light, capital acts less as a physical stock of helpful tools and more as a \textbf{veto over cooperation}: idle factories, exclusionary patents, and liquidity freezes prevent willing producers and households from coordinating even when real materials, skills, and needs stand side by side.
+Both constraints are weakening at the same time. Capable AI models are driving the cost of synthesizing, modifying, and auditing open-source code toward the cost of local inference. Meanwhile, cryptographic provenance logs, hardware attestation, and federated transport allow networks to record real physical commitments and deliveries directly.
 
-Simultaneously, \textbf{Software-as-a-Service (SaaS)} represents the purest digital incarnation of that veto. Mathematically, software is non-rivalrous: once written, copying an instruction set across ten million local machines carries near-zero marginal physical cost \citep{benkler2002coase}. Turning non-rivalrous code into a recurring service requires artificially relocating execution and state onto remote corporate servers, erecting proprietary API walls, and converting ordinary digital tools into behavioral tollbooths \citep{kleppmann2019local, zuboff2019surveillance, balkin2016fiduciaries}. As frontier artificial intelligence compresses the marginal cost of authoring and adapting software toward zero, the economic justification for renting everyday software as a hosted service evaporates entirely.
+These shifts raise a concrete systems question for the Collective Intelligence Network (CIN): if every person runs open-source local software supported by a dedicated 1:1 personal cognitive model \citep{baker2026cin}, how do demand management, software execution, transparency, and exchange work together?
 
-Crucially, as \citet{mason2026against} emphasize, national income metrics such as ``real GDP'' systematically conceal how much of modern civilization \emph{already} functions outside monetary exchange: open-source operating systems and libraries, Wikipedia, basic scientific research, public education, public health, household care, and even the internal non-market logistics inside large private corporations \citep{coase1937firm, benkler2002coase}. Yet heterodox critiques of money have historically stopped short of specifying the concrete computational and institutional protocols needed to coordinate complex, dispersed human demand without recreating a brittle central-planning bureaucracy.
-
-This paper supplies that missing systems architecture. Building on the formal engineering stack and empirical benchmarks of the Collective Intelligence Network (CIN) \citep{baker2026cin}, we unite three insights:
+This paper specifies four coupled mechanisms:
 \begin{enumerate}
-  \item \textbf{Money is a lossy proxy for social memory} \citep{kocherlakota1998memory}---a low-bandwidth compression artifact that modern cryptographic provenance and federated logs can now outperform without financial gatekeeping.
-  \item \textbf{Software's natural state is local and open source} \citep{kleppmann2019local, benkler2002coase}---running strictly on the user's hardware for execution and state, connected only through thin, open, neutral protocols where multi-party coordination is physically irreducible.
-  \item \textbf{Demand coordination and exchange can be unbundled into verifiable institutional trust and multilateral clearing}---replacing speculative financial veto power with structured demand intents, physical-unit cycle netting, zero-interest mutual credit, and risk-scaled asymmetric transparency.
+  \item \textbf{A non-executable shared data layer and local malleable software (Section~\ref{sec:architecture}).} The shared network stores strictly non-executable data that agents update and refine continuously. Executable code lives locally as open-source software synthesized and sandboxed by each person's local agent fleet. Software stops existing as an economic service sold between people.
+  \item \textbf{Software-managed demand grounded in local sensing (Section~\ref{sec:demand}).} A person's local sensorium, sealed episodic memory vault, and 1:1 personal model convert observed household or producer needs into structured demand records across a Markov blanket boundary, matching them directly to published physical capacity.
+  \item \textbf{Reciprocal transparency and network-measured trust (Section~\ref{sec:transparency}).} As uneven AI capabilities enter the physical world, covert capabilities can hand a small class unchecked superpowers and trigger dangerous escalation races \citep{dellacqua2023jagged, bostrom2019vulnerable}. Participants trade away external transactional and capability anonymity for a neutral transparency protocol while keeping interior personal memory sealed locally.
+  \item \textbf{The changing utility of money (Section~\ref{sec:money}).} As direct demand routing and verifiable fulfillment histories take over money's informational and trust roles, legacy currency contracts to narrow transitional clearing functions while multilateral physical netting and bounded zero-interest mutual credit clear real production.
 \end{enumerate}
 
-Figure~\ref{fig:unbundling} summarizes this architectural shift from monolithic monetary and cloud-SaaS vetoes to a three-layer local-first demand and trust-clearing stack.
+% ===============================================================
+\section{Non-executable data layers and local malleable software}\label{sec:architecture}
+
+\subsection{Why software ceases to exist as a service to others}
+
+In conventional computing, software is built by one organization and operated as a remote service for external users. That client/server split makes sense when software authoring is expensive: one engineering team writes one codebase, deploys it centrally, and serves millions of identical clients over the network.
+
+When AI models make generating, verifying, and modifying open-source code cheap on consumer hardware, the economic reason for operating software as a service for other people disappears. Software is non-rivalrous \citep{benkler2002coase}; once an open specification or library exists, copying and adapting it locally incurs no physical scarcity beyond local compute. In CIN, software reverts to local tooling executed on the user's own hardware for that user's own tasks. One person does not pay another person to host application logic on their behalf, and no third-party server sits between a person and their data \citep{kleppmann2019local}.
+
+\subsection{Separating non-executable shared data from the local soft layer}
+
+Replacing client/server applications requires splitting networked systems cleanly into two distinct planes (Figure~\ref{fig:twoplane}):
+
+\begin{itemize}
+  \item \textbf{Shared network plane (non-executable data layer).} Data published across the network is strictly non-executable: typed schemas, structured demand objects, physical capacity schedules, hardware-attested delivery receipts, independent calibration audits, and open protocol definitions. No remote peer ships executable scripts to run inside a user's personal environment, and no central server executes proprietary business logic on behalf of users. Distributed agents continuously read, validate, index, and optimize this shared data layer over open wire protocols (such as QUIC, MCP, and A2A) backed by append-only transparency logs (IETF SCITT).
+  \item \textbf{Local execution plane (malleable soft layer and agent-managed sandbox).} On each participant's hardware, the 1:1 personal cognitive model and a local agent fleet construct, patch, and reshape a malleable open-source software layer tailored to that specific human. The local agent fleet manages the application sandbox: compiling open-source components, verifying cryptographic hashes and schemas, enforcing strict memory and network isolation, and binding any outward network write to short-lived Object-Capability leases \citep{dennis1966programming}.
+\end{itemize}
 
 \begin{figure}[ht]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
   font=\small,
-  box/.style={draw, rounded corners=2pt, text width=6.6cm, minimum height=1.78cm, align=left, inner sep=6pt, line width=0.85pt},
-  hdr/.style={draw, rounded corners=2pt, text width=6.6cm, minimum height=0.72cm, align=center, font=\small\bfseries, inner sep=6pt, line width=0.9pt},
-  arr/.style={-{Latex[length=2.2mm]}, black!60, line width=0.9pt}
+  plane/.style={draw, rounded corners=3pt, text width=6.2cm, minimum height=1.78cm, align=left, inner sep=6pt, line width=0.85pt},
+  hdr/.style={draw, rounded corners=3pt, text width=6.2cm, minimum height=0.72cm, align=center, font=\small\bfseries, inner sep=6pt, line width=0.9pt},
+  arr/.style={-{Latex[length=2.2mm]}, black!65, line width=0.9pt},
+  darr/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, slate, line width=0.95pt}
 ]
 % Headers
-\node[hdr, draw=sienna, fill=sienna!12, text=sienna] (hl) at (-4.35, 6.95) {Monolithic Veto Stack (Legacy)};
-\node[hdr, draw=forest, fill=forest!12, text=forest] (hr) at (4.35, 6.95) {Local-First Demand \& Trust Stack};
+\node[hdr, draw=forest, fill=forest!12, text=forest] (hl) at (-4.75, 7.65) {Local Hardware Plane (Executable)};
+\node[hdr, draw=slate, fill=slate!12, text=slate] (hr) at (4.75, 7.65) {Shared Network Plane (Non-Executable)};
 
-% Layer 1: Software & Demand
-\node[box, draw=sienna!80, fill=sienna!5] (l1) at (-4.35, 5.20) {\textbf{1. Cloud SaaS \& Scalar Price Bids}\\[3pt]{\footnotesize Rented proprietary software; user state held hostage; rich needs compressed into bare dollar bids.}};
-\node[box, draw=forest!80, fill=forest!5] (r1) at (4.35, 5.20) {\textbf{1. Local-First Open Software Layer}\\[3pt]{\footnotesize Sovereign 1:1 local execution; zero SaaS rent; structured multi-dimensional demand intents.}};
+% Left column: Local
+\node[plane, draw=forest!80, fill=forest!5] (l1) at (-4.75, 5.75) {\textbf{1. Sensorium \& Sealed Memory Vault}\\[3pt]{\footnotesize Multi-modal Device Time sensors; C2PA/Merkle local history; interior cognitive life stays encrypted locally.}};
+\node[plane, draw=forest!80, fill=forest!5] (l2) at (-4.75, 3.00) {\textbf{2. 1:1 Personal Model \& Malleable Soft Layer}\\[3pt]{\footnotesize Synthesizes and adapts local open-source tools to match the person's context, workflows, and reach.}};
+\node[plane, draw=forest!80, fill=forest!5] (l3) at (-4.75, 0.25) {\textbf{3. Agent-Managed Application Sandbox}\\[3pt]{\footnotesize Isolates local binaries; verifies schemas; enforces expiring capability leases across the Markov blanket.}};
 
-% Layer 2: Memory & Trust
-\node[box, draw=sienna!80, fill=sienna!5] (l2) at (-4.35, 2.80) {\textbf{2. Lossy Cash \& Surveillance Brokers}\\[3pt]{\footnotesize Anonymous cash hides institutional risk while citizens are mined behind opaque credit scores.}};
-\node[box, draw=forest!80, fill=forest!5] (r2) at (4.35, 2.80) {\textbf{2. Thin Protocols \& Asymmetric Memory}\\[3pt]{\footnotesize Open federated relays; cryptographic fulfillment logs ($\Psi_{\mathrm{personal}}=0$; $\Psi_{\mathrm{systemic}} \propto r$).}};
+% Right column: Shared Non-Executable Data
+\node[plane, draw=slate!80, fill=slate!5] (r1) at (4.75, 5.75) {\textbf{A. Demand \& Physical Capacity Records}\\[3pt]{\footnotesize Typed demand intents $d_i$ and live capacity envelopes $C_k(t)$; continuously indexed and matched by agents.}};
+\node[plane, draw=slate!80, fill=slate!5] (r2) at (4.75, 3.00) {\textbf{B. Receipts \& Corroborated Trust Logs}\\[3pt]{\footnotesize Append-only IETF SCITT delivery receipts, independent observer proofs ($k \ge 3f+1$), and fulfillment histories.}};
+\node[plane, draw=slate!80, fill=slate!5] (r3) at (4.75, 0.25) {\textbf{C. Clearing State \& Open Protocol Specs}\\[3pt]{\footnotesize Multilateral cycle graphs, zero-interest mutual credit balances ($\sum b_i = 0$), and versioned open data schemas.}};
 
-% Layer 3: Clearing & Capital
-\node[box, draw=sienna!80, fill=sienna!5] (l3) at (-4.35, 0.40) {\textbf{3. Private Finance as Central Veto}\\[3pt]{\footnotesize Compounding debt ($r>g$); speculative credit steering; liquidity freezes on solvent producers.}};
-\node[box, draw=forest!80, fill=forest!5] (r3) at (4.35, 0.40) {\textbf{3. Multilateral Clearing \& Real Equity}\\[3pt]{\footnotesize Physical cycle netting; bounded zero-interest mutual credit; sanctuary floors \& Meidner funds.}};
+% Vertical local flow
+\draw[arr] (l1.south) -- (l2.north);
+\draw[arr] (l2.south) -- (l3.north);
 
-\draw[arr] (l1.east) -- (r1.west);
-\draw[arr] (l2.east) -- (r2.west);
-\draw[arr] (l3.east) -- (r3.west);
+% Cross-boundary non-executable data exchange
+\draw[darr] (l3.east) -- node[above=2pt, font=\scriptsize, text=slate, align=center] {Non-executable\\data only} (r3.west);
+\draw[darr] (l2.east) -- node[above=2pt, font=\scriptsize, text=slate, align=center] {Signed intents\\\& audit reads} (r2.west);
+\draw[arr] (r1.south) -- (r2.north);
+\draw[arr] (r2.south) -- (r3.north);
 \end{tikzpicture}%
 }
-\caption{Unbundling the twin artificial scarcities of legacy monetary vetoes and proprietary Cloud SaaS into a three-layer architecture of local-first open-source software, asymmetric institutional memory, and multilateral real-economy clearing.}
-\label{fig:unbundling}
+\caption{Two-plane CIN software architecture. Executable code runs strictly inside an agent-managed local sandbox on user hardware. The shared network carries only non-executable, schema-checked data continuously updated by federated agents.}
+\label{fig:twoplane}
 \end{figure}
 
+\subsection{The compression trade-off: optimizing knowledge and environmental reach}
+
+Deploying a separate malleable software layer on every user's machine appears inefficient under classic server-engineering metrics. Centralized client/server software maximizes \textbf{functional compression}: one compiled application serves millions of people through identical code paths, minimizing duplicate computation and developer labor.
+
+That compression carries a severe epistemic cost. Forcing diverse human needs into a single fixed interface strips away local context, limits what questions a user can ask of surrounding data, and puts operational control in the hands of whoever runs the server.
+
+CIN deliberately trades away some functional compression in favor of two higher-value objectives:
+\begin{enumerate}
+  \item \textbf{Optimizing human knowledge.} Because the local soft layer is shaped directly by a 1:1 personal model reading the user's grounded history, interfaces, models, and analytical tools conform to the user's actual mental models and physical circumstances \citep{clark1998extended}. Users inspect raw shared data through views built for their own understanding.
+  \item \textbf{Extending reach through the environment.} Local agent fleets can compose new sensors, hardware controllers, data feeds, and peer protocols on demand without waiting for a vendor product roadmap. In biological terms, this expands each person's operational cognitive light cone \citep{levin2019computational} while keeping execution custody local.
+\end{enumerate}
+
+Two practical engineering boundaries apply to this model. First, asynchronous message routing, multilateral cycle discovery, and public transparency logs require shared network persistence when individual devices go offline. CIN handles these through thin, open-source, federated data relays (analogous to packet routers and DNS roots) that move and store signed non-executable data without running proprietary application logic. Second, removing hosted software service revenue changes how shared open-source kernels, cryptographic libraries, and data schemas are maintained \citep{eghbal2020working, meluso2024invisible}. Core protocol maintenance is supported as shared public infrastructure through cooperative endowments, public digital-infrastructure funding, and verified non-transferable maintenance attribution that earns governance weight in protocol updates.
+
 % ===============================================================
-\section{Unbundling Money: From Lossy Scalar Cash to Cryptographic Memory}\label{sec:memory}
+\section{Managing the system of demand through the software layer}\label{sec:demand}
 
-\subsection{Kocherlakota's Theorem and the Compression Cost of Prices}
+\subsection{From grounded physical state to structured demand objects}
 
-To move beyond money responsibly, one must first state clearly what useful computational function money actually performed. In a landmark theorem in monetary economics, \citet{kocherlakota1998memory} proved that \textbf{money is mathematically equivalent to a primitive form of memory}. In dynamic decentralized economies where strangers interact sequentially, cooperation breaks down without a record of whether an agent previously contributed to others. When societies lack reliable, low-cost collective memory of past actions, an unforgeable physical or ledger token acts as a crude proxy: holding cash signals, in one compressed scalar number, that someone previously delivered accepted output (or held financial privilege). Kocherlakota proved that if an economy possesses a reliable historical memory of relevant commitments and fulfillments, \emph{any allocation achievable with money is achievable without it}---and strictly richer conditional allocations become feasible.
+In CIN, demand management starts at the physical capture boundary rather than an advertising feed or a checkout page \citep{baker2026cin}. Wearable and room-level sensors synchronized in hardware \texttt{Device Time} feed local edge inference and append signed observations to the user's encrypted episodic memory vault. Using that local record, plus direct conversation with the biological principal, the 1:1 personal cognitive model tracks concrete physical needs: pantry replenishment, equipment wear, energy scheduling, repair parts, clinic appointments, or cooperative input requirements.
 
-Viewing Kocherlakota's result alongside \citet{mason2026against} exposes why legacy money fails simultaneously as an \emph{informational} tool and a \emph{social} institution:
+When the principal approves an outward request, the local malleable software constructs a typed, non-executable \textbf{demand object} across the personal Markov blanket \citep{friston2013life}:
 \begin{equation}
-  \Pi_{\mathrm{price}} : \mathcal{X}_{\mathrm{need}} \longrightarrow \mathbb{R}_{>0}, \qquad \text{whereas} \qquad \mathcal{D}_{\mathrm{intent}} \times \mathcal{M}_{t}^{\mathrm{inst}} \longrightarrow \mathcal{A}_{\mathrm{clear}}.
-  \label{eq:projection}
+  d_i = \bigl(\mathrm{schema\_id},\; \mathrm{spec},\; q,\; [t_{\min}, t_{\max}],\; \mathrm{geo},\; \mathcal{C}_{\mathrm{req}},\; \tau_{\mathrm{exp}},\; \sigma_{\mathrm{cap}}\bigr).
+  \label{eq:demand}
 \end{equation}
-A scalar price projection $\Pi_{\mathrm{price}}$ collapses deeply multi-dimensional physical and social realities---delivery urgency, geographic locality, ecological footprint, accessibility, maintenance durability, and institutional trustworthiness---into a single undifferentiated dollar figure weighted strictly by preexisting wealth. A billionaire bidding for speculative computing hardware outbids a rural clinic requesting reliable backup power not because the informational signal is superior, but because scalar currency entangles \emph{information about need} with \emph{unbounded private veto power}.
+Here $\mathrm{spec}$ defines the physical good or task in an open unit taxonomy, $q$ is the physical quantity, $[t_{\min}, t_{\max}]$ is the delivery window, $\mathrm{geo}$ is the coarsened delivery zone, $\mathcal{C}_{\mathrm{req}}$ states verifiable quality, safety, or ecological bounds, $\tau_{\mathrm{exp}}$ is an automatic expiration timestamp, and $\sigma_{\mathrm{cap}}$ is a scoped Object-Capability authorization signed by the user's local key.
 
-By contrast, an open cryptographic memory protocol $\mathcal{M}_{t}^{\mathrm{inst}}$ records verifiable institutional commitments, physical delivery receipts, safety audits, and clearing reciprocity across the network without collapsing them into a speculative hoarding asset. Money's useful memory function is preserved and upgraded in resolution, while its capacity to compound into an exclusionary veto is stripped away.
+Two properties distinguish Equation~\eqref{eq:demand} from a scalar currency bid. First, raw interior context (why the person needs a medical supply, or their daily household schedule) never leaves the local vault; only the minimal authorized demand specification crosses the Markov blanket. Second, multi-dimensional physical constraints survive intact instead of being flattened into a single dollar price weighted by preexisting wealth.
 
-\subsection{Resolving the Calculation Debate Without Central Command}
+\subsection{Direct capacity matching and rivalrous physical bottlenecks}
 
-Why did earlier proposals to transcend monetary exchange stall? In the classic Socialist Calculation Debate, \citet{mises1920calculation} and \citet{hayek1945knowledge} mounted a formidable epistemic critique against Otto \citet{neurath2004economic}'s wartime proposal for non-monetary \emph{calculation in kind} (\emph{Naturalrechnung}). Hayek observed that the knowledge required to coordinate an economy---which neighborhood bakery has surplus oven capacity at 4~a.m., which machinist can adapt a replacement valve, which family needs quiet evening eldercare---is tacit, dispersed, and continuously changing. No centralized planning board can aggregate that tacit knowledge into top-down production directives without fatal latency and distortion.
+Producers, workshops, farms, clinics, and logistics cooperatives publish live \textbf{physical capacity envelopes} $C_k(t)$ onto the shared non-executable data layer, specifying available units, location, input dependencies, and verifiable provenance records. Local agent fleets continuously match demand objects $d_i$ against regional capacity envelopes $C_k(t)$ at the lowest feasible geographic scale \citep{ostrom1990governing, ostrom2010beyond}.
 
-Later cybernetic and digital-planning projects attempted to bridge this gap. Stafford Beer's 1971--1973 \emph{Project Cybersyn} in Chile pioneered real-time industrial telemetry and Viable System recursion \citep{medina2011cybernetic}, while \citet{saros2014information} proposed a centralized digital ``General Catalogue'' through which households register consumption preferences directly with worker councils. Yet both architectures remained structurally vulnerable to central-registry bottlenecks, single-point state coercion, and rigid, low-nuance product taxonomies.
+This decentralized matching resolves Friedrich \citet{hayek1945knowledge}'s local-knowledge problem without delegating allocation to opaque financial markets. Tacit personal and shop-floor knowledge stays local on each participant's hardware, while structured supply and demand data circulate openly across federated clearing nodes.
 
-Polycentric personal software changes the geometry of Hayek's knowledge problem entirely:
-\begin{itemize}
-  \item \textbf{Tacit knowledge stays local.} A biological principal's lived context, routines, health needs, and aesthetic preferences remain encrypted inside a local personal memory vault governed by a 1:1 local cognitive model \citep{baker2026cin}. No central planner or cloud broker ever ingests that intimate state.
-  \item \textbf{Structured demand travels peer-to-peer.} Rather than waiting for a ministry quota or submitting an impoverished cash bid, local open-source software translates lived needs into explicit, constraint-rich demand intents $d_i \in \mathcal{D}$ (quantity, timing window, local delivery bounds, repairability, verified labor/ecological provenance) broadcast selectively to regional cooperatives, producers, and federated clearing meshes.
-  \item \textbf{Polycentric adaptation replaces central command.} Following Elinor \citet{ostrom1990governing, ostrom2010beyond}, nested local and regional clearing nodes reconcile matching supply and demand autonomously at the lowest feasible scale, escalating only cross-regional physical bottlenecks.
-\end{itemize}
-
-This architecture answers Hayek and Mason--Jayadev simultaneously: it preserves decentralized local knowledge without surrendering social coordination to the centralized private planning of Wall Street credit desks.
-
-% ===============================================================
-\section{The Ontology of Local-First, Non-Service Software}\label{sec:software}
-
-\subsection{Why Software's Natural Existence Is Local and Open Source}
-
-In \emph{Coase's Penguin}, \citet{benkler2002coase} demonstrated that open-source software (such as Linux) thrives outside both market price signals and corporate hierarchies because information goods are non-rivalrous and modular peer verification outperforms managerial command. Nearly two decades later, \citet{kleppmann2019local} formalized \emph{local-first software}: applications built on Conflict-free Replicated Data Types (CRDTs) and local storage so that users experience zero network latency, full offline operation, end-to-end encryption, and ``the Long Now'' guarantee that their data and tools outlive any vendor.
-
-Yet the commercial web evolved in the opposite direction. Cloud SaaS normalized a deeply unnatural ontological premise: that to write a document, coordinate a neighborhood cooperative, schedule medical care, or run a business ledger, one must continuously rent execution from a remote corporation's servers. Under SaaS, software ceases to be a tool owned by its user and becomes a \textbf{service relationship mediated by permanent rent and revocable permission}. When combined with cloud-hosted AI models, this architecture transforms every daily task into metered cognitive dependency.
-
-When AI drives the marginal cost of generating, auditing, and tailoring bespoke interfaces toward zero, the case for proprietary SaaS collapses completely. Software returns to its natural state:
+Software is non-rivalrous, while physical matter and human labor are rivalrous. Copper, peak grid megawatts, hospital beds, farmland, and skilled technician hours have hard ceilings. Whenever aggregate demand for a rivalrous physical resource $k$ exceeds available capacity ($\sum_i d_{i,k} > C_k$), the demand layer arbitrates openly through three rules:
 \begin{enumerate}
-  \item \textbf{Strictly local execution and custody:} Application binaries, adapted personal weights, and episodic state live on user-controlled hardware. No vendor can alter pricing, deprecate features, mine private drafts, or revoke access remotely.
-  \item \textbf{Open source and malleable by default:} Every protocol parser, demand-matching agent, and clearing client is inspectable, forkable, and locally adaptable so users and communities can reshape tools around local workflows rather than conforming to corporate templates.
-  \item \textbf{Capability-bounded external action:} When local software interacts with external networks, it acts strictly under short-lived, revocable Object-Capability leases \citep{dennis1966programming} with deterministic expiration clocks---never standing third-party credentials.
+  \item \textbf{Priority tiers for essential baselines.} Acute medical needs, municipal power and water, basic food, and accessibility support clear ahead of discretionary industrial or luxury requests.
+  \item \textbf{Bounded, non-compounding clearing budgets.} For discretionary rivalrous inputs (peak compute slots, specialized transport, scarce fabrication capacity), regional clearing nodes publish explicit physical availability envelopes paired with bounded, expiring clearing credits that cannot compound at interest or buy political governance votes.
+  \item \textbf{Transparent capacity-expansion signals.} Persistent unmet demand ($\sum_i d_{i,k} - C_k > \delta_k$ over consecutive clearing epochs) is written directly onto public regional capacity ledgers, directing cooperative capital funds and engineering guilds to build physical supply where real bottlenecks exist.
 \end{enumerate}
 
-\subsection{Two Honest Architectural Boundaries: Network Physics and Maintenance Commons}
+% ===============================================================
+\section{Reciprocal transparency and network-measured trust}\label{sec:transparency}
 
-An intellectually serious case for local open-source software must confront two realities where naive slogans (``100\% local, zero infrastructure, free labor'') break down immediately.
+\subsection{The privacy-for-neutrality trade under jagged physical ASI}
 
-\paragraph{Boundary 1: Local Execution by Default, Thin Neutral Protocols for Shared State.}
-While application execution, personal memory, and decision tooling belong strictly on local hardware, certain multi-party coordination primitives obey irreducible distributed-systems physics. Asynchronous message delivery when a peer's device is offline, discovery of closed multilateral trade cycles across dozens of regional firms, and tamper-evident transparency logs (IETF SCITT) require shared network relays and verifiable append-only mirrors. The architectural principle is therefore \textbf{local execution by default; thin, open-source, neutral protocols---never proprietary platforms---for shared state}. Like TCP/IP or DNS roots governed by federated cooperatives and public utilities, clearing relays carry zero proprietary application lock-in, zero behavioral monetization, and full cryptographic verifiability so any community can mirror or exit a misbehaving node without losing its local software or history.
+A central architectural premise of CIN is that humanity must give up part of its historical privacy to establish a neutral network of transparency. Understanding why this trade is necessary requires looking at how artificial intelligence is changing physical risk.
 
-\paragraph{Boundary 2: Sustaining Invisible Open-Source Maintenance Without SaaS Rent.}
-If software ceases to be sold as a rent-bearing SaaS product, who sustains the unglamorous, high-skill labor of kernel security patching, cryptographic verification, dependency auditing, and hardware-driver upkeep? As \citet{eghbal2020working} documented in \emph{Working in Public}, modern open-source bottlenecks stem not from writing initial code, but from maintainer burnout under asymmetric user demand. Empirical studies confirm that tracking raw code output misses the ``invisible labor'' of triage, review, and care work that keeps shared digital infrastructure alive \citep{meluso2024invisible}---a strain intensified when generative AI floods repositories with cheap synthetic pull requests.
+AI capabilities do not advance evenly; they expand across a jagged frontier \citep{dellacqua2023jagged} and are moving rapidly into physical actuation: biological design, automated synthesis, autonomous drones, robotics, cyber-physical control, and automated persuasion. Historically, personal and institutional opacity remained tolerable because the physical blast radius of a hidden individual or small group was small. Once jagged AI systems allow a small operator, private lab, or elite faction to wield industrial-scale physical and cognitive leverage, two failure modes follow quickly:
 
-Eliminating SaaS tolls therefore requires explicit \textbf{stewardship funding decoupled from usage rent}:
 \begin{itemize}
-  \item \textbf{Public digital-infrastructure endowments and Meidner cooperative funds:} Regional cooperatives, municipalities, and automated productive plants fund core open-source protocol maintenance as shared civic infrastructure (analogous to bridges, water mains, and open scientific standards) \citep{meidner1978funds}.
-  \item \textbf{Non-monetary verified maintenance attribution:} Cryptographically attested review, security auditing, and upkeep records accumulate non-transferable governance stewardship weight in protocol evolution---decoupling influence from capital ownership while avoiding turning care work into speculative tokens \citep{deci1999rewards}.
+  \item \textbf{Formation of an opaque superpower class.} Actors who control frontier compute, automated physical actuators, and closed balance sheets gain asymmetric capabilities over the rest of society. Hidden behind proprietary walls and opaque capital flows, this class can shape supply chains, manipulate public discourse, and lock in permanent structural dominance.
+  \item \textbf{The covert escalation ratchet.} As Nick \citet{bostrom2019vulnerable} showed in the \emph{Vulnerable World Hypothesis}, when technology lowers the threshold for severe physical harm and actors operate in the dark, rivals assume competitors are building decisive hidden advantages. Covert racing creates two paths toward collapse or extinction: an uncontained physical catastrophe (biological, cyber-physical, or autonomous) detected too late, or a panicked shift to one-way state surveillance where central rulers monitor every citizen while hiding their own apparatus.
 \end{itemize}
 
-% ===============================================================
-\section{The Polycentric Demand Layer and Asymmetric Trust Clearing}\label{sec:clearing}
+Following David \citet{brin1998transparent}, the stable alternative to both covert escalation and one-way tyranny is \textbf{neutral, reciprocal transparency}: a single open verification protocol that binds everyone in proportion to their physical and causal leverage ($r$), rather than by legal status or social class. Frontier labs, governments, and wealthy actors will not disarm unilaterally while the surrounding network remains completely opaque. Neutrality makes mutual verification viable because the same rules apply across the network.
 
-\subsection{Unbundling Money's Three Tangled Functions}
+CIN implements this trade across the personal Markov blanket by drawing a sharp engineering line between \emph{interior cognition} and \emph{external physical action}:
+\begin{itemize}
+  \item \textbf{What humanity gives up:} Historical anonymity in external economic claims, physical resource consumption, production output, autonomous agent deployment, and physical actuation. Invisible cash hoarding, unlogged industrial actuators, and unverified autonomous fleets stop being default privileges when acting on the shared world.
+  \item \textbf{What humanity keeps sealed:} Interior biological and cognitive life inside the local memory vault (raw autobiographical episodes, private thoughts, family intimacy, medical vulnerability, and 1:1 personal model weights), legally protected under a statutory information-fiduciary boundary \citep{balkin2016fiduciaries}.
+\end{itemize}
 
-Standard fiat currencies collapse three incompatible institutional functions into a single instrument: a \emph{store of compounding power}, a \emph{medium of everyday exchange}, and an \emph{accounting memory of obligations}. The CIN post-monetary architecture separates these functions cleanly across distinct, non-extractive primitives:
-\begin{enumerate}
-  \item \textbf{Retiring Money-as-Veto (Sanctuary Floors and Cooperative Equity):} Basic human survival---housing security, healthcare, nutrition, education, and local compute access---is anchored in unconditional Universal Basic Services and zero-decay household sanctuary floors. Long-horizon physical infrastructure is financed via \citet{meidner1978funds} cooperative capital funds fed by automated productive surpluses, removing private financial balance sheets' veto over essential real-economy investment \citep{polanyi1944great, mason2026against}.
-  \item \textbf{Replacing Rent-Bearing Liquidity (Multilateral Clearing and Zero-Interest Mutual Credit):} For active inter-firm and cooperative production, local demand software routes real supply commitments into \textbf{multilateral cycle netting} \citep{fleischman2026cycles}, canceling closed obligation loops directly in physical and clearing units without touching commercial bank debt. Acyclic working-capital gaps clear through turnover-bounded, zero-interest mutual credit meshes ($\sum_{i} b_i = 0$) modeled on Switzerland's WIR Bank \citep{stodder2009wir} and Sardinia's Sardex \citep{iosifidis2018sardex}. To deter strategic urgency inflation \citep{hurwicz1972decentralized}, clearing enforces fraud-proof costly verification audits \citep{perezrichet2022falsification}.
-  \item \textbf{Upgrading Coordination Memory (Verifiable Institutional Trust):} Rather than relying on hoarded currency to prove counterparties will perform, federated transparency logs record domain-scoped institutional fulfillment history directly across the network.
-\end{enumerate}
-
-\subsection{Measuring Trust Without Building a Social Credit Panopticon}
-
-Replacing financial gatekeeping with ``network measurements of trust and transparency'' carries an acute political hazard: if applied symmetrically to individual human beings, universal trust scoring degenerates rapidly into an authoritarian social-credit panopticon that punishes dissent, disability, or social nonconformity.
-
-To foreclose that failure mode mathematically and constitutionally, CIN enforces \textbf{Risk-Scaled Asymmetric Transparency} across Karl \citet{friston2013life}'s Markov blanket boundary:
+Let $\Psi(r)$ denote the required public audit resolution as a function of external physical or systemic leverage $r$:
 \begin{equation}
-  \Psi(r_{\mathrm{personal}}) = 0, \qquad \frac{d\Psi(r)}{dr} \ge 0 \quad \text{for institutional externality } r > r_0.
-  \label{eq:asymmetric}
+  \Psi_{\mathrm{interior}} = 0, \qquad \Psi_{\mathrm{boundary}}(r) > 0 \quad \text{with} \quad \frac{d\Psi_{\mathrm{boundary}}}{dr} \ge 0.
+  \label{eq:transparency}
 \end{equation}
-Under Equation~\eqref{eq:asymmetric}, trust measurement obeys three non-negotiable invariants:
-\begin{itemize}
-  \item \textbf{Institutional and commitment-scoped only:} The network measures \emph{verifiable institutional fulfillment}---whether a grain mill delivered Grade-A flour on schedule, whether a medical device cooperative passed independent cross-lineage safety audits, whether a regional clearing node maintained zero-sum solvency, and how promptly a producer honored warranty recalls. It \textbf{never} assigns a global reputation score to a biological person's private speech, friendships, political views, or eligibility for unconditional sanctuary services.
-  \item \textbf{Anti-Goodhart and anti-crowding-out bounds:} Because any scalar metric turned into a high-stakes target invites gaming \citep{strathern1997ratings} and extrinsic point systems erode intrinsic prosocial care \citep{deci1999rewards}, institutional memory remains \emph{multi-dimensional and domain-specific} (separate auditable ledgers for delivery reliability, safety provenance, ecological compliance, and mutual-credit clearing) rather than a single gamified star rating.
-  \item \textbf{Post-transduction humility (\emph{Signed Is Not True}):} Cryptographic receipts prove chain of custody after digital logging, never infallible physical truth \citep{fu2018sensors}. Whenever physical deliveries, sensor readings, or fulfillment records are noisy or disputed, the protocol enforces \emph{system-borne uncertainty} and mandatory human contestability so institutional ambiguity never automatically penalizes ordinary citizens \citep{baker2026cin}.
-\end{itemize}
+Under Equation~\eqref{eq:transparency}, an ordinary household purchasing groceries emits a minimal, schema-bounded receipt on the shared data layer while keeping its interior memory private. An organization operating a frontier training cluster, autonomous drone fleet, or regional clearinghouse emits continuous, independently corroborated telemetry, capability-lease logs, and safety-audit receipts. Distributed local sensoriums and independent observer classes catch anomalous physical escalation early without handing a surveillance monopoly to any single state or company.
 
-\subsection{Arbitrating Hard Physical Scarcity Without Speculative Bidding}
+\subsection{Measuring trust directly across the network}
 
-A decisive critique of post-monetary economics must be confronted candidly: \emph{software is non-rivalrous, but copper, grid megawatts, hospital surgical suites, prime farmland, and skilled human hours are strictly rivalrous.} Eliminating SaaS rent and financial speculation does not make physical reality infinite. When aggregated structured demand for a scarce physical input $k$ exceeds available real capacity ($\sum_i d_{i,k} > C_k$), any viable economy requires a transparent, non-arbitrary rationing and expansion rule.
+When external commitments and deliveries are logged on the non-executable data layer, trust ceases to be a blind assumption proxied by cash. Each producing entity, clearing node, or autonomous system $j$ accumulates a multi-dimensional, domain-scoped trust profile $T_j(c, t)$ across distinct competence domains $c$ (delivery accuracy, safety-audit compliance, hardware calibration, recall responsiveness, and mutual-credit clearing integrity):
+\begin{equation}
+  T_j(c, t) = \frac{\sum_{e \in \mathcal{E}_j(c)} w_e \, \exp\bigl(-\lambda_c (t - t_e)\bigr) \, v_e}{\sum_{e \in \mathcal{E}_j(c)} w_e \, \exp\bigl(-\lambda_c (t - t_e)\bigr) + \alpha_c},
+  \label{eq:trust}
+\end{equation}
+where each event $e$ is a signed IETF SCITT fulfillment or inspection receipt at timestamp $t_e$, $v_e \in [0, 1]$ is the corroborated outcome score, $w_e$ is its independent-observer corroboration weight, $\lambda_c > 0$ enforces time decay so stale historical prestige expires unless renewed by current performance, and $\alpha_c > 0$ is a conservative prior.
 
-The polycentric software layer resolves rivalrous physical bottlenecks through three layered arbitration protocols rather than interest-bearing price wars:
+Four engineering safeguards keep Equation~\eqref{eq:trust} accurate and prevent social-credit abuse:
 \begin{enumerate}
-  \item \textbf{Unconditional Priority Tiers (Lexicographic Essentiality):} Essential physiological and civic floors (emergency healthcare, municipal water/power, baseline nutrition, disability access) clear lexicographically ahead of discretionary industrial or luxury requests.
-  \item \textbf{Transparent Physical Capacity Budgets and Bounded Clearing Numeraires:} For non-essential rivalrous inputs (peak grid energy, scarce fabrication slots, specialized transport), regional cooperatives publish real-time physical availability envelopes paired with bounded, non-compounding, expiring clearing credits. Unlike fiat currency, these clearing numeraires cannot earn compound interest, cannot be leveraged into speculative derivatives, and cannot purchase political governance votes.
-  \item \textbf{Automated Capacity-Expansion Signals:} Persistent unmet structured demand ($\sum_i d_{i,k} - C_k > \tau_k$ across consecutive clearing epochs) feeds directly into public regional capacity dashboards, signaling Meidner cooperative capital funds and engineering guilds to invest real labor and materials into expanding bottleneck supply---turning scarcity signals into physical build-out rather than permanent rentier windfalls.
+  \item \textbf{Independent-class Byzantine corroboration.} High-impact claims require agreement across $k \ge 3f + 1$ observer classes independent in hardware manufacturer, software stack, and ownership \citep{lamport1982byzantine}, blocking Sybil rings and self-attested fraud.
+  \item \textbf{Post-transduction humility (\emph{Signed Is Not True}).} Hardware signatures authenticate device firmware and capture clocks after analog-to-digital conversion; they never guarantee unspoofed physical ground truth across the analog hole \citep{fu2018sensors}. When sensor readings are degraded or disputed, uncertainty widens against the institutional claim rather than automatically penalizing a citizen, and every contested record triggers human review \citep{baker2026cin}.
+  \item \textbf{No single global citizen score.} Profiles stay domain-specific and institutional or commitment-scoped. Avoiding a single collapsed social score resists audit gaming \citep{strathern1997ratings}, protects intrinsic prosocial care from point-system crowding-out \citep{deci1999rewards}, and keeps basic human survival unconditional.
+  \item \textbf{Local subjective weighting.} Because execution runs locally, each person's 1:1 model reads raw corroborated receipts from the shared data layer and applies the person's own risk tolerances and local peer endorsements, rather than obeying one centralized reputation authority.
 \end{enumerate}
 
-% ===============================================================
-\section{Comparative Architecture, Stress-Tests, and Dual-Layer Transition}\label{sec:comparison}
-
-\subsection{Comparing Four Coordination Regimes}
-
-Table~\ref{tab:regimes} contrasts the Local-First Demand and Trust Mesh against legacy fiat markets, centralized state planning, and Cloud SaaS platform monopolies across six structural dimensions. Table~\ref{tab:stresstests} summarizes the four structural stress-tests analyzed in Sections~\ref{sec:software}--\ref{sec:clearing} alongside their explicit protocol remedies.
-
-\begin{table}[ht]
-\centering
-\footnotesize
-\caption{Structural comparison of four economic and software coordination regimes.}
-\label{tab:regimes}
-\begin{tabularx}{\textwidth}{@{}P{2.25cm}P{2.85cm}P{2.75cm}P{2.75cm}Y@{}}
-\toprule
-Dimension & Legacy Fiat Markets & Centralized Planning & Cloud SaaS Monopolies & Local-First Trust \& Demand Mesh \\
-\midrule
-Coordination Signal & Scalar prices weighted by wealth ($p \in \mathbb{R}_{>0}^n$). & Top-down output quotas from central ministry. & Engagement feeds \& proprietary API tolls. & Structured local demand intents + verified institutional memory. \\
-Veto / Rent Power & Private finance vetoes real production \citep{mason2026against}. & State bureaucracy exercises total command veto. & Platform landlord controls data, pricing, and access. & Zero SaaS rent; financial veto unbundled via clearing \& equity. \\
-Local Knowledge & Preserved partially, but distorted by income inequality. & Severe Hayekian blindness to tacit local detail. & Extracted into remote behavioral profiles. & Tacit context stays encrypted locally; intents travel peer-to-peer. \\
-Privacy vs.\ Visibility & Inverted: opaque banks, surveilled borrowers. & High state visibility over citizens; opaque apparatus. & Asymmetric corporate panopticon \citep{zuboff2019surveillance}. & Risk-scaled asymmetric ($\Psi_{\mathrm{personal}}=0$; $\Psi_{\mathrm{systemic}} \propto r$). \\
-Software Ontology & Mixed; increasingly financialized SaaS. & Monolithic state-administered mainframes. & Hosted proprietary service (rent-seeking default). & Local-first open source; thin neutral protocols for shared state. \\
-Rivalrous Scarcity & Allocated by highest cash bid; speculative bubbles. & Chronic shortages, queues, and black markets. & Algorithmic surge pricing and tiered lock-in. & Essential priority tiers + bounded clearing + Meidner expansion. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Table~\ref{tab:objects} summarizes the core non-executable data objects exchanged across the Markov blanket and their verification invariants.
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Four structural stress-tests of post-monetary local software systems and their protocol remedies.}
-\label{tab:stresstests}
-\begin{tabularx}{\textwidth}{@{}P{2.85cm}P{4.15cm}Y@{}}
+\caption{Core non-executable data objects on the shared CIN network layer and their verification bounds.}
+\label{tab:objects}
+\begin{tabularx}{\textwidth}{@{}P{2.65cm}P{3.85cm}Y@{}}
 \toprule
-Stress-Test & Failure Mode if Unaddressed & Architectural Protocol Remedy \\
+Data Object & Core Fields & Verification \& Boundary Invariant \\
 \midrule
-Social Credit Panopticon & Universal trust metrics police personal speech, health, and dissent. & Enforce $\Psi(r_{\mathrm{personal}})=0$; scope trust strictly to institutional delivery, safety, and solvency; keep UBS unconditional. \\
-Hard Physical Rivalry & Treating energy, copper, or clinic beds as infinite collapses supply. & Distinguish non-rivalrous code from rivalrous matter; use priority tiers, bounded non-compounding clearing credits, and capacity expansion. \\
-Shared State \& Maintenance & Local-only dogma breaks async clearing; removing SaaS starves maintainers. & Local execution by default + thin open protocols for shared state; fund upkeep via digital-commons endowments and Meidner equity. \\
-Transition Fragility & Overnight currency abolition triggers supply shock and breakdown. & Progressive dual-layer displacement expanding alongside legacy fiat via B2B clearing, public procurement, and cooperative capital. \\
+Demand Intent ($d_i$) & Open unit spec, quantity, window, coarse zone, constraints, expiry. & Emitted only across Markov blanket under short-lived Object-Capability lease; raw personal context stays local. \\
+Capacity Envelope ($C_k$) & Physical units available, location, lead time, input dependencies. & Bound to hardware/facility provenance and periodic physical audits; detects ghost capacity and urgency gaming. \\
+Fulfillment Receipt ($e$) & Counterparty IDs, delivery hash, timestamp, domain $c$, outcome $v_e$. & Logged in append-only IETF SCITT mirror; high-impact receipts require $k \ge 3f+1$ independent observer classes. \\
+Trust Profile ($T_j$) & Domain-indexed vector of decayed fulfillment and calibration scores. & Multi-dimensional and time-decaying; computed locally from raw receipts; never gates unconditional human baselines. \\
+Clearing Entry ($b_i$) & Net multilateral cycle delta or bounded zero-interest credit line. & Zero-sum conservation ($\sum_i b_i = 0$); turnover-capped; audited via costly verification against falsification. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Progressive Dual-Layer Transition: Displacing the Veto Without Shock}
+% ===============================================================
+\section{The future utility of money and incremental transition}\label{sec:money}
 
-A sober reading of \citet{mason2026against} and \citet{polanyi1944great} cautions against utopian overnight abolition of legacy currency. Modern supply chains exhibit deeply embedded bounded rationality and legacy contractual dependencies; attempting to decree cash away overnight would produce immediate logistical collapse. Fortunately, the architecture developed here requires no central decree. Just as Linux, Wikipedia, open scientific standards, and regional mutual-credit networks already operate beside commercial markets, the local-first demand and trust mesh grows through \textbf{progressive dual-layer expansion}:
+\subsection{Which functions of money fade, and what replaces them}
+
+Historical and anthropological evidence shows that money did not evolve from pure desert-island barter; it emerged as a social accounting system of credit, debt, and obligation \citep{innes1913money, humphrey1985barter}. As \citet{keynes1933monetary} and \citet{mason2026against} argue, monetary institutions actively organize what gets produced by deciding which actors receive credit, while large domains of real life (open-source software, scientific research, public health, and internal corporate logistics; \citealt{coase1937firm, benkler2002coase}) already coordinate without internal prices.
+
+Narayana \citet{kocherlakota1998memory} proved formally that money is a primitive substitute for historical memory: if a network possesses reliable, low-cost memory of past commitments and fulfillments, every allocation achievable with money is achievable without it, alongside richer conditional allocations.
+
+Under CIN's two-plane architecture, money's bundled functions unbundle cleanly as the network scales:
+\begin{itemize}
+  \item \textbf{Blind trust proxy between strangers (replaced).} Direct access to corroborated fulfillment receipts $e$ and domain-scoped trust profiles $T_j(c, t)$ lets counterparties verify reliability and physical provenance directly without relying on hoarded cash balances as proof of standing.
+  \item \textbf{Demand-signaling channel (replaced).} Structured demand objects $d_i$ paired with live physical capacity envelopes $C_k(t)$ carry far higher informational bandwidth than scalar prices, matching real needs directly to local supply.
+  \item \textbf{Working-capital clearing (transformed).} Closed inter-firm supply loops cancel directly in physical and clearing units through multilateral cycle netting \citep{fleischman2026cycles}. Acyclic working-capital gaps clear through turnover-bounded, zero-interest mutual credit lines ($\sum_i b_i = 0$) modeled on Switzerland's WIR Bank \citep{stodder2009wir} and Sardinia's Sardex \citep{iosifidis2018sardex}. Fraud-proof costly verification audits \citep{perezrichet2022falsification} deter strategic urgency inflation \citep{hurwicz1972decentralized}.
+  \item \textbf{Long-horizon physical investment (transformed).} Capital formation for multi-year infrastructure (power grids, fabrication plants, hospitals) shifts from compounding private debt toward cooperative capital funds \citep{meidner1978funds} fed by automated productive surpluses and triggered by public unmet-demand ledgers.
+  \item \textbf{Narrow transitional utility (retained during migration).} Legacy fiat currency remains useful at the outer boundary for non-essential discretionary trade, cross-jurisdiction settlement with non-participating regions, and gradual accounting bridges while real-economy production migrates onto open clearing.
+\end{itemize}
+
+\subsection{Architectural comparison and incremental migration}
+
+Table~\ref{tab:compare} contrasts the legacy client/server and fiat stack against CIN's non-executable data and malleable local software architecture.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Comparison between legacy client/server plus fiat coordination and the CIN two-plane architecture.}
+\label{tab:compare}
+\begin{tabularx}{\textwidth}{@{}P{2.55cm}P{5.45cm}Y@{}}
+\toprule
+Property & Legacy Client/Server + Fiat Stack & CIN Non-Executable Data + Malleable Local Stack \\
+\midrule
+Software Existence & Hosted remote service sold or monetized by external operators. & Local open-source tooling synthesized and sandboxed on user hardware. \\
+Optimization Target & Maximizes functional compression (one rigid codebase for millions). & Reduces functional compression to optimize human knowledge and environmental reach. \\
+Network Payload & Proprietary application logic, remote state, and opaque APIs. & Strictly non-executable typed data continuously iterated by federated agents. \\
+Demand Signal & Scalar price bids weighted by accumulated financial balances. & Multi-dimensional demand intents grounded in local sensing and matched to capacity. \\
+Trust Mechanism & Anonymous cash proxy paired with opaque corporate credit scoring. & Reciprocal boundary transparency; domain-scoped receipts ($k \ge 3f+1$); sealed interior vault. \\
+Physical-ASI Risk & High covert leverage; enables opaque superpower class and secret races. & Neutral leverage-scaled visibility exposes hidden escalation early across peer sensoriums. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Transitioning to this architecture does not require abolishing currency by decree. Adoption proceeds incrementally alongside existing institutions in three overlapping steps:
 \begin{enumerate}
-  \item \textbf{Phase I --- Local Open Software and Regional B2B Netting:} Households and small firms adopt local-first, open-source personal tools (eliminating SaaS subscription drag) while regional cooperatives deploy physical-unit multilateral clearing (\emph{Cycles}) and zero-interest mutual credit (WIR/Sardex) alongside fiat banking to insulate solvent real production from credit crunches.
-  \item \textbf{Phase II --- Public Procurement and Institutional Trust Standards:} Municipalities, public hospitals, universities, and credit unions make open local-first interoperability, expiring capability leases, and IETF SCITT verifiable institutional transparency non-coercive conditions of public contracting---rewarding honest, transparent institutions with lower transaction costs and high-trust demand flow.
-  \item \textbf{Phase III --- Cooperative Capital and Structural Contraction of Money-as-Veto:} As AI-driven automation lowers marginal production costs, Meidner cooperative equity funds vest productive surpluses into regional physical capacity and unconditional Universal Basic Services. Legacy fiat does not need to be banned; its sphere of coercion steadily contracts to marginal non-essential luxury markets as everyday human livelihood and real-economy production clear through local software and verifiable institutional trust.
+  \item \textbf{Local malleable tools over open schemas.} Communities and open-source builders deploy local agent-sandboxed software reading shared non-executable schemas for scheduling, inventory, and local trade, replacing hosted intermediaries wherever local hardware suffices.
+  \item \textbf{Regional multilateral clearing and verifiable receipts.} Cooperatives, small manufacturers, and credit unions pair local demand software with physical-unit cycle netting and zero-interest mutual credit, while public agencies adopt IETF SCITT transparency receipts and expiring capability leases in procurement.
+  \item \textbf{Leverage-scaled neutrality for high-impact physical systems.} As autonomous physical systems scale, public procurement, safety institutes, insurers, and federated clearing networks require reciprocal boundary transparency proportional to physical leverage $r$, progressively shifting real production from opaque financial gatekeeping to open trust-measured clearing.
 \end{enumerate}
 
 % ===============================================================
 \section{Conclusion}\label{sec:conclusion}
 
-The economic crisis unfolding alongside general artificial intelligence forces civilization to confront two entrenched conventions at once: that human cooperation must beg permission from speculative monetary balance sheets, and that everyday software must exist as a rented cloud service. Neither convention is a law of physics. As \citet{mason2026against} demonstrate, money is a constructed institution of social command whose apparent neutrality masks private planning by a few; and as \citet{kocherlakota1998memory} proved mathematically, money's genuine coordination utility reduces to a crude, lossy form of social memory.
+Money and client/server software solved real coordination problems for an era of scarce programmers and unavailable collective memory. Both designs now carry structural liabilities: opaque financial claims gate real cooperation, hosted software compresses users into external templates, and hidden physical-world AI capabilities risk splitting society into an opaque superpower class while driving covert escalation.
 
-By reclaiming software's natural state as \textbf{local-first, open-source tooling}---executing strictly on user hardware, coordinated only through thin neutral protocols, and sustained through shared maintenance commons---societies gain a polycentric demand layer that respects dispersed local knowledge without central-planning blindness. By pairing that software layer with \textbf{risk-scaled asymmetric institutional trust}, \textbf{multilateral physical clearing}, and \textbf{cooperative productive equity}, we replace money's veto power with high-resolution, human-contestable memory while guarding rigorously against social-credit surveillance and physical-scarcity illusions. Together with the companion CIN empirical benchmarks and finite-stewardship philosophy \citep{baker2026cin}, this blueprint outlines a durable, non-authoritarian path from money-as-veto to memory-as-protocol.
+Separating the network into a strictly non-executable shared data layer and an agent-managed local malleable software plane resolves these pressures at the architectural level. Trading away some centralized functional compression lets local open-source tools optimize human knowledge and extend operational reach through the environment. Pairing that local software layer with a neutral privacy-for-transparency bargain seals interior human life on local hardware while exposing external resource claims, physical actuation, and delivery track records to direct peer verification. As demand coordination and fulfillment memory move into this open software and transparency layer, money loses its monopoly over everyday exchange and contracts to narrow transitional clearing.
 
 \FloatBarrier
 {\small
