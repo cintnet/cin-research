@@ -9,6 +9,7 @@ Every package passes `100/100` static arXiv moderation, statistical-interval (ex
 - **`CIN-Thesis-Empirical` (`cin_sovereign_agent_systems`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/cin_sovereign_agent_systems/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`cin_sovereign_agent_systems.pdf`).
 - **`CIN-Philosophy-Political-Economy` (`cin_mortal_demurrage_philosophy`):** Philosophy & political-economy monograph (`main.tex`, `main.bbl`, `references.bib`, and compiled PDF `cin_mortal_demurrage_philosophy.pdf` — targeted for Zenodo / PhilArchive / SSRN).
 - **`CIN-Post-Monetary-Local-Software` (`cin_post_monetary_local_software`):** Systems working paper on local malleable software, non-executable data layers, and network-measured trust (`main.tex`, `main.bbl`, `references.bib`, and compiled PDF `cin_post_monetary_local_software.pdf` — Zenodo concept DOI [`10.5281/zenodo.24571818`](https://doi.org/10.5281/zenodo.24571818), resolves to the latest version).
+- **`CIN-Sampled-Replay-Auditing` (`cin_sampled_replay_auditing`):** Proof-carrying receipts, VRF sampled deterministic replay, Becker stake thresholds, and $\lceil \log_2 T \rceil$ Merkle bisection (`main.tex`, `main.bbl`, `references.bib`, `python preprints/cin_sampled_replay_auditing/experiment.py`, JSON outputs, vector PDF figures, and compiled PDF `cin_sampled_replay_auditing.pdf` — Zenodo DOI [`10.5281/zenodo.24710287`](https://doi.org/10.5281/zenodo.24710287)).
 - **`M03` (`m03_uncertainty_inversion_gate`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m03_uncertainty_inversion_gate/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m03_uncertainty_inversion_gate.pdf`).
 - **`M10` (`m10_second_internet_quic_fabric`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m10_second_internet_quic_fabric/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m10_second_internet_quic_fabric.pdf`).
 - **`M43` (`m43_fluid_division_of_labour`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m43_fluid_division_of_labour/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m43_fluid_division_of_labour.pdf`).
@@ -19,6 +20,7 @@ From the repository root (Python 3.10+, zero external packages required):
 
 ```bash
 python preprints/cin_sovereign_agent_systems/experiment.py
+python preprints/cin_sampled_replay_auditing/experiment.py
 python preprints/m03_uncertainty_inversion_gate/experiment.py
 python preprints/m10_second_internet_quic_fabric/experiment.py
 python preprints/m43_fluid_division_of_labour/experiment.py

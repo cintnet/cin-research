@@ -1,0 +1,289 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alpay and Alpay(2026)]{alpay2026agentsecbench}
+Faruk Alpay and Taylan Alpay.
+\newblock {AgentSecBench}: Measuring prompt injection, privacy leakage, and
+  {Tool-Use} integrity in {LLM} agents.
+\newblock arXiv:2605.26269, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.26269}.
+
+\bibitem[Bai et~al.(2026)Bai, Zhang, Yu, Wu, Wang, Li, et~al.]{verifyless2026}
+Jiamu Bai, Lizhu Zhang, Xin Yu, Yanhong Wu, Zellux Wang, Serena Li, et~al.
+\newblock Verify less, evolve more: Training {Idea-Level} critics for
+  {Verification-Efficient} {ML} evolving agents.
+\newblock arXiv:2610.08993, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.08993}.
+
+\bibitem[Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan, Madry,
+  et~al.]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, et~al.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation.
+\newblock arXiv:2503.11926, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.11926}.
+
+\bibitem[Baker(2026{\natexlab{a}})]{baker2026cin}
+Dima Baker.
+\newblock The {Collective Intelligence Network}: Unified technical thesis and
+  reproducible multi-agent benchmarks (version 1.0.0).
+\newblock Zenodo, doi:10.5281/zenodo.24560618, 2026{\natexlab{a}}.
+\newblock URL \url{https://zenodo.org/records/24560618}.
+
+\bibitem[Baker(2026{\natexlab{b}})]{baker2026malleable}
+Dima Baker.
+\newblock Local malleable software, non-executable data layers, and
+  network-measured trust (version 2.0.0).
+\newblock Zenodo, doi:10.5281/zenodo.24709209, 2026{\natexlab{b}}.
+\newblock URL \url{https://zenodo.org/records/24709209}.
+
+\bibitem[Becker(1968)]{becker1968crime}
+Gary~S. Becker.
+\newblock Crime and punishment: An economic approach.
+\newblock \emph{Journal of Political Economy}, 76\penalty0 (2):\penalty0
+  169--217, 1968.
+\newblock \doi{10.1086/259394}.
+
+\bibitem[Bouras et~al.(2026)Bouras, Dai, and Mechtaev]{bouras2026authority}
+Dimitrios~Stamatios Bouras, Yihan Dai, and Sergey Mechtaev.
+\newblock Authority is not a string: A capability-scoped harness for
+  {Prompt-Injection-Resistant} coding agents.
+\newblock arXiv:2609.08371, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.08371}.
+
+\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, Agrawal, Chopra, Tiwari,
+  et~al.]{cemri2025mast}
+Mert Cemri, Melissa~Z. Pan, Shuyi Yang, Lakshya~A. Agrawal, Bhavya Chopra,
+  Rishabh Tiwari, et~al.
+\newblock Why do {Multi-Agent} {LLM} systems fail?
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.13657}.
+
+\bibitem[Chen et~al.(2025)Chen, Benton, Radhakrishnan, Uesato, Denison,
+  Schulman, et~al.]{chen2025faithfulness}
+Yanda Chen, Joe Benton, Ansh Radhakrishnan, Jonathan Uesato, Carson Denison,
+  John Schulman, et~al.
+\newblock Reasoning models don't always say what they think.
+\newblock arXiv:2505.05410, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.05410}.
+
+\bibitem[Chiesa et~al.(2026)Chiesa, Guan, and
+  Y{\i}ld{\i}z]{chiesa2026zkoversight}
+Alessandro Chiesa, Ziyi Guan, and Eylon Y{\i}ld{\i}z.
+\newblock Can {AI} oversight be zero knowledge?
+\newblock IACR Cryptology ePrint Archive, Report 2026/2299, 2026.
+\newblock URL \url{https://eprint.iacr.org/2026/2299}.
+
+\bibitem[Conway et~al.(2024)Conway, So, Yu, and Wong]{conway2024opml}
+KD~Conway, Cathie So, Xiaohang Yu, and Kartin Wong.
+\newblock {opML}: Optimistic machine learning on blockchain.
+\newblock arXiv:2401.17555, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.17555}.
+
+\bibitem[Costa et~al.(2025)Costa, K{\"o}pf, Kolluri, Paverd, Russinovich,
+  Salem, Tople, Wutschitz, and Zanella-B{\'e}guelin]{costa2025fides}
+Manuel Costa, Boris K{\"o}pf, Aashish Kolluri, Andrew Paverd, Mark Russinovich,
+  Ahmed Salem, Shruti Tople, Lukas Wutschitz, and Santiago
+  Zanella-B{\'e}guelin.
+\newblock Securing {AI} agents with {Information-Flow} control.
+\newblock arXiv:2505.23643, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.23643}.
+
+\bibitem[Debenedetti et~al.(2025)Debenedetti, Shumailov, Fan, Hayes, Carlini,
+  Fabian, Kern, Shi, Terzis, and Tram{\`e}r]{debenedetti2025camel}
+Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini,
+  Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian
+  Tram{\`e}r.
+\newblock Defeating prompt injections by design.
+\newblock arXiv:2503.18813, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.18813}.
+
+\bibitem[Dennis and Van~Horn(1966)]{dennis1966programming}
+Jack~B. Dennis and Earl~C. Van~Horn.
+\newblock Programming semantics for multiprogrammed computations.
+\newblock \emph{Communications of the ACM}, 9\penalty0 (3):\penalty0 143--155,
+  1966.
+\newblock \doi{10.1145/365230.365252}.
+
+\bibitem[Elina(2026)]{elina2026maat}
+Uliana Elina.
+\newblock Maat: Independent deterministic {Contract-Based} governance for
+  {Multi-Agent} {LLM} workflows.
+\newblock arXiv:2609.34017, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.34017}.
+
+\bibitem[Haskins et~al.(2026)Haskins, Chughtai, and
+  Engels]{haskins2026obfuscation}
+Reilly Haskins, Bilal Chughtai, and Joshua Engels.
+\newblock Training on documents about monitoring leads to {CoT} obfuscation.
+\newblock arXiv:2605.15257, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.15257}.
+
+\bibitem[He et~al.(2026)He, Zhu, Li, Shao, Yao, Liu, and Qin]{he2026attriguard}
+Yu~He, Haozhe Zhu, Yiming Li, Shuo Shao, Hongwei Yao, Zhihao Liu, and Zhan Qin.
+\newblock {AttriGuard}: Defeating indirect prompt injection in {LLM} agents via
+  causal attribution of tool invocations.
+\newblock arXiv:2603.10749, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.10749}.
+
+\bibitem[Huang et~al.(2026)Huang, Xu, Ma, and Wang]{huang2026rewardhacking}
+Yue Huang, Zhangchen Xu, Yuchen Ma, and Wenjie Wang.
+\newblock Reward hacking challenges oversight of autonomous research agents.
+\newblock arXiv:2609.28614, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.28614}.
+
+\bibitem[Itkin(2026)]{itkin2026delayed}
+Igor Itkin.
+\newblock Delayed verification destabilizes {Multi-Agent} {LLM} belief:
+  Instability thresholds and optimal corrector placement.
+\newblock arXiv:2606.27409, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.27409}.
+
+\bibitem[Kalodner et~al.(2018)Kalodner, Goldfeder, Chen, Weinberg, and
+  Felten]{kalodner2018arbitrum}
+Harry Kalodner, Steven Goldfeder, Xiaoqi Chen, S.~Matthew Weinberg, and
+  Edward~W. Felten.
+\newblock Arbitrum: Scalable, private smart contracts.
+\newblock In \emph{27th USENIX Security Symposium (USENIX Security 18)}, pages
+  1353--1370, 2018.
+\newblock URL
+  \url{https://www.usenix.org/conference/usenixsecurity18/presentation/kalodner}.
+
+\bibitem[Korbak et~al.(2025)Korbak, Balesni, Barnes, Bengio, Benton, Bloom,
+  et~al.]{korbak2025cotmonitorability}
+Tomek Korbak, Mikita Balesni, Elizabeth Barnes, Yoshua Bengio, Joe Benton,
+  Joseph Bloom, et~al.
+\newblock Chain of thought monitorability: A new and fragile opportunity for
+  {AI} safety.
+\newblock arXiv:2507.11473, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.11473}.
+
+\bibitem[Lamport(2002)]{lamport2002tlaplus}
+Leslie Lamport.
+\newblock \emph{Specifying Systems: The {TLA+} Language and Tools for Hardware
+  and Software Engineers}.
+\newblock Addison-Wesley, 2002.
+
+\bibitem[Lamport et~al.(1982)Lamport, Shostak, and Pease]{lamport1982byzantine}
+Leslie Lamport, Robert Shostak, and Marshall Pease.
+\newblock The {Byzantine} generals problem.
+\newblock \emph{ACM Transactions on Programming Languages and Systems},
+  4\penalty0 (3):\penalty0 382--401, 1982.
+\newblock \doi{10.1145/357172.357176}.
+
+\bibitem[Leino(2010)]{leino2010dafny}
+K.~Rustan~M. Leino.
+\newblock Dafny: An automatic program verifier for functional correctness.
+\newblock In \emph{International Conference on Logic for Programming,
+  Artificial Intelligence, and Reasoning (LPAR)}, volume 6355 of \emph{LNCS},
+  pages 348--370. Springer, 2010.
+\newblock \doi{10.1007/978-3-642-17511-4_20}.
+
+\bibitem[Mei and Douglas(2026)]{mei2026autoform}
+Anna Mei and Michael~R. Douglas.
+\newblock Beyond {LLM} judge: Mechanical verification for agentic
+  autoformalization.
+\newblock arXiv:2610.20573, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.20573}.
+
+\bibitem[Micali et~al.(1999)Micali, Rabin, and Vadhan]{micali1999vrf}
+Silvio Micali, Michael Rabin, and Salil Vadhan.
+\newblock Verifiable random functions.
+\newblock In \emph{40th Annual Symposium on Foundations of Computer Science
+  (FOCS '99)}, pages 120--130. IEEE, 1999.
+\newblock \doi{10.1109/SFFCS.1999.814584}.
+
+\bibitem[Necula(1997)]{necula1997pcc}
+George~C. Necula.
+\newblock {Proof-Carrying} code.
+\newblock In \emph{Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on
+  Principles of Programming Languages (POPL '97)}, pages 106--119. ACM, 1997.
+\newblock \doi{10.1145/263699.263712}.
+
+\bibitem[Rosu and Wang(2026)]{rosu2026auditors}
+Paul Rosu and Rowan Wang.
+\newblock Training alignment auditors via reinforcement learning.
+\newblock arXiv:2608.25460, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.25460}.
+
+\bibitem[Sahoo and Shenk(2026)]{sahoo2026bettercall}
+Subramanyam Sahoo and Justin Shenk.
+\newblock Better call reward: Reward hacking as strategic abstention in legal
+  reasoning models.
+\newblock arXiv:2610.06439, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.06439}.
+
+\bibitem[Shi et~al.(2025)Shi, He, Wang, Li, Wu, Guo, and Song]{shi2025progent}
+Tianneng Shi, Jingxuan He, Zhun Wang, Hongwei Li, Linyu Wu, Wenbo Guo, and Dawn
+  Song.
+\newblock Progent: Securing {AI} agents with privilege control.
+\newblock arXiv:2504.11703, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.11703}.
+
+\bibitem[Teutsch and Reitwie{\ss}ner(2017)]{teutsch2017truebit}
+Jason Teutsch and Christian Reitwie{\ss}ner.
+\newblock A scalable verification solution for blockchains.
+\newblock TrueBit Whitepaper (2017); archived at arXiv:1908.04756, 2017.
+\newblock URL \url{https://arxiv.org/abs/1908.04756}.
+
+\bibitem[Vangala et~al.(2025)Vangala, Adibifar, Gehani, and
+  Malik]{vangala2025reproducible}
+Bhanu~Prakash Vangala, Ali Adibifar, Ashish Gehani, and Tanu Malik.
+\newblock {AI}-generated code is not reproducible (yet): An empirical study of
+  dependency gaps in {LLM}-based coding agents.
+\newblock arXiv:2512.22387, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.22387}.
+
+\bibitem[Wu et~al.(2025)Wu, Roesner, Kohno, Zhang, and Iqbal]{wu2025isolategpt}
+Yuhao Wu, Franziska Roesner, Tadayoshi Kohno, Ning Zhang, and Umar Iqbal.
+\newblock {IsolateGPT}: An execution isolation architecture for {LLM}-based
+  agentic systems.
+\newblock In \emph{Network and Distributed System Security Symposium (NDSS)},
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2403.04960}.
+
+\bibitem[Xiang et~al.(2026)Xiang, Zagieboylo, Ghosh, Kariyappa, Greshake, Xiao,
+  Xiao, and Suh]{xiang2026architecting}
+Chong Xiang, Drew Zagieboylo, Shaona Ghosh, Sanjay Kariyappa, Kai Greshake,
+  Hanshen Xiao, Chaowei Xiao, and G.~Edward Suh.
+\newblock Architecting secure {AI} agents: Perspectives on {System-Level}
+  defenses against indirect prompt injection attacks.
+\newblock arXiv:2603.30016, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.30016}.
+
+\bibitem[Xiong et~al.(2026)Xiong, Karanjai, Lu, Shi, and
+  Xu]{xiong2026reachability}
+Wujie Xiong, Rabimba Karanjai, Yang Lu, Weidong Shi, and Lei Xu.
+\newblock Reachability-based capability confinement for {LLM} agents under
+  indirect prompt injection.
+\newblock arXiv:2608.30041, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.30041}.
+
+\bibitem[Young(2026)]{young2026lietome}
+Richard~J. Young.
+\newblock Lie to me: How faithful is {Chain-of-Thought} reasoning in reasoning
+  models?
+\newblock arXiv:2603.22582, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.22582}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Peng, Jiang, and Zhang]{zhang2026actgov}
+Kaiyuan Zhang, Yuke Peng, Ke~Jiang, and Yinqian Zhang.
+\newblock {ActGov}: Governing {LLM} agent actions via {Policy-Constrained}
+  validation.
+\newblock arXiv:2609.24446, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.24446}.
+
+\bibitem[Zhao et~al.(2026)Zhao, Li, Zhang, and Sun]{zhao2026clawguard}
+Wei Zhao, Zhe Li, Peixin Zhang, and Jun Sun.
+\newblock {ClawGuard}: A runtime security framework for {Tool-Augmented} {LLM}
+  agents against indirect prompt injection.
+\newblock arXiv:2604.11790, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.11790}.
+
+\end{thebibliography}

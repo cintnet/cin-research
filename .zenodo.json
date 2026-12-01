@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "upload_type": "publication",
   "publication_type": "technicalnote",
-  "description": "Canonical five-layer systems architecture, alignment defense, post-AGI economic clearing specification (CIN-TECHNICAL-THESIS.md / PDF), companion empirical arXiv paper (cin_sovereign_agent_systems), curated reproducible preprints (M03, M10, M43), and deterministic multi-agent red-team/conservation simulations from the Collective Intelligence Network.",
+  "description": "Canonical five-layer systems architecture, alignment defense, post-AGI economic clearing specification (CIN-TECHNICAL-THESIS.md / PDF), companion empirical arXiv paper (cin_sovereign_agent_systems), sampled replay auditing paper (cin_sampled_replay_auditing), local malleable software paper (cin_post_monetary_local_software), curated reproducible preprints, and deterministic multi-agent red-team/conservation simulations from the Collective Intelligence Network.",
   "creators": [
     {
       "name": "Baker, Dima",
