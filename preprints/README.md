@@ -9,7 +9,7 @@ Every package passes `100/100` static arXiv moderation, statistical-interval (ex
 - **`CIN-Unified-Technical-Thesis` (`cin_technical_thesis`):** Canonical 24-page LaTeX/TikZ monograph (`main.tex`, `main.bbl`, `references.bib`, `generate_figures.py`, vector PDF figures, and `cin_technical_thesis.pdf` — Zenodo Concept DOI [`10.5281/zenodo.24560617`](https://doi.org/10.5281/zenodo.24560617)).
 - **`CIN-Thesis-Empirical` (`cin_sovereign_agent_systems`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/cin_sovereign_agent_systems/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`cin_sovereign_agent_systems.pdf`).
 - **`CIN-Philosophy-Political-Economy` (`cin_mortal_demurrage_philosophy`):** Philosophy & political-economy monograph (`main.tex`, `main.bbl`, `references.bib`, and compiled PDF `cin_mortal_demurrage_philosophy.pdf` — targeted for Zenodo / PhilArchive / SSRN).
-- **`CIN-Post-Monetary-Local-Software` (`cin_post_monetary_local_software`):** Systems working paper on local malleable software, non-executable data layers, and network-measured trust (`main.tex`, `main.bbl`, `references.bib`, and compiled PDF `cin_post_monetary_local_software.pdf` — Zenodo concept DOI [`10.5281/zenodo.24571818`](https://doi.org/10.5281/zenodo.24571818), resolves to the latest version).
+- **`CIN-Post-Monetary-Local-Software` (`cin_post_monetary_local_software`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/cin_post_monetary_local_software/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`cin_post_monetary_local_software.pdf`).
 - **`CIN-Sampled-Replay-Auditing` (`cin_sampled_replay_auditing`):** Proof-carrying receipts, VRF sampled deterministic replay, Becker stake thresholds, and $\lceil \log_2 T \rceil$ Merkle bisection (`main.tex`, `main.bbl`, `references.bib`, `python preprints/cin_sampled_replay_auditing/experiment.py`, JSON outputs, vector PDF figures, and compiled PDF `cin_sampled_replay_auditing.pdf` — Zenodo DOI [`10.5281/zenodo.24710287`](https://doi.org/10.5281/zenodo.24710287)).
 - **`CIN-Decentralized-Criticality` (`cin_decentralized_criticality`):** Jagged substrate survival, biological/scientific coordination isomorphisms, and Kinouchi-Copelli / Levina excitable-network criticality under expiring capability leases (`python preprints/cin_decentralized_criticality/experiment.py`, JSON outputs, vector PDF figures, and `cin_decentralized_criticality.pdf` — Zenodo DOI [`10.5281/zenodo.24718495`](https://doi.org/10.5281/zenodo.24718495)).
 - **`M03` (`m03_uncertainty_inversion_gate`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m03_uncertainty_inversion_gate/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m03_uncertainty_inversion_gate.pdf`).
@@ -22,6 +22,7 @@ From the repository root (Python 3.10+, zero external packages required):
 
 ```bash
 python preprints/cin_sovereign_agent_systems/experiment.py
+python preprints/cin_post_monetary_local_software/experiment.py
 python preprints/cin_sampled_replay_auditing/experiment.py
 python preprints/cin_decentralized_criticality/experiment.py
 python preprints/m03_uncertainty_inversion_gate/experiment.py

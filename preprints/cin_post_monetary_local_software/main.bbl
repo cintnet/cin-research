@@ -1,16 +1,32 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{46}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Baker(2026)]{baker2026cin}
+\bibitem[Baker(2026{\natexlab{a}})]{baker2026cin}
 Dima Baker.
 \newblock The {Collective Intelligence Network}: Unified technical thesis and
-  reproducible multi-agent benchmarks (version 1.0.0).
-\newblock Zenodo, doi:10.5281/zenodo.24560618, 2026.
-\newblock URL \url{https://zenodo.org/records/24560618}.
+  reproducible multi-agent benchmarks (version 2.0.0).
+\newblock Zenodo, doi:10.5281/zenodo.24711623, 2026{\natexlab{a}}.
+\newblock URL \url{https://zenodo.org/records/24711623}.
+
+\bibitem[Baker(2026{\natexlab{b}})]{baker2026criticality}
+Dima Baker.
+\newblock Why one giant model cannot survive a jagged world: Decentralized
+  coordination, heterogeneous survival, and poised criticality in the
+  {Collective Intelligence Network} (version 1.0.0).
+\newblock Zenodo, doi:10.5281/zenodo.24718495, 2026{\natexlab{b}}.
+\newblock URL \url{https://zenodo.org/records/24718495}.
+
+\bibitem[Baker(2026{\natexlab{c}})]{baker2026replay}
+Dima Baker.
+\newblock Auditing agent work through sampled deterministic replay:
+  Proof-carrying receipts, stake deterrence, and bisection dispute bounds
+  (version 1.0.0).
+\newblock Zenodo, doi:10.5281/zenodo.24710287, 2026{\natexlab{c}}.
+\newblock URL \url{https://zenodo.org/records/24710287}.
 
 \bibitem[Balkin(2016)]{balkin2016fiduciaries}
 Jack~M. Balkin.
@@ -30,6 +46,12 @@ Nick Bostrom.
 \newblock The vulnerable world hypothesis.
 \newblock \emph{Global Policy}, 10\penalty0 (4):\penalty0 455--476, 2019.
 \newblock \doi{10.1111/1758-5899.12718}.
+
+\bibitem[Bowker and Star(1999)]{bowker1999sorting}
+Geoffrey~C. Bowker and Susan~Leigh Star.
+\newblock \emph{Sorting Things Out: Classification and Its Consequences}.
+\newblock MIT Press, Cambridge, MA, 1999.
+\newblock \doi{10.7551/mitpress/6352.001.0001}.
 
 \bibitem[Brin(1998)]{brin1998transparent}
 David Brin.
@@ -80,6 +102,12 @@ Nadia Eghbal.
   Software}.
 \newblock Stripe Press, San Francisco, 2020.
 
+\bibitem[Engelbart(1962)]{engelbart1962augmenting}
+Douglas~C. Engelbart.
+\newblock Augmenting human intellect: A conceptual framework.
+\newblock Technical Report AFOSR-3223, Stanford Research Institute, Menlo Park,
+  CA, 1962.
+
 \bibitem[Fleischman et~al.(2026)]{fleischman2026cycles}
 Toma\v{z} Fleischman et~al.
 \newblock Deepening the secondary market: Integrating trade credit into market
@@ -118,6 +146,16 @@ Leonid Hurwicz.
 \newblock In C.~B. McGuire and Roy Radner, editors, \emph{Decision and
   Organization}, pages 297--336. North-Holland, 1972.
 
+\bibitem[Ihde(1990)]{ihde1990technology}
+Don Ihde.
+\newblock \emph{Technology and the Lifeworld: From Garden to Earth}.
+\newblock Indiana University Press, Bloomington, IN, 1990.
+
+\bibitem[Illich(1973)]{illich1973conviviality}
+Ivan Illich.
+\newblock \emph{Tools for Conviviality}.
+\newblock Harper \& Row, New York, 1973.
+
 \bibitem[Iosifidis et~al.(2018)Iosifidis, Charette, Airoldi, Littera,
   Tassiulas, and Christakis]{iosifidis2018sardex}
 George Iosifidis, Yanick Charette, Edoardo~M. Airoldi, Giuseppe Littera,
@@ -125,6 +163,12 @@ George Iosifidis, Yanick Charette, Edoardo~M. Airoldi, Giuseppe Littera,
 \newblock Cyclic motifs in the {Sardex} monetary network.
 \newblock \emph{Nature Human Behaviour}, 2:\penalty0 822--829, 2018.
 \newblock \doi{10.1038/s41562-018-0450-0}.
+
+\bibitem[Kay and Goldberg(1977)]{kay1977personal}
+Alan Kay and Adele Goldberg.
+\newblock Personal dynamic media.
+\newblock \emph{Computer}, 10\penalty0 (3):\penalty0 31--41, 1977.
+\newblock \doi{10.1109/C-M.1977.217672}.
 
 \bibitem[Keynes(1933)]{keynes1933monetary}
 John~Maynard Keynes.
@@ -157,12 +201,34 @@ Leslie Lamport, Robert Shostak, and Marshall Pease.
   4\penalty0 (3):\penalty0 382--401, 1982.
 \newblock \doi{10.1145/357172.357176}.
 
+\bibitem[Lessig(1999)]{lessig1999code}
+Lawrence Lessig.
+\newblock \emph{Code and Other Laws of Cyberspace}.
+\newblock Basic Books, New York, 1999.
+
 \bibitem[Levin(2019)]{levin2019computational}
 Michael Levin.
 \newblock The computational boundary of a ``self'': Developmental
   bioelectricity drives multicellularity and scale-free cognition.
 \newblock \emph{Frontiers in Psychology}, 10:\penalty0 2688, 2019.
 \newblock \doi{10.3389/fpsyg.2019.02688}.
+
+\bibitem[Litt et~al.(2020)Litt, Jackson, Millis, and Quaye]{litt2020wildcard}
+Geoffrey Litt, Daniel Jackson, Tyler Millis, and Jessica Quaye.
+\newblock End-user software customization by direct manipulation of tabular
+  data.
+\newblock In \emph{Proceedings of the 2020 ACM SIGPLAN International Symposium
+  on New Ideas, New Paradigms, and Reflections on Programming and Software
+  (Onward! '20)}, pages 18--36. ACM, 2020.
+\newblock \doi{10.1145/3426428.3426914}.
+
+\bibitem[Litt et~al.(2025)Litt, Horowitz, van Hardenberg, and
+  Matthews]{litt2025malleable}
+Geoffrey Litt, Josh Horowitz, Peter van Hardenberg, and Todd Matthews.
+\newblock Malleable software: Restoring user agency in a world of locked-down
+  apps.
+\newblock Ink \& Switch Research Essay, 2025.
+\newblock URL \url{https://www.inkandswitch.com/essay/malleable-software/}.
 
 \bibitem[Mason and Jayadev(2026)]{mason2026against}
 J.~W. Mason and Arjun Jayadev.
@@ -209,6 +275,19 @@ Eduardo Perez-Richet and Vasiliki Skreta.
 \newblock \emph{Econometrica}, 90\penalty0 (3):\penalty0 1109--1142, 2022.
 \newblock \doi{10.3982/ECTA16346}.
 
+\bibitem[Scott(1998)]{scott1998seeing}
+James~C. Scott.
+\newblock \emph{Seeing Like a State: How Certain Schemes to Improve the Human
+  Condition Have Failed}.
+\newblock Yale University Press, New Haven, CT, 1998.
+
+\bibitem[Stallman(2002)]{stallman2002free}
+Richard~M. Stallman.
+\newblock \emph{Free Software, Free Society: Selected Essays of {Richard M.
+  Stallman}}.
+\newblock GNU Press, Boston, MA, 2002.
+\newblock Edited by Joshua Gay.
+
 \bibitem[Stodder(2009)]{stodder2009wir}
 James Stodder.
 \newblock Complementary credit networks and macroeconomic stability:
@@ -221,5 +300,16 @@ James Stodder.
 Marilyn Strathern.
 \newblock `{I}mproving ratings': Audit in the {British} university system.
 \newblock \emph{European Review}, 5\penalty0 (3):\penalty0 305--321, 1997.
+
+\bibitem[Verbeek(2005)]{verbeek2005what}
+Peter-Paul Verbeek.
+\newblock \emph{What Things Do: Philosophical Reflections on Technology,
+  Agency, and Design}.
+\newblock Pennsylvania State University Press, University Park, PA, 2005.
+
+\bibitem[Winner(1980)]{winner1980artifacts}
+Langdon Winner.
+\newblock Do artifacts have politics?
+\newblock \emph{Daedalus}, 109\penalty0 (1):\penalty0 121--136, 1980.
 
 \end{thebibliography}

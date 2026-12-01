@@ -1,0 +1,63 @@
+{
+  "paper": "cin_post_monetary_local_software",
+  "version": "3.0.0",
+  "suite_1_refractive_mediation": {
+    "num_worlds": 500,
+    "n_users": 48,
+    "dim": 24,
+    "k_view": 6,
+    "regimes": {
+      "vendor_saas_lens": {
+        "authority_retention_mean": 0.6774,
+        "authority_retention_ci95": 0.0031,
+        "dyadic_fidelity_mean": 0.6899,
+        "dyadic_fidelity_ci95": 0.0042,
+        "local_context_coverage_mean": 0.2567,
+        "local_context_coverage_ci95": 0.0053
+      },
+      "foss_upstream_lens": {
+        "authority_retention_mean": 0.7783,
+        "authority_retention_ci95": 0.0026,
+        "dyadic_fidelity_mean": 0.7964,
+        "dyadic_fidelity_ci95": 0.0035,
+        "local_context_coverage_mean": 0.4548,
+        "local_context_coverage_ci95": 0.0051
+      },
+      "isolated_custom_apps": {
+        "authority_retention_mean": 0.9209,
+        "authority_retention_ci95": 0.0015,
+        "dyadic_fidelity_mean": 0.3255,
+        "dyadic_fidelity_ci95": 0.0065,
+        "local_context_coverage_mean": 0.9797,
+        "local_context_coverage_ci95": 0.0017
+      },
+      "cin_two_plane_malleable": {
+        "authority_retention_mean": 0.9209,
+        "authority_retention_ci95": 0.0015,
+        "dyadic_fidelity_mean": 0.9335,
+        "dyadic_fidelity_ci95": 0.0017,
+        "local_context_coverage_mean": 0.9797,
+        "local_context_coverage_ci95": 0.0017
+      }
+    }
+  },
+  "suite_2_multilateral_clearing": {
+    "num_worlds": 500,
+    "n_nodes": 36,
+    "n_orders": 110,
+    "regimes": {
+      "fiat_cash_tight": {
+        "real_demand_cleared_mean": 0.1566,
+        "real_demand_cleared_ci95": 0.0094
+      },
+      "bilateral_credit": {
+        "real_demand_cleared_mean": 0.4848,
+        "real_demand_cleared_ci95": 0.0074
+      },
+      "cin_cycle_mutual_credit": {
+        "real_demand_cleared_mean": 0.9837,
+        "real_demand_cleared_ci95": 0.0015
+      }
+    }
+  }
+}

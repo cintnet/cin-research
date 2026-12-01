@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 
 % ---------------------------------------------------------------
-% CIN Systems & Architecture Working Paper (Version 2.0.0)
+% CIN Systems & Architecture Working Paper (Version 3.0.0)
 % Compiles cleanly with Tectonic / XeLaTeX / pdfLaTeX + BibTeX.
 % ---------------------------------------------------------------
 \usepackage[T1]{fontenc}
@@ -43,45 +43,113 @@
 
 \author{\textbf{Dima Baker}\\
 Collective Intelligence Network\\
-{\small\texttt{https://cintnet.org} $\cdot$ Companion Technical Archive: \texttt{doi:10.5281/zenodo.24560618}}}
+{\small\texttt{https://cintnet.org} $\cdot$ Companion Technical Archive: \texttt{doi:10.5281/zenodo.24711623}}}
 
-\date{November 2026 (Version 2.0)}
+\date{December 1, 2026 (Version 3.0)}
 
 \begin{document}
 \maketitle
 
 % ===============================================================
 \begin{abstract}
-Money performs two operational jobs in a large economy: it signals demand across distant producers, and it acts as a compressed record of past contribution when trading partners do not know or trust each other. Standard internet architecture solves a parallel coordination problem through client/server applications, compressing shared logic onto remote servers because human programming labor has been scarce. Both designs rely on selective opacity and third-party intermediaries. This paper specifies an alternative architecture grounded in the Collective Intelligence Network (CIN) five-primitive stack. In this model, the shared network plane holds strictly non-executable data (demand records, physical capacity envelopes, cryptographic delivery receipts, and open schemas) iterated and optimized continuously by agents. Execution moves entirely to local open-source software: each person's cognitive model and local agent fleet build, adapt, and sandbox a malleable software layer on local hardware in direct support of that human. Trading away some centralized functional compression increases local compute overhead, while optimizing human knowledge and extending a person's operational reach through their environment. To replace legacy exchange and prevent asymmetric capability escalation as uneven AI capabilities enter the physical world, participants make a reciprocal privacy-for-neutrality trade: interior personal memory stays sealed on local hardware, while external resource claims, physical actuation, and fulfillment history become verifiably visible under one neutral protocol scaled by physical leverage. We detail the data objects, local sandbox boundaries, demand-matching protocols, physical-scarcity arbitration rules, and trust-measurement mechanics, and trace which utilities of money fade as this network matures.
+Money performs two operational jobs in a large economy: signaling demand across distant producers and recording past contribution among strangers. Client/server software solves a parallel coordination problem by compressing shared logic onto remote servers because human programming labor has been scarce. Conventional software also acts as a fixed refractive lens: vendor-defined schemas, defaults, and ranking rules force users to surrender functional authority over everyday decisions and skew how people perceive the world and relate to other humans. Even open-source licenses left non-programmers wearing someone else's prescription because modifying code was costly and network cooperation required joining one shared executable app. This paper specifies an alternative architecture grounded in the Collective Intelligence Network (CIN) five-primitive stack. The shared network plane holds strictly non-executable data (demand records, physical capacity envelopes, cryptographic delivery receipts, and open schemas) iterated continuously by agents. Execution moves to local open-source software: each person's 1:1 fiduciary cognitive model and local agent fleet synthesize and sandbox a malleable software lens on user hardware, restoring individual functional authority while letting peers coordinate over shared facts. Trading away some centralized functional compression increases local compute overhead while optimizing human knowledge and extending environmental reach. Participants also make a reciprocal privacy-for-neutrality trade: interior personal memory stays sealed locally, while external resource claims, physical actuation, and fulfillment history become verifiably visible scaled by physical leverage, narrowing legacy money to transitional clearing.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Collective Intelligence Network, non-executable data layer, malleable local software, agent-managed sandboxes, demand coordination, reciprocal transparency, money is memory, mutual credit.
+\noindent\textbf{Keywords:} Collective Intelligence Network, malleable local software, technological mediation, functional authority, non-executable data layer, agent-managed sandboxes, demand coordination, reciprocal transparency, mutual credit.
 
 % ===============================================================
 \section{Introduction}\label{sec:intro}
 
 Two engineering constraints shaped twentieth-century economic and computational infrastructure. First, human societies lacked low-cost, tamper-evident memory of commitments kept across strangers. Money filled that gap by providing a portable token that encoded past credit and signaled demand without requiring counterparties to inspect one another \citep{kocherlakota1998memory}. Second, writing and maintaining software required scarce human programmers. Networked computing therefore converged on client/server applications that compressed shared logic onto central servers operated as services for remote users.
 
-Both constraints are weakening at the same time. Capable AI models are driving the cost of synthesizing, modifying, and auditing open-source code toward the cost of local inference. Meanwhile, cryptographic provenance logs, hardware attestation, and federated transport allow networks to record real physical commitments and deliveries directly.
+That computational shortcut carried a deep governance cost. Contemporary software mediates nearly every institutional and interpersonal encounter, yet users do not define its categories, defaults, or decision rules. Adopting an application requires ceding functional authority to an external designer whose code acts like a prescription refractive lens, bending what the user notices in the surrounding world and scripting how humans relate to one another \citep{ihde1990technology, winner1980artifacts, lessig1999code}.
 
-These shifts raise a concrete systems question for the Collective Intelligence Network (CIN): if every person runs open-source local software supported by a dedicated 1:1 personal cognitive model \citep{baker2026cin}, how do demand management, software execution, transparency, and exchange work together?
+Both underlying constraints are now weakening at the same time. Capable AI models are driving the cost of synthesizing, modifying, and auditing open-source code toward the cost of local inference. Meanwhile, cryptographic provenance logs, hardware attestation, and sampled deterministic replay \citep{baker2026replay} allow networks to record and verify physical commitments directly.
+
+These shifts raise a concrete systems question for the Collective Intelligence Network (CIN): if every person runs open-source local software supported by a dedicated 1:1 personal cognitive model \citep{baker2026cin}, how do personal software sovereignty, demand management, transparency, and exchange work together?
 
 This paper specifies four coupled mechanisms:
 \begin{enumerate}
-  \item \textbf{A non-executable shared data layer and local malleable software (Section~\ref{sec:architecture}).} The shared network stores strictly non-executable data that agents update and refine continuously. Executable code lives locally as open-source software synthesized and sandboxed by each person's local agent fleet. Software stops existing as an economic service sold between people.
+  \item \textbf{Self-ground malleable lenses over a non-executable shared data layer (Section~\ref{sec:architecture}).} The shared network stores strictly non-executable data that agents update and refine continuously. Executable code lives locally as open-source software synthesized and sandboxed by each person's 1:1 model and local agent fleet. Separating shared facts from local execution restores individual functional authority over software mediation and ends software as an economic service sold between people.
   \item \textbf{Software-managed demand grounded in local sensing (Section~\ref{sec:demand}).} A person's local sensorium, sealed episodic memory vault, and 1:1 personal model convert observed household or producer needs into structured demand records across a Markov blanket boundary, matching them directly to published physical capacity.
   \item \textbf{Reciprocal transparency and network-measured trust (Section~\ref{sec:transparency}).} As uneven AI capabilities enter the physical world, covert capabilities can hand a small class unchecked superpowers and trigger dangerous escalation races \citep{dellacqua2023jagged, bostrom2019vulnerable}. Participants trade away external transactional and capability anonymity for a neutral transparency protocol while keeping interior personal memory sealed locally.
   \item \textbf{The changing utility of money (Section~\ref{sec:money}).} As direct demand routing and verifiable fulfillment histories take over money's informational and trust roles, legacy currency contracts to narrow transitional clearing functions while multilateral physical netting and bounded zero-interest mutual credit clear real production.
 \end{enumerate}
 
 % ===============================================================
-\section{Non-executable data layers and local malleable software}\label{sec:architecture}
+\section{Refractive mediation, non-executable data layers, and local malleable software}\label{sec:architecture}
 
 \subsection{Why software ceases to exist as a service to others}
 
 In conventional computing, software is built by one organization and operated as a remote service for external users. That client/server split makes sense when software authoring is expensive: one engineering team writes one codebase, deploys it centrally, and serves millions of identical clients over the network.
 
 When AI models make generating, verifying, and modifying open-source code cheap on consumer hardware, the economic reason for operating software as a service for other people disappears. Software is non-rivalrous \citep{benkler2002coase}; once an open specification or library exists, copying and adapting it locally incurs no physical scarcity beyond local compute. In CIN, software reverts to local tooling executed on the user's own hardware for that user's own tasks. One person does not pay another person to host application logic on their behalf, and no third-party server sits between a person and their data \citep{kleppmann2019local}.
+
+\subsection{Software as a refractive lens: functional authority, relational skew, and why open source alone fell short}\label{sec:refraction}
+
+Treating client/server computing purely as a cost problem misses its deeper political effect: contemporary software operates as an instrument of behavioral governance over its users. Philosophers of technology observe that mediating instruments never act as neutral windowpanes onto reality. Like an optical lens, every mediating artifact simultaneously amplifies features of the world that fit its geometry and attenuates or hides features that do not \citep{ihde1990technology, verbeek2005what}.
+
+Formally, let $x \in \mathcal{X}$ denote a person's surrounding physical and social environment, including shared facts, requests, and ongoing commitments with other humans $j \neq i$. An executable software application $S_v$ built by an external vendor or institution $v$ acts as a composite mediating operator,
+\begin{equation}
+  S_v = \bigl(\Pi_v,\; \Gamma_v,\; \Omega_v\bigr), \qquad \hat{x}_i = \Pi_v(x), \qquad a_i \in \Omega_v\bigl(\hat{x}_i,\, \Gamma_v\bigr),
+  \label{eq:lens}
+\end{equation}
+where $\Pi_v : \mathcal{X} \to \mathcal{V}_v$ is a perceptual projection determining what information is surfaced, ranked, or suppressed; $\Gamma_v$ is a relational ontology fixing how human beings, roles, and obligations are classified; and $\Omega_v$ is an action menu constraining which operations are effortless, defaulted, or impossible.
+
+Under standard software design, adopting $S_v$ forces person $i$ to surrender \textbf{functional authority} over the micro-decisions encoded in $(\Pi_v, \Gamma_v, \Omega_v)$ \citep{stallman2002free, winner1980artifacts, lessig1999code}. Three distortions follow directly from wearing a third party's prescription lens:
+\begin{enumerate}
+  \item \textbf{Epistemic refraction.} Feeds, dashboards, and alert thresholds sort the world according to the vendor's engagement, billing, or administrative metrics. Relevant local context that falls outside $\Pi_v$ disappears from view, much as state cadastral maps erase vernacular local practice to make populations legible from above \citep{scott1998seeing}.
+  \item \textbf{Relational skew between humans.} When two neighbors, clinicians, teachers, or coworkers interact through $S_v$, the software's classification schema $\Gamma_v$ defines their relationship \citep{bowker1999sorting}. Nuanced human reciprocity is compressed into star ratings, ticket queues, engagement counters, or rigid permission tiers. What Ivan \citet{illich1973conviviality} termed a \emph{radical monopoly} emerges when people can no longer coordinate socially except through an institutional tool that scripts how they treat one another.
+  \item \textbf{Atrophy of individual definition.} Because $\Omega_v$ presents pre-packaged workflows rather than inspectable primitives, users adapt their daily habits to fit the software's state machine instead of shaping the tool to match their own judgment and needs.
+\end{enumerate}
+
+Earlier computing reformers recognized pieces of this problem, yet two structural barriers prevented them from restoring everyday functional authority. First, the \emph{free and open-source software movement} diagnosed unjust developer control over users and secured legal permission to inspect and modify source code \citep{stallman2002free}. Legal freedom, however, did not confer practical synthesis capacity: while human programming labor remained scarce, non-programmers could not realistically fork, audit, and maintain bespoke software, leaving them dependent on upstream maintainers' design choices. Second, pioneers of \emph{personal dynamic media} and \emph{malleable software} envisioned computing environments that users could reshape on the fly \citep{engelbart1962augmenting, kay1977personal, litt2020wildcard, litt2025malleable}. Yet as long as network protocols bundled shared data together with remote executable workflows, cooperating with another person required adopting the same application $S_v$. One user could not unilaterally alter their interface or decision logic without breaking compatibility with peers.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=3pt, align=center, inner sep=5.5pt, line width=0.85pt},
+  lens/.style={draw, rounded corners=8pt, align=center, inner sep=5.5pt, line width=1.0pt},
+  arr/.style={-{Latex[length=2.1mm]}, line width=0.9pt},
+  darr/.style={{Latex[length=2.1mm]}-{Latex[length=2.1mm]}, line width=0.9pt}
+]
+% Panel A: Prescriptive Vendor Mediation
+\node[font=\small\bfseries, text=sienna, anchor=west] at (-8.3, 4.75) {(a) Conventional Software: Shared Third-Party Prescription Lens};
+
+\node[box, draw=black!65, fill=black!4, text width=2.45cm, minimum height=1.60cm] (pa1) at (-6.85, 3.10) {\textbf{Person $i$}\\[2pt]{\scriptsize Cedes functional authority}};
+\node[lens, draw=sienna, fill=sienna!10, text width=4.55cm, minimum height=1.85cm] (vlens) at (-0.65, 3.10) {\textbf{Vendor App $S_v = (\Pi_v, \Gamma_v, \Omega_v)$}\\[2pt]{\scriptsize Fixed schema, ranking rules, and workflows}\\{\scriptsize Optimized for operator metrics}};
+\node[box, draw=black!65, fill=black!4, text width=2.45cm, minimum height=1.60cm] (pa2) at (5.55, 3.10) {\textbf{Person $j$ \& World}\\[2pt]{\scriptsize Seen only through $S_v$'s categories}};
+
+\draw[arr, sienna] (pa2.west) -- node[above=2pt, font=\scriptsize, text=sienna, align=center] {Raw reality\\$x$} (vlens.east);
+\draw[arr, sienna] (vlens.west) -- node[above=2pt, font=\scriptsize, text=sienna, align=center] {Skewed view\\$\Pi_v(x)$} (pa1.east);
+\draw[arr, sienna!80, dashed] (pa1.south) .. controls (-3.8, 1.35) and (2.5, 1.35) .. node[below=2pt, font=\scriptsize, text=sienna] {Scripted actions $\Omega_v$ and vendor relational tiers $\Gamma_v$} (pa2.south);
+
+% Divider
+\draw[black!22, line width=0.7pt] (-8.3, 0.75) -- (7.0, 0.75);
+
+% Panel B: CIN Self-Ground Malleable Lenses over Shared Inert Data
+\node[font=\small\bfseries, text=forest, anchor=west] at (-8.3, 0.20) {(b) CIN Architecture: Self-Ground Local Lenses Over Non-Executable Shared Data};
+
+\node[box, draw=forest!85, fill=forest!6, text width=2.05cm, minimum height=1.65cm] (pb1) at (-7.05, -1.55) {\textbf{Person $i$}\\[2pt]{\scriptsize Retains authority}};
+\node[lens, draw=forest, fill=forest!11, text width=2.65cm, minimum height=1.75cm] (li) at (-3.95, -1.55) {\textbf{Local Lens $S_i$}\\[2pt]{\scriptsize Ground by $i$'s model}\\{\scriptsize $(\Pi_i, \Gamma_i, \Omega_i)$}};
+\node[box, draw=slate!90, fill=slate!9, text width=2.85cm, minimum height=1.75cm] (data) at (-0.65, -1.55) {\textbf{Shared Facts $D$}\\[2pt]{\scriptsize Non-executable}\\{\scriptsize Open schemas}};
+\node[lens, draw=forest, fill=forest!11, text width=2.65cm, minimum height=1.75cm] (lj) at (2.65, -1.55) {\textbf{Local Lens $S_j$}\\[2pt]{\scriptsize Ground by $j$'s model}\\{\scriptsize $(\Pi_j, \Gamma_j, \Omega_j) \neq S_i$}};
+\node[box, draw=forest!85, fill=forest!6, text width=2.05cm, minimum height=1.65cm] (pb2) at (5.75, -1.55) {\textbf{Person $j$}\\[2pt]{\scriptsize Retains authority}};
+
+\draw[darr, forest] (pb1.east) -- (li.west);
+\draw[darr, slate] (li.east) -- (data.west);
+\draw[darr, slate] (data.east) -- (lj.west);
+\draw[darr, forest] (lj.east) -- (pb2.west);
+\node[font=\scriptsize, text=black!75] at (-0.65, -2.95) {Peers cooperate over identical verified facts $D$ without wearing the same corporate prescription ($S_i \neq S_j$).};
+\end{tikzpicture}%
+}
+\caption{Contrast in technological mediation. (a)~Conventional hosted or monolithic applications interpose one vendor-prescribed refractive lens $S_v$ between participants, skewing perception and scripting social relations. (b)~Decoupling strictly non-executable shared data $D$ from 1:1 fiduciary code synthesis lets each person grind an independent local software lens ($S_i \neq S_j$) while preserving full interoperability.}
+\label{fig:refraction}
+\end{figure}
+
+CIN dissolves both barriers simultaneously by pairing a \textbf{strictly non-executable shared data layer} with a \textbf{1:1 fiduciary personal model} (Figure~\ref{fig:refraction}). Because the network carries only inert, schema-typed facts $D$ and zero remote executable workflows, social coordination is decoupled from application binaries. Meanwhile, person $i$'s 1:1 cognitive model, bound by a statutory duty of loyalty exclusively to person $i$ \citep{balkin2016fiduciaries, baker2026cin}, supplies the local engineering labor required to synthesize, audit, and reshape a personal software lens $S_i = (\Pi_i, \Gamma_i, \Omega_i)$ on user hardware. Person $i$ defines how alerts, priorities, analytical views, and interpersonal boundaries operate for them, while neighbor or trading partner $j$ reads and writes the same verified data records through an independently ground lens $S_j \neq S_i$. Software shifts from an external prescription imposed on human relationships to a convivial, self-ground optical instrument \citep{illich1973conviviality}.
 
 \subsection{Separating non-executable shared data from the local soft layer}
 
@@ -131,16 +199,17 @@ Replacing client/server applications requires splitting networked systems cleanl
 \label{fig:twoplane}
 \end{figure}
 
-\subsection{The compression trade-off: optimizing knowledge and environmental reach}
+\subsection{The compression trade-off: optimizing knowledge, environmental reach, and survival diversity}
 
 Deploying a separate malleable software layer on every user's machine appears inefficient under classic server-engineering metrics. Centralized client/server software maximizes \textbf{functional compression}: one compiled application serves millions of people through identical code paths, minimizing duplicate computation and developer labor.
 
-That compression carries a severe epistemic cost. Forcing diverse human needs into a single fixed interface strips away local context, limits what questions a user can ask of surrounding data, and puts operational control in the hands of whoever runs the server.
+That compression carries a severe epistemic and systemic cost. Forcing diverse human needs into a single fixed interface strips away local context, limits what questions a user can ask of surrounding data, puts operational control in the hands of whoever runs the server, and couples millions of participants to identical software blind spots \citep{baker2026criticality}.
 
-CIN deliberately trades away some functional compression in favor of two higher-value objectives:
+CIN deliberately trades away some functional compression in favor of three higher-value objectives:
 \begin{enumerate}
   \item \textbf{Optimizing human knowledge.} Because the local soft layer is shaped directly by a 1:1 personal model reading the user's grounded history, interfaces, models, and analytical tools conform to the user's actual mental models and physical circumstances \citep{clark1998extended}. Users inspect raw shared data through views built for their own understanding.
   \item \textbf{Extending reach through the environment.} Local agent fleets can compose new sensors, hardware controllers, data feeds, and peer protocols on demand without waiting for a vendor product roadmap. In biological terms, this expands each person's operational cognitive light cone \citep{levin2019computational} while keeping execution custody local.
+  \item \textbf{Preserving heterogeneous resilience across jagged environments.} When participants synthesize diverse local software tools rather than relying on one shared application stack, local model or workflow errors stay uncorrelated across households and producers instead of triggering simultaneous network-wide failures \citep{baker2026criticality}.
 \end{enumerate}
 
 Two practical engineering boundaries apply to this model. First, asynchronous message routing, multilateral cycle discovery, and public transparency logs require shared network persistence when individual devices go offline. CIN handles these through thin, open-source, federated data relays (analogous to packet routers and DNS roots) that move and store signed non-executable data without running proprietary application logic. Second, removing hosted software service revenue changes how shared open-source kernels, cryptographic libraries, and data schemas are maintained \citep{eghbal2020working, meluso2024invisible}. Core protocol maintenance is supported as shared public infrastructure through cooperative endowments, public digital-infrastructure funding, and verified non-transferable maintenance attribution that earns governance weight in protocol updates.
@@ -253,7 +322,7 @@ Under CIN's two-plane architecture, money's bundled functions unbundle cleanly a
 \begin{itemize}
   \item \textbf{Blind trust proxy between strangers (replaced).} Direct access to corroborated fulfillment receipts $e$ and domain-scoped trust profiles $T_j(c, t)$ lets counterparties verify reliability and physical provenance directly without relying on hoarded cash balances as proof of standing.
   \item \textbf{Demand-signaling channel (replaced).} Structured demand objects $d_i$ paired with live physical capacity envelopes $C_k(t)$ carry far higher informational bandwidth than scalar prices, matching real needs directly to local supply.
-  \item \textbf{Working-capital clearing (transformed).} Closed inter-firm supply loops cancel directly in physical and clearing units through multilateral cycle netting \citep{fleischman2026cycles}. Acyclic working-capital gaps clear through turnover-bounded, zero-interest mutual credit lines ($\sum_i b_i = 0$) modeled on Switzerland's WIR Bank \citep{stodder2009wir} and Sardinia's Sardex \citep{iosifidis2018sardex}. Fraud-proof costly verification audits \citep{perezrichet2022falsification} deter strategic urgency inflation \citep{hurwicz1972decentralized}.
+  \item \textbf{Working-capital clearing (transformed).} Closed inter-firm supply loops cancel directly in physical and clearing units through multilateral cycle netting \citep{fleischman2026cycles}. Acyclic working-capital gaps clear through turnover-bounded, zero-interest mutual credit lines ($\sum_i b_i = 0$) modeled on Switzerland's WIR Bank \citep{stodder2009wir} and Sardinia's Sardex \citep{iosifidis2018sardex}. Sampled deterministic replay receipts \citep{baker2026replay} and fraud-proof costly verification audits \citep{perezrichet2022falsification} deter strategic urgency inflation \citep{hurwicz1972decentralized}.
   \item \textbf{Long-horizon physical investment (transformed).} Capital formation for multi-year infrastructure (power grids, fabrication plants, hospitals) shifts from compounding private debt toward cooperative capital funds \citep{meidner1978funds} fed by automated productive surpluses and triggered by public unmet-demand ledgers.
   \item \textbf{Narrow transitional utility (retained during migration).} Legacy fiat currency remains useful at the outer boundary for non-essential discretionary trade, cross-jurisdiction settlement with non-participating regions, and gradual accounting bridges while real-economy production migrates onto open clearing.
 \end{itemize}
@@ -272,6 +341,7 @@ Table~\ref{tab:compare} contrasts the legacy client/server and fiat stack agains
 Property & Legacy Client/Server + Fiat Stack & CIN Non-Executable Data + Malleable Local Stack \\
 \midrule
 Software Existence & Hosted remote service sold or monetized by external operators. & Local open-source tooling synthesized and sandboxed on user hardware. \\
+Functional Authority & Ceded to third-party prescription lens ($\Pi_v, \Gamma_v, \Omega_v$) that scripts social relations. & Retained by user; 1:1 fiduciary model grinds custom lens $S_i \neq S_j$ over shared facts. \\
 Optimization Target & Maximizes functional compression (one rigid codebase for millions). & Reduces functional compression to optimize human knowledge and environmental reach. \\
 Network Payload & Proprietary application logic, remote state, and opaque APIs. & Strictly non-executable typed data continuously iterated by federated agents. \\
 Demand Signal & Scalar price bids weighted by accumulated financial balances. & Multi-dimensional demand intents grounded in local sensing and matched to capacity. \\
@@ -288,12 +358,54 @@ Transitioning to this architecture does not require abolishing currency by decre
   \item \textbf{Leverage-scaled neutrality for high-impact physical systems.} As autonomous physical systems scale, public procurement, safety institutes, insurers, and federated clearing networks require reciprocal boundary transparency proportional to physical leverage $r$, progressively shifting real production from opaque financial gatekeeping to open trust-measured clearing.
 \end{enumerate}
 
+\subsection{Reproducible simulation benchmarks}\label{sec:benchmarks}
+
+To test the structural predictions of Sections~\ref{sec:architecture}--\ref{sec:money}, the companion script \texttt{experiment.py} evaluates two paired Common-Random-Number Monte Carlo suites across $W = 500$ independent worlds each (Table~\ref{tab:benchmarks}). Every random world state is generated upfront prior to regime evaluation so no RNG phase drift occurs across architectures, and all monetary and mutual-credit flows enforce exact integer conservation.
+
+\begin{enumerate}
+  \item \textbf{Suite 1: Refractive mediation vs.\ self-ground malleable lenses.} Each world contains $N = 48$ participants facing $D = 24$ environmental and interpersonal attributes under an interface attention budget of $k = 6$ visible dimensions across $40$ individual choices and $36$ dyadic collaborations. A \emph{Vendor SaaS Lens} projects all users onto one rank-$6$ subspace tilted toward operator engagement metrics. An \emph{Upstream FOSS Lens} removes operator bias while assuming realistic programmer scarcity ($8\%$ of users manually customize source code; $92\%$ run the upstream population-average default). \emph{Isolated Custom Apps} let every user's 1:1 model synthesize a personal lens ($\sigma = 0.055$ estimation noise) without a shared non-executable data schema, causing $65\%$ of dyadic collaborations to fail executable-workflow interoperability. The \emph{CIN Two-Plane Stack} pairs 1:1 local lens synthesis with strictly non-executable shared schemas $D$. As Table~\ref{tab:benchmarks} shows, Vendor SaaS depresses individual functional-authority retention to $0.6774 \pm 0.0031$ and preserves each user's top-priority local context dimension only $25.67\%$ of the time. Upstream FOSS improves both metrics ($0.7783$, $45.48\%$) yet still leaves most non-programmers inside a shared template. Isolated Custom Apps recover individual authority ($0.9209$) and local context coverage ($97.97\%$) at the cost of collapsing dyadic coordination ($0.3255$). Only decoupling non-executable shared facts from local fiduciary lens synthesis achieves high individual authority ($0.9209 \pm 0.0015$), local context coverage ($97.97\% \pm 0.17\%$), and dyadic relational fidelity ($0.9335 \pm 0.0017$) simultaneously.
+  \item \textbf{Suite 2: Real demand clearing under liquidity contraction.} Each world models a $36$-node regional producer-household network submitting $110$ indivisible orders ($180$--$520$ cents) with ample physical capacity envelopes ($400$--$1{,}200$ units) during a cash contraction ($60$--$280$ cents initial cash per node). Pure \emph{Fiat Cash-in-Advance} clears only $15.66\% \pm 0.94\%$ of physically feasible demand before cash velocity stalls. Adding pairwise \emph{Bilateral Trade Credit} ($350$-cent pairwise limit) raises clearing to $48.48\% \pm 0.74\%$. \emph{CIN Multilateral Cycle Netting plus Bounded Zero-Interest Mutual Credit} ($-750$-unit floor, strict zero-sum invariant $\sum_i b_i = 0$) clears $98.37\% \pm 0.15\%$ of physically feasible demand without external currency.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Paired simulation benchmarks across $W = 500$ worlds per suite (mean $\pm$ $95\%$ CI; reproduced via \texttt{python experiment.py}).}
+\label{tab:benchmarks}
+\begin{tabularx}{\textwidth}{@{}P{4.25cm}YYY@{}}
+\toprule
+Suite 1: Software Mediation Regime & Authority Retention & Local Context Coverage & Dyadic Relational Fidelity \\
+\midrule
+Vendor SaaS Prescription Lens ($S_v$) & $0.6774 \pm 0.0031$ & $25.67\% \pm 0.53\%$ & $0.6899 \pm 0.0042$ \\
+Upstream FOSS Default ($8\%$ coders) & $0.7783 \pm 0.0026$ & $45.48\% \pm 0.51\%$ & $0.7964 \pm 0.0035$ \\
+Isolated Custom Apps (no shared $D$) & $0.9209 \pm 0.0015$ & $97.97\% \pm 0.17\%$ & $0.3255 \pm 0.0065$ \\
+\textbf{CIN Two-Plane Malleable ($S_i \neq S_j$)} & $\mathbf{0.9209 \pm 0.0015}$ & $\mathbf{97.97\% \pm 0.17\%}$ & $\mathbf{0.9335 \pm 0.0017}$ \\
+\midrule
+Suite 2: Regional Clearing Regime & Feasible Cleared & Conservation Invariant & Fiat Required \\
+\midrule
+Fiat Cash-in-Advance (tight liquidity) & $15.66\% \pm 0.94\%$ & $\sum_i c_i(t) = \sum_i c_i(0)$ & Yes (bottleneck) \\
+Cash + Pairwise Bilateral Credit & $48.48\% \pm 0.74\%$ & Pairwise zero-sum & Partial \\
+\textbf{CIN Cycle Netting + Mutual Credit} & $\mathbf{98.37\% \pm 0.15\%}$ & $\mathbf{\sum_i b_i(t) = 0}$ & \textbf{None} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Limitations and threats to validity}\label{sec:limitations}
+
+Four operational limitations bound the architecture and simulations presented here:
+\begin{enumerate}
+  \item \textbf{Local inference hardware and energy floor.} Synthesizing, auditing, and sandboxing malleable software locally requires capable edge accelerators and local memory. Until efficient local inference hardware is universally affordable, lower-resourced households must rely on cooperatively owned neighborhood compute appliances sealed with hardware memory encryption rather than purely wearable compute.
+  \item \textbf{Schema ossification vs.\ semantic fragmentation.} Moving execution out of the network places governance weight on open non-executable schemas. If schemas freeze prematurely, they reintroduce classification bias \citep{bowker1999sorting}; if every locality invents incompatible schemas without translation mappings, cross-regional demand matching degrades toward the isolated-app failure mode measured in Suite~1.
+  \item \textbf{Analog-hole verification limits.} Cryptographic signatures and sampled deterministic replay verify software transformations after capture, yet physical delivery quality and sensor spoofing remain bound by physical inspection costs \citep{fu2018sensors}. High-trust regional clearing still depends on independent human and multi-vendor physical spot checks.
+  \item \textbf{Stylized simulation distributions.} Suites~1 and~2 use Dirichlet preference priors and synthetic supply-ring topologies to isolate structural trade-offs cleanly. Field deployments must calibrate credit floors, turnover decay rates, and schema translation error against empirical regional trade matrices.
+\end{enumerate}
+
 % ===============================================================
 \section{Conclusion}\label{sec:conclusion}
 
-Money and client/server software solved real coordination problems for an era of scarce programmers and unavailable collective memory. Both designs now carry structural liabilities: opaque financial claims gate real cooperation, hosted software compresses users into external templates, and hidden physical-world AI capabilities risk splitting society into an opaque superpower class while driving covert escalation.
+Money and client/server software solved real coordination problems for an era of scarce programmers and unavailable collective memory. Both designs now carry structural liabilities: opaque financial claims gate real cooperation, third-party software acts as a fixed refractive lens that strips users of functional authority over how they perceive the world and relate to other humans, and hidden physical-world AI capabilities risk splitting society into an opaque superpower class while driving covert escalation.
 
-Separating the network into a strictly non-executable shared data layer and an agent-managed local malleable software plane resolves these pressures at the architectural level. Trading away some centralized functional compression lets local open-source tools optimize human knowledge and extend operational reach through the environment. Pairing that local software layer with a neutral privacy-for-transparency bargain seals interior human life on local hardware while exposing external resource claims, physical actuation, and delivery track records to direct peer verification. As demand coordination and fulfillment memory move into this open software and transparency layer, money loses its monopoly over everyday exchange and contracts to narrow transitional clearing.
+Separating the network into a strictly non-executable shared data layer and an agent-managed local malleable software plane resolves these pressures at the architectural level. Decoupling shared facts from local execution lets each person's 1:1 fiduciary model grind a custom local software lens without breaking cooperation with neighbors who choose different tools. Trading away some centralized functional compression optimizes human knowledge, extends operational reach through the environment, and preserves resilience across jagged real-world conditions. Pairing that local software layer with a neutral privacy-for-transparency bargain seals interior human life on local hardware while exposing external resource claims, physical actuation, and delivery track records to direct peer verification. As demand coordination and fulfillment memory move into this open software and transparency layer, money loses its monopoly over everyday exchange and contracts to narrow transitional clearing.
 
 \FloatBarrier
 {\small
