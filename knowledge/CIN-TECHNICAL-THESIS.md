@@ -4,7 +4,7 @@
 **Version:** 2.0.0  
 **Date:** December 1, 2026  
 **Author:** Dima Baker (`Collective Intelligence Network Research & Engineering`)  
-**Zenodo Concept DOI (all versions):** `https://doi.org/10.5281/zenodo.24560617`  
+**Zenodo DOI (v2.0.0):** `https://doi.org/10.5281/zenodo.24711623` (Concept DOI: `https://doi.org/10.5281/zenodo.24560617`)  
 **Compiled Monograph PDF (24 pp., vector diagrams):** [`knowledge/CIN-TECHNICAL-THESIS.pdf`](CIN-TECHNICAL-THESIS.pdf)  
 **LaTeX & Figure Source:** [`preprints/cin_technical_thesis/`](../preprints/cin_technical_thesis/)  
 **Companion Protocol Schemas:** `https://github.com/cintnet/cin-protocols`  
