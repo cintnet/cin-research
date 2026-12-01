@@ -1,0 +1,534 @@
+\begin{thebibliography}{82}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acemoglu(2025)]{acemoglu2025macro}
+Daron Acemoglu.
+\newblock The simple macroeconomics of {AI}.
+\newblock \emph{Economic Policy}, 40\penalty0 (121):\penalty0 13--58, 2025.
+\newblock \doi{10.1093/epolic/eiae042}.
+
+\bibitem[Acharya(2026)]{acharya2026twoledger}
+Vivek Acharya.
+\newblock The two-ledger model: Transaction-grain cost accounting for
+  multi-agent {AI} systems across clouds, models, and systems of record.
+\newblock \emph{arXiv preprint arXiv:2611.06989}, 2026.
+
+\bibitem[Arrow and Hurwicz(1958)]{arrow1958stability}
+Kenneth~J. Arrow and Leonid Hurwicz.
+\newblock On the stability of the competitive equilibrium, {I}.
+\newblock \emph{Econometrica}, 26\penalty0 (4):\penalty0 522--552, 1958.
+
+\bibitem[Bach(2009)]{bach2009psi}
+Joscha Bach.
+\newblock \emph{Principles of Synthetic Intelligence: {PSI}: An Architecture of
+  Motivated Cognition}.
+\newblock Oxford University Press, 2009.
+
+\bibitem[Bach(2012)]{bach2012micropsi}
+Joscha Bach.
+\newblock {MicroPsi} 2: The next generation of the {MicroPsi} framework.
+\newblock In \emph{Artificial General Intelligence (AGI 2012), Lecture Notes in
+  Artificial Intelligence}, volume 7716, pages 11--20. Springer, 2012.
+\newblock \doi{10.1007/978-3-642-35506-6_2}.
+
+\bibitem[Bainbridge(1983)]{bainbridge1983ironies}
+Lisanne Bainbridge.
+\newblock Ironies of automation.
+\newblock \emph{Automatica}, 19\penalty0 (6):\penalty0 775--779, 1983.
+\newblock \doi{10.1016/0005-1098(83)90046-8}.
+
+\bibitem[Baker(2026{\natexlab{a}})]{baker2026mortal}
+Dima Baker.
+\newblock Mortal computation, decaying claims, and asymmetric transparency:
+  Constitutional political economy for sovereign human-model dyads.
+\newblock Technical report, Collective Intelligence Network,
+  2026{\natexlab{a}}.
+\newblock Open monograph in \texttt{cintnet/cin-research}.
+
+\bibitem[Baker(2026{\natexlab{b}})]{baker2026replay}
+Dima Baker.
+\newblock Auditing agent work through sampled deterministic replay:
+  Proof-carrying receipts, stake deterrence, and bisection dispute bounds.
+\newblock Technical Report Version 1.0.0, Collective Intelligence Network,
+  2026{\natexlab{b}}.
+\newblock Zenodo DOI:
+  \href{https://doi.org/10.5281/zenodo.24710287}{\texttt{10.5281/zenodo.24710287}}.
+
+\bibitem[Baker(2026{\natexlab{c}})]{baker2026software}
+Dima Baker.
+\newblock Local malleable software, non-executable data layers, and
+  network-measured trust.
+\newblock Technical Report Version 2.0.0, Collective Intelligence Network,
+  2026{\natexlab{c}}.
+\newblock Zenodo DOI:
+  \href{https://doi.org/10.5281/zenodo.24709209}{\texttt{10.5281/zenodo.24709209}}.
+
+\bibitem[Balkin(2016)]{balkin2016fiduciaries}
+Jack~M. Balkin.
+\newblock Information fiduciaries and the first amendment.
+\newblock \emph{UC Davis Law Review}, 49\penalty0 (4):\penalty0 1183--1234,
+  2016.
+
+\bibitem[Becker(1968)]{becker1968crime}
+Gary~S. Becker.
+\newblock Crime and punishment: An economic approach.
+\newblock \emph{Journal of Political Economy}, 76\penalty0 (2):\penalty0
+  169--217, 1968.
+
+\bibitem[Berdoz et~al.(2026)Berdoz, Rugli, and Wattenhofer]{berdoz2026agree}
+Fr{\'e}d{\'e}ric Berdoz, Leonardo Rugli, and Roger Wattenhofer.
+\newblock Can {AI} agents agree?
+\newblock \emph{arXiv preprint arXiv:2603.01213}, 2026.
+
+\bibitem[Bessa et~al.(2026)Bessa, Mazar{\'e}, Szilvasy,
+  et~al.]{bessa2026emeans}
+Swann Bessa, Pierre-Emmanuel Mazar{\'e}, Gergely Szilvasy, et~al.
+\newblock e-means: Outperforming k-means (in one-tenth the epochs).
+\newblock \emph{arXiv preprint arXiv:2611.09501}, 2026.
+
+\bibitem[Birkholz et~al.(2023)Birkholz, Thaler, Richardson, Smith, and
+  Pan]{birkholz2023rats}
+Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan.
+\newblock Remote {ATtestation} {procedureS} ({RATS}) architecture.
+\newblock RFC 9334, Internet Engineering Task Force, 2023.
+\newblock URL \url{https://www.rfc-editor.org/rfc/rfc9334}.
+
+\bibitem[Bostrom(2019)]{bostrom2019vulnerable}
+Nick Bostrom.
+\newblock The vulnerable world hypothesis.
+\newblock \emph{Global Policy}, 10\penalty0 (4):\penalty0 455--476, 2019.
+\newblock \doi{10.1111/1758-5899.12718}.
+
+\bibitem[Brin(1998)]{brin1998transparent}
+David Brin.
+\newblock \emph{The Transparent Society: Will Technology Force Us to Choose
+  Between Privacy and Freedom?}
+\newblock Addison-Wesley, 1998.
+
+\bibitem[Cahyono(2026)]{cahyono2026sticky}
+Joshua~Adrian Cahyono.
+\newblock Sticky collusion: Persistence of {LLM} agent collusion after
+  incentive removal and partner replacement.
+\newblock \emph{arXiv preprint arXiv:2610.39660}, 2026.
+
+\bibitem[Chen et~al.(2024)Chen, Piet, Sitawarin, and Wagner]{chen2024struq}
+Sizhe Chen, Julien Piet, Chawin Sitawarin, and David Wagner.
+\newblock {StruQ}: Defending against prompt injection with structured queries.
+\newblock \emph{arXiv preprint arXiv:2402.06363}, 2024.
+
+\bibitem[Christiano(2019)]{christiano2019failure}
+Paul Christiano.
+\newblock What failure looks like.
+\newblock Alignment Forum, 2019.
+\newblock URL
+  \url{https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like}.
+
+\bibitem[Christiano and Xu(2022)]{christiano2022mad}
+Paul Christiano and Mark Xu.
+\newblock Mechanistic anomaly detection and {ELK}.
+\newblock Alignment Research Center, 2022.
+\newblock URL
+  \url{https://www.alignment.org/blog/mechanistic-anomaly-detection-and-elk/}.
+
+\bibitem[Christiano et~al.(2021)Christiano, Cotra, and Xu]{christiano2021elk}
+Paul Christiano, Ajeya Cotra, and Mark Xu.
+\newblock Eliciting latent knowledge: How to tell if your eyes deceive you.
+\newblock Technical report, Alignment Research Center, 2021.
+
+\bibitem[Clark and Chalmers(1998)]{clark1998extended}
+Andy Clark and David~J. Chalmers.
+\newblock The extended mind.
+\newblock \emph{Analysis}, 58\penalty0 (1):\penalty0 7--19, 1998.
+\newblock \doi{10.1093/analys/58.1.7}.
+
+\bibitem[({\natexlab{a}})]{c2pa2024spec}
+\emph{{C2PA} Technical Specification, Version 2.1}.
+\newblock Coalition for Content Provenance and Authenticity,
+  2024{\natexlab{a}}.
+\newblock URL
+  \url{https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html}.
+
+\bibitem[Crawford(2013)]{crawford2013hidden}
+Kate Crawford.
+\newblock The hidden biases in big data.
+\newblock \emph{Harvard Business Review}, 2013.
+
+\bibitem[Debenedetti et~al.(2025)Debenedetti, Shumailov, Fan, Hayes, Carlini,
+  Fabian, Kern, Shi, Terzis, and Tram{\`e}r]{debenedetti2025camel}
+Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini,
+  Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian
+  Tram{\`e}r.
+\newblock Defeating prompt injections by design.
+\newblock \emph{arXiv preprint arXiv:2503.18813}, 2025.
+
+\bibitem[Dell'Acqua et~al.(2023)Dell'Acqua, McFowland, Mollick, Lifshitz-Assaf,
+  Kellogg, Rajendran, Krayer, Candelon, and Lakhani]{dellacqua2023jagged}
+Fabrizio Dell'Acqua, Edward McFowland, Ethan~R. Mollick, Hila Lifshitz-Assaf,
+  Katherine Kellogg, Saran Rajendran, Lisa Krayer, Fran{\c{c}}ois Candelon, and
+  Karim~R. Lakhani.
+\newblock Navigating the jagged technological frontier: Field experimental
+  evidence of the effects of {AI} on knowledge worker productivity and quality.
+\newblock Working Paper 24-013, Harvard Business School, 2023.
+
+\bibitem[Dennis and Van~Horn(1966)]{dennis1966programming}
+Jack~B. Dennis and Earl~C. Van~Horn.
+\newblock Programming semantics for multiprogrammed computations.
+\newblock \emph{Communications of the ACM}, 9\penalty0 (3):\penalty0 143--155,
+  1966.
+\newblock \doi{10.1145/365230.365252}.
+
+\bibitem[({\natexlab{b}})]{dmtf2024spdm}
+\emph{Security Protocol and Data Model ({SPDM}) Specification, {DSP0274}}.
+\newblock Distributed Management Task Force, 2024{\natexlab{b}}.
+\newblock URL \url{https://www.dmtf.org/standards/spdm}.
+
+\bibitem[Engel et~al.(2023)Engel, Somasundaram, Goesele, et~al.]{engel2023aria}
+Jakob Engel, Kiran Somasundaram, Michael Goesele, et~al.
+\newblock Project {Aria}: A new tool for egocentric multi-modal {AI} research.
+\newblock \emph{arXiv preprint arXiv:2308.13561}, 2023.
+
+\bibitem[Engelbart(1962)]{engelbart1962augmenting}
+Douglas~C. Engelbart.
+\newblock Augmenting human intellect: A conceptual framework.
+\newblock Technical Report AFOSR-3223, Stanford Research Institute, 1962.
+
+\bibitem[Falliere et~al.(2011)Falliere, O~Murchu, and
+  Chien]{falliere2011stuxnet}
+Nicolas Falliere, Liam O~Murchu, and Eric Chien.
+\newblock {W32.Stuxnet} dossier, version 1.4.
+\newblock Technical report, Symantec Security Response, 2011.
+
+\bibitem[Fleischman et~al.(2026)Fleischman, Buchman,
+  et~al.]{fleischman2026cycles}
+Toma{\v{z}} Fleischman, Ethan Buchman, et~al.
+\newblock Deepening the secondary market: Integrating trade credit into market
+  clearing with the cycles protocol.
+\newblock \emph{arXiv preprint arXiv:2605.02436}, 2026.
+
+\bibitem[Friston(2013)]{friston2013life}
+Karl Friston.
+\newblock Life as we know it.
+\newblock \emph{Journal of the Royal Society Interface}, 10\penalty0
+  (86):\penalty0 20130475, 2013.
+\newblock \doi{10.1098/rsif.2013.0475}.
+
+\bibitem[Friston(2019)]{friston2019fep}
+Karl Friston.
+\newblock A free energy principle for a particular physics.
+\newblock \emph{arXiv preprint arXiv:1906.10184}, 2019.
+
+\bibitem[Fu and Xu(2018)]{fu2018sensors}
+Kevin Fu and Wenyuan Xu.
+\newblock Risks of trusting the physics of sensors.
+\newblock \emph{Communications of the ACM}, 61\penalty0 (2):\penalty0 20--23,
+  2018.
+\newblock \doi{10.1145/3176402}.
+
+\bibitem[Gassend et~al.(2002)Gassend, Clarke, van Dijk, and
+  Devadas]{gassend2002puf}
+Blaise Gassend, Dwaine Clarke, Marten van Dijk, and Srinivas Devadas.
+\newblock Silicon physical random functions.
+\newblock In \emph{Proceedings of the 9th ACM Conference on Computer and
+  Communications Security (CCS)}, pages 148--160, 2002.
+\newblock \doi{10.1145/586110.586132}.
+
+\bibitem[Gesell(1916)]{gesell1916natural}
+Silvio Gesell.
+\newblock \emph{Die nat{\"u}rliche Wirtschaftsordnung durch Freiland und
+  Freigeld (The Natural Economic Order)}.
+\newblock Roman-Verlag, 1916.
+
+\bibitem[Grauman et~al.(2022)Grauman, Westbury, Byrne,
+  et~al.]{grauman2022ego4d}
+Kristen Grauman, Andrew Westbury, Eugene Byrne, et~al.
+\newblock {Ego4D}: Around the world in 3,000 hours of egocentric video.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 18995--19012, 2022.
+
+\bibitem[Grauman et~al.(2024)Grauman, Westbury, Torresani,
+  et~al.]{grauman2024egoexo}
+Kristen Grauman, Andrew Westbury, Lorenzo Torresani, et~al.
+\newblock {Ego-Exo4D}: Understanding skilled human activity from first- and
+  third-person perspectives.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 19383--19400, 2024.
+
+\bibitem[Greenblatt et~al.(2024)Greenblatt, Shlegeris, Sachan, and
+  Roger]{greenblatt2024control}
+Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, and Fabien Roger.
+\newblock {AI} control: Improving safety despite intentional subversion.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+
+\bibitem[Harrington(2008)]{harrington2008leniency}
+Joseph~E. Harrington.
+\newblock Optimal corporate leniency programs.
+\newblock \emph{Journal of Industrial Economics}, 56\penalty0 (2):\penalty0
+  215--246, 2008.
+\newblock \doi{10.1111/j.1467-6451.2008.00339.x}.
+
+\bibitem[Hayek(1945)]{hayek1945knowledge}
+Friedrich~A. Hayek.
+\newblock The use of knowledge in society.
+\newblock \emph{American Economic Review}, 35\penalty0 (4):\penalty0 519--530,
+  1945.
+
+\bibitem[Hinton(2022)]{hinton2022mortal}
+Geoffrey Hinton.
+\newblock The forward-forward algorithm: Some preliminary investigations.
+\newblock \emph{arXiv preprint arXiv:2212.13345}, 2022.
+
+\bibitem[Hossain and Sar{\i}y{\"u}ce(2026)]{hossain2026ktruss}
+Jakir Hossain and Ahmet~Erdem Sar{\i}y{\"u}ce.
+\newblock Core-based hierarchies for efficient {GraphRAG}.
+\newblock \emph{arXiv preprint arXiv:2603.05207}, 2026.
+
+\bibitem[Hu et~al.(2026)Hu, Hu, Guo, et~al.]{hu2026cascadeledger}
+Miaobo Hu, Shuhao Hu, Xiaobo Guo, et~al.
+\newblock {CascadeLedger}: Counterfactual auditing of information and resource
+  integrity in {LLM} cascades.
+\newblock \emph{arXiv preprint arXiv:2610.20668}, 2026.
+
+\bibitem[Hurwicz(1972)]{hurwicz1972decentralized}
+Leonid Hurwicz.
+\newblock On informationally decentralized systems.
+\newblock In C.~B. McGuire and Roy Radner, editors, \emph{Decision and
+  Organization}, pages 297--336. North-Holland, 1972.
+
+\bibitem[Iosifidis et~al.(2018)Iosifidis, Charette, Airoldi, Littera,
+  Tassiulas, and Christakis]{iosifidis2018sardex}
+George Iosifidis, Yanick Charette, Edoardo~M. Airoldi, Giuseppe Littera,
+  Leandros Tassiulas, and Nicholas~A. Christakis.
+\newblock Cyclic motifs in the {Sardex} monetary network.
+\newblock \emph{Nature Human Behaviour}, 2:\penalty0 822--829, 2018.
+\newblock \doi{10.1038/s41562-018-0450-0}.
+
+\bibitem[Kalodner et~al.(2018)Kalodner, Goldfeder, Chen, Weinberg, and
+  Felten]{kalodner2018arbitrum}
+Harry Kalodner, Steven Goldfeder, Xiaoqi Chen, S.~Matthew Weinberg, and
+  Edward~W. Felten.
+\newblock Arbitrum: Scalable, private smart contracts.
+\newblock In \emph{27th USENIX Security Symposium}, pages 1353--1370, 2018.
+
+\bibitem[Keynes(1936)]{keynes1936general}
+John~Maynard Keynes.
+\newblock \emph{The General Theory of Employment, Interest and Money}.
+\newblock Macmillan, 1936.
+
+\bibitem[Kleppmann et~al.(2019)Kleppmann, Wiggins, van Hardenberg, and
+  McGranaghan]{kleppmann2019localfirst}
+Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.
+\newblock Local-first software: You own your data, in spite of the cloud.
+\newblock In \emph{Proceedings of the 2019 ACM SIGPLAN International Symposium
+  on New Ideas, New Paradigms, and Reflections on Programming and Software
+  (Onward!)}, pages 154--178, 2019.
+\newblock \doi{10.1145/3359591.3359737}.
+
+\bibitem[Korinek and Suh(2024)]{korinek2024scenarios}
+Anton Korinek and Donghyun Suh.
+\newblock Scenarios for the transition to {AGI}.
+\newblock Working Paper 32255, National Bureau of Economic Research, 2024.
+
+\bibitem[Kutasov et~al.(2025)Kutasov, Loughridge, Sun,
+  et~al.]{kutasov2025shade}
+Jon Kutasov, Chloe Loughridge, Yuqi Sun, et~al.
+\newblock Evaluating control protocols for untrusted {AI} agents.
+\newblock \emph{arXiv preprint arXiv:2511.02997}, 2025.
+
+\bibitem[Kwa et~al.(2025)Kwa, West, Becker, et~al.]{kwa2025longtasks}
+Thomas Kwa, Ben West, Joel Becker, et~al.
+\newblock Measuring {AI} ability to complete long software tasks.
+\newblock \emph{arXiv preprint arXiv:2503.14499}, 2025.
+
+\bibitem[Lamport et~al.(1982)Lamport, Shostak, and Pease]{lamport1982byzantine}
+Leslie Lamport, Robert Shostak, and Marshall Pease.
+\newblock The {Byzantine} generals problem.
+\newblock \emph{ACM Transactions on Programming Languages and Systems},
+  4\penalty0 (3):\penalty0 382--401, 1982.
+\newblock \doi{10.1145/357172.357176}.
+
+\bibitem[Leveson(2011)]{leveson2011safer}
+Nancy~G. Leveson.
+\newblock \emph{Engineering a Safer World: Systems Thinking Applied to Safety}.
+\newblock MIT Press, 2011.
+
+\bibitem[Levin(2019)]{levin2019boundary}
+Michael Levin.
+\newblock The computational boundary of a ``self'': Developmental
+  bioelectricity drives multicellularity and scale-free cognition.
+\newblock \emph{Frontiers in Psychology}, 10:\penalty0 2688, 2019.
+\newblock \doi{10.3389/fpsyg.2019.02688}.
+
+\bibitem[Meidner(1978)]{meidner1978funds}
+Rudolf Meidner.
+\newblock \emph{Employee Investment Funds: An Approach to Collective Capital
+  Formation}.
+\newblock George Allen \& Unwin, 1978.
+
+\bibitem[Micali et~al.(1999)Micali, Rabin, and Vadhan]{micali1999vrf}
+Silvio Micali, Michael Rabin, and Salil Vadhan.
+\newblock Verifiable random functions.
+\newblock In \emph{40th Annual Symposium on Foundations of Computer Science
+  (FOCS)}, pages 120--130. IEEE, 1999.
+\newblock \doi{10.1109/SFFCS.1999.814584}.
+
+\bibitem[{Model Evaluation and Threat Research
+  (METR)}(2026)]{metr2026acceleration}
+{Model Evaluation and Threat Research (METR)}.
+\newblock Independent assessment of {AI} {R\&D} acceleration at {Anthropic} in
+  october 2026.
+\newblock Technical report, METR, 2026.
+\newblock URL
+  \url{https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/}.
+
+\bibitem[Morris et~al.(2024)Morris, Sohl-Dickstein, Fiedel, Warkentin, Dafoe,
+  Faust, Farabet, and Legg]{morris2024levels}
+Meredith~Ringel Morris, Jascha Sohl-Dickstein, Noah Fiedel, Tris Warkentin,
+  Allan Dafoe, Aleksandra Faust, Cl{\'e}ment Farabet, and Shane Legg.
+\newblock Position: Levels of {AGI} for operationalizing progress on the path
+  to {AGI}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML), PMLR 235}, pages 36308--36321, 2024.
+
+\bibitem[Myerson and Satterthwaite(1983)]{myerson1983efficient}
+Roger~B. Myerson and Mark~A. Satterthwaite.
+\newblock Efficient mechanisms for bilateral trading.
+\newblock \emph{Journal of Economic Theory}, 29\penalty0 (2):\penalty0
+  265--281, 1983.
+\newblock \doi{10.1016/0022-0531(83)90048-0}.
+
+\bibitem[Nakamura et~al.(2026)Nakamura, Kumar, Das,
+  et~al.]{nakamura2026colosseum}
+Mason Nakamura, Abhinav Kumar, Saswat Das, et~al.
+\newblock Colosseum: Auditing collusion in cooperative multi-agent systems.
+\newblock \emph{arXiv preprint arXiv:2602.15198}, 2026.
+
+\bibitem[Necula(1997)]{necula1997pcc}
+George~C. Necula.
+\newblock Proof-carrying code.
+\newblock In \emph{Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on
+  Principles of Programming Languages (POPL)}, pages 106--119, 1997.
+\newblock \doi{10.1145/263699.263712}.
+
+\bibitem[Nordhaus(2021)]{nordhaus2021singularity}
+William~D. Nordhaus.
+\newblock Are we approaching an economic singularity? {Information} technology
+  and the future of economic growth.
+\newblock \emph{American Economic Journal: Macroeconomics}, 13\penalty0
+  (1):\penalty0 299--332, 2021.
+\newblock \doi{10.1257/mac.20170105}.
+
+\bibitem[Ostrom(1990)]{ostrom1990commons}
+Elinor Ostrom.
+\newblock \emph{Governing the Commons: The Evolution of Institutions for
+  Collective Action}.
+\newblock Cambridge University Press, 1990.
+
+\bibitem[Ostrom(2010)]{ostrom2010polycentric}
+Elinor Ostrom.
+\newblock Beyond markets and states: Polycentric governance of complex economic
+  systems.
+\newblock \emph{American Economic Review}, 100\penalty0 (3):\penalty0 641--672,
+  2010.
+\newblock \doi{10.1257/aer.100.3.641}.
+
+\bibitem[Parr et~al.(2022)Parr, Pezzulo, and Friston]{parr2022active}
+Thomas Parr, Giovanni Pezzulo, and Karl~J. Friston.
+\newblock \emph{Active Inference: The Free Energy Principle in Mind, Brain, and
+  Behavior}.
+\newblock MIT Press, 2022.
+
+\bibitem[Perez-Richet and Skreta(2022)]{perezrichet2022test}
+Eduardo Perez-Richet and Vasiliki Skreta.
+\newblock Test design under falsification.
+\newblock \emph{Econometrica}, 90\penalty0 (3):\penalty0 1109--1142, 2022.
+\newblock \doi{10.3982/ECTA16346}.
+
+\bibitem[Ramji et~al.(2026)Ramji, Vander~Vos, Zeng, et~al.]{ramji2026anduin}
+Reza Ramji, Preston Vander~Vos, Ziming Zeng, et~al.
+\newblock Anduin: A sybil-resistant agentic marketplace reputation system.
+\newblock \emph{arXiv preprint arXiv:2611.05586}, 2026.
+
+\bibitem[Rose et~al.(2026)Rose, Cullen, Abdelnabi, et~al.]{rose2026narcbench}
+Aaron Rose, Carissa Cullen, Sahar Abdelnabi, et~al.
+\newblock Detecting multi-agent collusion through multi-agent interpretability.
+\newblock \emph{arXiv preprint arXiv:2604.01151}, 2026.
+
+\bibitem[Shi et~al.(2026)Shi, Zhang, and Yang]{shi2026emergent}
+Xinrui Shi, Yanzhe Zhang, and Diyi Yang.
+\newblock Emergent collusion in long-horizon {LLM} agent interaction.
+\newblock \emph{arXiv preprint arXiv:2609.24967}, 2026.
+
+\bibitem[Sjoding et~al.(2020)Sjoding, Dickson, Iwashyna, Gay, and
+  Valley]{sjoding2020oximetry}
+Michael~W. Sjoding, Robert~P. Dickson, Theodore~J. Iwashyna, Steven~E. Gay, and
+  Thomas~S. Valley.
+\newblock Racial bias in pulse oximetry measurement.
+\newblock \emph{New England Journal of Medicine}, 383\penalty0 (25):\penalty0
+  2477--2478, 2020.
+\newblock \doi{10.1056/NEJMc2029240}.
+
+\bibitem[Stodder(2009)]{stodder2009wir}
+James Stodder.
+\newblock Complementary credit networks and macroeconomic stability:
+  {Switzerland}'s {Wirtschaftsring}.
+\newblock \emph{Journal of Economic Behavior \& Organization}, 72\penalty0
+  (1):\penalty0 79--95, 2009.
+\newblock \doi{10.1016/j.jebo.2009.06.002}.
+
+\bibitem[Tailor(2025)]{tailor2025whisper}
+Om~Tailor.
+\newblock Audit the whisper: Detecting steganographic collusion in multi-agent
+  {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2510.04303}, 2025.
+
+\bibitem[Teutsch and Reitwie{\ss}ner(2019)]{teutsch2019truebit}
+Jason Teutsch and Christian Reitwie{\ss}ner.
+\newblock A scalable verification solution for blockchains.
+\newblock \emph{arXiv preprint arXiv:1908.04756}, 2019.
+
+\bibitem[({\natexlab{c}})]{tcg2020dice}
+\emph{Hardware Requirements for a Device Identifier Composition Engine
+  ({DICE})}.
+\newblock Trusted Computing Group, 2020{\natexlab{c}}.
+
+\bibitem[Tulving(1972)]{tulving1972episodic}
+Endel Tulving.
+\newblock Episodic and semantic memory.
+\newblock In Endel Tulving and Wayne Donaldson, editors, \emph{Organization of
+  Memory}, pages 381--403. Academic Press, 1972.
+
+\bibitem[Tulving(2002)]{tulving2002episodic}
+Endel Tulving.
+\newblock Episodic memory: From mind to brain.
+\newblock \emph{Annual Review of Psychology}, 53:\penalty0 1--25, 2002.
+\newblock \doi{10.1146/annurev.psych.53.100901.135114}.
+
+\bibitem[Waghmare and Sufi(2026)]{waghmare2026supplier}
+Deepak Waghmare and Shaad Sufi.
+\newblock Keep the process, change the supplier: Runtime governance for
+  tool-using {AI} agents.
+\newblock \emph{arXiv preprint arXiv:2611.26966}, 2026.
+
+\bibitem[Wald(1945)]{wald1945sequential}
+Abraham Wald.
+\newblock Sequential tests of statistical hypotheses.
+\newblock \emph{Annals of Mathematical Statistics}, 16\penalty0 (2):\penalty0
+  117--186, 1945.
+
+\bibitem[Wei et~al.(2026)Wei, Adan, Llerena, et~al.]{wei2026fraudbench}
+Kevin Wei, Sumaya~Nur Adan, Stephan Llerena, et~al.
+\newblock {FraudBench}: A legal evaluation of {AI} deception.
+\newblock \emph{arXiv preprint arXiv:2611.12167}, 2026.
+
+\bibitem[Zhan et~al.(2026)Zhan, Forough, Zhang, et~al.]{zhan2026airlock}
+Zhonghao Zhan, Javad Forough, Yefan Zhang, et~al.
+\newblock Airlock: Bounding the multi-agent blast radius via selective online
+  containment.
+\newblock \emph{arXiv preprint arXiv:2611.06727}, 2026.
+
+\end{thebibliography}

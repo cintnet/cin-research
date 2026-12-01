@@ -1,6 +1,6 @@
 # Collective Intelligence Network — Open Research & Reproducible Benchmarks (`cintnet/cin-research`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24560618.svg)](https://doi.org/10.5281/zenodo.24560618)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24560617.svg)](https://doi.org/10.5281/zenodo.24560617)
 
 Canonical technical monograph, arXiv-ready empirical systems papers, deterministic multi-agent red-team and clearing wind tunnels, 43-lab alignment dossiers, 30-authority sovereign governance papers, and the 348-organisation Institutional Atlas from the [Collective Intelligence Network](https://cintnet.org).
 
@@ -8,7 +8,7 @@ Canonical technical monograph, arXiv-ready empirical systems papers, determinist
 
 | Artifact | Format | Description |
 | :--- | :--- | :--- |
-| **Unified Technical Thesis** | [`CIN-TECHNICAL-THESIS.md`](knowledge/CIN-TECHNICAL-THESIS.md) · [`PDF`](knowledge/CIN-TECHNICAL-THESIS.pdf) | Complete 5-layer architecture specification, formal invariants (`C1–C4`), adversary taxonomy (`A1–A6`), post-AGI economic clearing, asymmetric transparency, and unsolved problems. |
+| **Unified Technical Thesis (v2.0)** | [`CIN-TECHNICAL-THESIS.md`](knowledge/CIN-TECHNICAL-THESIS.md) · [`PDF`](knowledge/CIN-TECHNICAL-THESIS.pdf) · [`LaTeX`](preprints/cin_technical_thesis/) | Complete 24-page five-layer architecture specification with vector TikZ stack diagrams, local malleable software, `OPCSR` sampled replay, `FP-PDIC` clearing, symmetric capability-indexed reciprocity, and unsolved problems. |
 | **arXiv Empirical Systems Paper** | [`preprints/cin_sovereign_agent_systems/`](preprints/cin_sovereign_agent_systems/) · [`PDF`](preprints/cin_sovereign_agent_systems/cin_sovereign_agent_systems.pdf) | Focused 13-page `cs.MA` / `cs.CR` empirical paper + arXiv `.tar.gz` bundle + zero-dependency 4-suite benchmark (`experiment.py`). |
 | **Philosophy & Political Economy Paper** | [`preprints/cin_mortal_demurrage_philosophy/`](preprints/cin_mortal_demurrage_philosophy/) · [`PDF`](knowledge/CIN-PHILOSOPHY-MORTAL-DEMURRAGE-TRUST.pdf) | *Mortal Computation, Decaying Claims, and Asymmetric Transparency* — unifying Hinton, Gesell/Keynes demurrage, Friston, and Ostrom under Finite Stewardship. |
 | **Local Software, Data Layers & Trust Paper** | [`preprints/cin_post_monetary_local_software/`](preprints/cin_post_monetary_local_software/) · [`PDF`](knowledge/CIN-POST-MONETARY-LOCAL-SOFTWARE-TRUST.pdf) · [`DOI`](https://doi.org/10.5281/zenodo.24571818) | *Local Malleable Software, Non-Executable Data Layers, and Network-Measured Trust* (v2.0) — agent-maintained local software over a shared non-executable data layer, demand coordination, reciprocal transparency, and the future utility of money. |

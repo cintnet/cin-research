@@ -6,6 +6,7 @@ Every package passes `100/100` static arXiv moderation, statistical-interval (ex
 
 ## Published Packages
 
+- **`CIN-Unified-Technical-Thesis` (`cin_technical_thesis`):** Canonical 24-page LaTeX/TikZ monograph (`main.tex`, `main.bbl`, `references.bib`, `generate_figures.py`, vector PDF figures, and `cin_technical_thesis.pdf` — Zenodo Concept DOI [`10.5281/zenodo.24560617`](https://doi.org/10.5281/zenodo.24560617)).
 - **`CIN-Thesis-Empirical` (`cin_sovereign_agent_systems`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/cin_sovereign_agent_systems/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`cin_sovereign_agent_systems.pdf`).
 - **`CIN-Philosophy-Political-Economy` (`cin_mortal_demurrage_philosophy`):** Philosophy & political-economy monograph (`main.tex`, `main.bbl`, `references.bib`, and compiled PDF `cin_mortal_demurrage_philosophy.pdf` — targeted for Zenodo / PhilArchive / SSRN).
 - **`CIN-Post-Monetary-Local-Software` (`cin_post_monetary_local_software`):** Systems working paper on local malleable software, non-executable data layers, and network-measured trust (`main.tex`, `main.bbl`, `references.bib`, and compiled PDF `cin_post_monetary_local_software.pdf` — Zenodo concept DOI [`10.5281/zenodo.24571818`](https://doi.org/10.5281/zenodo.24571818), resolves to the latest version).

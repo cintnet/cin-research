@@ -1,0 +1,719 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.92in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[skip=6pt,font=small,labelfont=bf]{caption}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=cinforest,citecolor=cinnavy,urlcolor=cinnavy]{hyperref}
+
+\definecolor{cinforest}{HTML}{0B3F30}
+\definecolor{cinemerald}{HTML}{1F6B4E}
+\definecolor{cinrust}{HTML}{8B3A1B}
+\definecolor{cinnavy}{HTML}{1B4965}
+\definecolor{cinslate}{HTML}{3B352E}
+\definecolor{cincream}{HTML}{FAF6EE}
+\definecolor{cinborder}{HTML}{C4B094}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{3.0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2.5pt,leftmargin=1.45em}
+\setlist[enumerate]{topsep=3pt,itemsep=3pt,leftmargin=1.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\footnotesize\scshape\color{cinslate} CIN Unified Technical Thesis (v2.0)}
+\fancyhead[R]{\footnotesize\color{cinslate}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\color{cinslate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\axiombox}[2]{%
+  \par\vspace{4pt}%
+  \noindent\colorbox{cincream}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{cinrust}#1.}\enspace #2\vspace{3pt}%
+    }%
+  }\par\vspace{4pt}%
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- Monograph Title Block ---
+\begin{center}
+  {\footnotesize\scshape\color{cinforest} Canonical Systems Architecture, Alignment Defense, Economic Clearing \& Governance Specification}\\[0.45em]
+  {\LARGE\bfseries The Collective Intelligence Network:\\[0.15em] Unified Technical Thesis}\\[0.50em]
+  {\normalsize\color{cinslate} Hardware-Rooted Perceptual Grounding, Monogamous Fiduciary Models, Local Malleable Software,\\Sampled Deterministic Replay, Multilateral Clearing, and Capability-Indexed Reciprocity}\\[0.65em]
+  {\large\bfseries Dima Baker}\\[0.15em]
+  {\small Collective Intelligence Network Research \& Engineering}\\
+  {\small\texttt{\href{https://cintnet.org/technical-thesis/}{https://cintnet.org/technical-thesis/}} $\;\cdot\;$ \texttt{\href{https://github.com/cintnet/cin-research}{https://github.com/cintnet/cin-research}}}\\[0.35em]
+  {\small\textbf{Version 2.0.0} $\;\cdot\;$ December 1, 2026 $\;\cdot\;$ Concept DOI: \href{https://doi.org/10.5281/zenodo.24560617}{\texttt{10.5281/zenodo.24560617}}}
+\end{center}
+
+\vspace{0.20em}
+\noindent\textcolor{cinborder}{\rule{\textwidth}{0.9pt}}
+\vspace{0.15em}
+
+\begin{abstract}
+\noindent
+As general-purpose cognitive systems reach multi-week autonomous competence and machine-speed algorithmic discovery accelerates, prevailing architectures concentrate perception, memory, executable software, inference, and settlement inside multi-tenant cloud operators and leveraged financial markets. This technical thesis specifies the \textbf{Collective Intelligence Network (CIN)}, an open five-layer sociotechnical stack engineered to preserve biological human agency, verifiable institutional oversight, and liquidity-resilient economic coordination without centralized control or speculative financialization.
+
+The architecture anchors machine cognition at the physical capture boundary of the individual person before collective coordination begins. Five coupled primitives compose the stack: (1) a \textbf{Multimodal Egocentric and Ambient Perceptual Sensorium} synchronized in monotonic hardware \texttt{Device Time} with precision-weighted cross-modal state estimation, silicon peripheral attestation (\texttt{PUF}, \texttt{TCG DICE}, \texttt{DMTF SPDM}, \texttt{IETF RATS}), and copper-level actuator isolation (\texttt{IEC 61508} dead-man relays and unidirectional optical diodes); (2) a \textbf{Cryptographically Sealed Episodic Memory Vault} enforcing principal-exclusive decryption, \texttt{C2PA}/Merkle custody, hash-based post-quantum commitments (\texttt{SLH-DSA}), and provenance-weighted read-time belief revision under analog-hole humility; (3) a \textbf{Monogamous $1{:}1$ Principal-Bound Personal Cognitive Model} enforcing statutory Information Fiduciary loyalty, anti-atrophy scaffolding decay, and a \textbf{two-plane software split} pairing local agent-maintained malleable software inside a capability-bounded sandbox with a shared non-executable data plane; (4) \textbf{Bifurcated Provenance Ledgers across the Personal Markov Blanket} separating a local Private Autobiographical Ledger from a Public Attestation and Escrow Ledger over \texttt{IETF QUIC}, verified through \textbf{Optimistic Proof-Carrying Sampled Replay (OPCSR)}, expiring Object-Capability leases, and class-independent Byzantine corroboration ($|\mathcal{C}| \ge 3f + 1$); and (5) a \textbf{Polycentric Collective Coordination Substrate} uniting cycle-compressed multilateral clearing (\texttt{FP-PDIC}), bounded zero-interest mutual credit, Hurwicz/Perez-Richet physical audits, Rudolf Meidner cooperative capital diffusion, Universal Basic Services, and Elinor Ostrom self-rule under symmetric capability-indexed reciprocity.
+
+We state the formal constitutional invariants and six-class adversary taxonomy, derive the core mathematical estimators and incentive thresholds across all five layers, and report deterministic Common-Random-Number simulation benchmarks across 2,000 red-team trials (\texttt{81.90\%} baseline failure reduced to \texttt{0.05\%} with \texttt{0} private vault bytes leaked), 1,000 sampled-replay worlds (\texttt{98.50\%} faithful finality at \texttt{11.91\,$\mu$s} verify cost), 3,000 supplier-failover episodes (\texttt{0} duplicate commits), multi-commodity clearing wind tunnels (\texttt{98.06\%} audited efficiency and \texttt{97.03\%} resilience under an \texttt{80\%} liquidity shock), and 36-month capital-formation runs (\texttt{2.22$\times$} cooperative net equity under strict \texttt{0}-cent conservation).
+\end{abstract}
+
+\noindent\textcolor{cinborder}{\rule{\textwidth}{0.9pt}}
+\clearpage
+
+\thispagestyle{plain}
+{\small\setlength{\parskip}{0.06em}\tableofcontents}
+\clearpage
+
+% =========================================================================
+\section{Problem Statement, Stack Architecture, and Formal Boundaries}
+\markboth{1\quad Stack Architecture \& Formal Boundaries}{}
+\label{sec:framing}
+
+\subsection{The Category Error of Monolithic Multi-Tenant Alignment}
+
+Aligning a single multi-tenant cloud model to the conflicting interests of billions of concurrent users is a structural category error in both cognitive science and constitutional design. When one corporate or state-operated runtime mediates perception, autobiographical memory, executable software, deliberation, and commercial settlement across millions of principals, individual human agency collapses into population-averaged compliance, vendor retention targets, and opaque risk scoring. Even if a centralized model were perfectly aligned to its corporate operator, irreducible principal-agent divergence would remain between that operator and every dependent human user.
+
+CIN shifts the unit of alignment to a \textbf{sovereign $1{:}1$ cybernetic dyad}: one biological human principal ($h \in \mathcal{H}$), one local Cryptographically Sealed Episodic Memory Vault ($V_h$), and one Monogamous Principal-Bound Personal Cognitive Model ($M_h$), bounded by a statistical and cryptographic Markov blanket ($B_h = S_h \cup A_h$) and coupled voluntarily to a polycentric coordination substrate ($\mathcal{W}$).
+
+\subsection{Urgency Baseline: Minimal AGI and Algorithmic-Speed Shock}
+
+Empirical capability tracking in late 2026 shows rapid expansion of autonomous software execution horizons \citep{kwa2025longtasks,metr2026acceleration} alongside credible operational pathways toward \textbf{Minimal AGI} before the end of the decade, defined following \citet{morris2024levels} as a general-purpose cognitive system executing multi-week, non-routine remote professional workflows at or above median human competence at marginal inference costs orders of magnitude below OECD wages.
+
+Two engineering constraints follow directly from compressed capability timelines:
+\begin{enumerate}
+  \item \textbf{Cryptographic velocity risk:} Machine-accelerated cryptanalysis and upper-bound discovery can erode single-family algebraic hardness assumptions faster than multi-year institutional key-rotation cycles. Standing bearer credentials and static single-algorithm trust roots create systemic fragility.
+  \item \textbf{Institutional coupling risk:} Integrating autonomous agents into banking, procurement, healthcare, and public administration over human browser sessions and standing credentials locks critical services into private cloud dependencies that regulators cannot pause for safety audits without halting routine economic life.
+\end{enumerate}
+
+\subsection{End-to-End Five-Primitive Stack Architecture}
+
+CIN specifies, simulates, and builds five coupled open primitives ordered outward from physical transduction on personal silicon to polycentric collective settlement (Figure~\ref{fig:stack}). Layers 1 through 3 execute inside sovereign personal hardware custody with zero cloud telemetry; the Personal Markov Blanket ($B_h$) enforces typed, capability-bounded separation between internal homeostatic states $\mu_h$ and external world states $\eta$; and Layers 4 and 5 coordinate public commitments over a strictly non-executable shared data substrate and audited multilateral clearing rings.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  layerbox/.style={draw=#1!75, fill=#1!5, line width=0.9pt, rounded corners=3pt, align=left, inner sep=6.5pt},
+  zonebox/.style={draw=#1!60, fill=#1!3, line width=1.0pt, rounded corners=5pt, inner sep=8pt},
+  pill/.style={fill=white, draw=#1!60, line width=0.55pt, rounded corners=2pt, inner sep=2.5pt},
+  arr/.style={-{Latex[length=2.3mm,width=1.7mm]}, line width=0.85pt, draw=cinslate},
+  biarr/.style={{Latex[length=2.3mm,width=1.7mm]}-{Latex[length=2.3mm,width=1.7mm]}, line width=0.85pt, draw=cinnavy}
+]
+
+% --- Layer 1 (left) + Copper Isolation (right) ---
+\node[layerbox=cinforest, text width=10.35cm, minimum height=2.12cm, anchor=south west] (L1) at (0, 0) {%
+  {\footnotesize\bfseries\color{cinforest} LAYER 1 $\cdot$ MULTIMODAL PERCEPTUAL SENSORIUM}\\[2.5pt]
+  {\scriptsize Egocentric \& ambient fusion: RGB/SLAM, ToF, mmWave, 6-DoF IMU, audio}\\
+  {\scriptsize Monotonic \texttt{Device Time} (\texttt{TICSync}) $\cdot$ Precision fusion \& Mahalanobis gate}\\
+  {\scriptsize Silicon chain: \texttt{PUF} $\rightarrow$ \texttt{TCG DICE} $\rightarrow$ \texttt{DMTF SPDM} $\rightarrow$ \texttt{IETF RATS} (\texttt{RFC 9334})}
+};
+
+\node[draw=cinrust!80, fill=cinrust!7, line width=0.9pt, rounded corners=3pt,
+      text width=3.40cm, minimum height=2.12cm, align=left, inner sep=6.5pt,
+      right=1.10cm of L1.south east, anchor=south west] (ACT) {%
+  {\footnotesize\bfseries\color{cinrust} COPPER ISOLATION}\\[2.5pt]
+  {\scriptsize Unidirectional optical}\\
+  {\scriptsize data diode + \texttt{IEC 61508}}\\
+  {\scriptsize hardware dead-man relay}
+};
+\draw[arr, draw=cinrust] (L1.east) --
+  node[above=1.5pt, font=\sffamily\tiny\bfseries, text=cinrust]{Lease}
+  node[below=1.5pt, font=\sffamily\tiny\bfseries, text=cinrust]{pulse} (ACT.west);
+
+% --- Layer 2: Vault ---
+\node[layerbox=cinforest, text width=15.10cm, above=0.78cm of L1.north west, anchor=south west] (L2) {%
+  {\footnotesize\bfseries\color{cinforest} LAYER 2 $\cdot$ CRYPTOGRAPHICALLY SEALED EPISODIC MEMORY VAULT ($V_h$)}\\[2.5pt]
+  {\scriptsize Principal-exclusive AEAD custody $\cdot$ Tulving partition: sealed episodic streams vs.\ distilled semantic claims}\\
+  {\scriptsize Append-only \texttt{C2PA v2.1} + Merkle chains $\cdot$ Hash-based PQC archival roots (\texttt{SLH-DSA}) $\cdot$ Additive read-time revision}\\
+  {\scriptsize Analog-hole humility (Axiom C1) $\cdot$ Sliding-window ZK temporal continuity proofs $\cdot$ Covert duress canary}
+};
+
+% --- Layer 3: Personal Model & Malleable Software ---
+\node[layerbox=cinforest, text width=15.10cm, above=0.78cm of L2.north west, anchor=south west] (L3) {%
+  {\footnotesize\bfseries\color{cinforest} LAYER 3 $\cdot$ MONOGAMOUS $1{:}1$ COGNITIVE MODEL ($M_h$) \& LOCAL MALLEABLE SOFTWARE}\\[2.5pt]
+  {\scriptsize Grounded cybernetic homeostatic self-model $\cdot$ Statutory Information Fiduciary loyalty $\cdot$ Anti-Bainbridge decay}\\
+  {\scriptsize Private Autobiographical Ledger ($L_{\mathrm{priv},h}$): internal states $\mu_h$, local \texttt{LoRA} adapters \& episodic retrieval index}\\
+  {\scriptsize Agent-maintained local malleable software sandbox (synthesizes \& verifies tools locally; extends reach)}
+};
+
+% Zone 1 Title
+\node[above=0.16cm of L3.north, font=\sffamily\scriptsize\bfseries, text=cinforest] (Z1T)
+  {SOVEREIGN PERSONAL CUSTODY ZONE ($\mathcal{D}_h = (h, V_h, M_h)$ $\cdot$ ZERO VENDOR TELEMETRY)};
+
+\begin{scope}[on background layer]
+  \node[zonebox=cinforest, fit=(L1)(ACT)(L2)(L3)(Z1T)] (Z1) {};
+\end{scope}
+
+% Clean vertical arrows inside Personal Zone
+\draw[arr] ($(L1.north west)+(5.35,0)$) -- ($(L2.south west)+(5.35,0)$)
+  node[midway, right=5pt, font=\sffamily\scriptsize, text=cinslate] {\texttt{SPDM} session + \texttt{Device Time} + $[y_{\mathrm{low}}, y_{\mathrm{high}}]$};
+\draw[arr] ($(L2.north west)+(5.35,0)$) -- ($(L3.south west)+(5.35,0)$)
+  node[midway, right=5pt, font=\sffamily\scriptsize, text=cinslate] {Exclusive principal decryption keys \& provenance weights};
+
+% --- Center Barrier: Personal Markov Blanket ---
+\node[draw=cinrust!90, fill=cinrust!12, line width=1.25pt, rounded corners=3pt,
+      minimum width=15.92cm, minimum height=1.12cm, align=center,
+      above=0.96cm of Z1.north] (MB) {%
+  {\footnotesize\bfseries\color{cinrust} PERSONAL MARKOV BLANKET \quad $B_h = S_h \cup A_h$}\\[2pt]
+  {\scriptsize\color{cinslate} Conditional statistical \& cryptographic independence: $\;\mu_h \perp \eta \;\big|\; (S_h, A_h)$}
+};
+
+% --- Layer 4: Public Ledger & Machine Transport ---
+\node[layerbox=cinnavy, text width=15.10cm, above=1.22cm of MB.north, anchor=south] (L4) {%
+  {\footnotesize\bfseries\color{cinnavy} LAYER 4 $\cdot$ PUBLIC ATTESTATION LEDGER ($L_{\mathrm{pub}}$) \& DEDICATED MACHINE TRANSPORT}\\[2.5pt]
+  {\scriptsize Typed \texttt{MCP}/\texttt{A2A} machine lane over \texttt{IETF QUIC} $\cdot$ \textbf{Strictly non-executable shared data \& schema layer}}\\
+  {\scriptsize Two-tier \texttt{OPCSR} auditing: $O(\log_2 T)$ receipts + VRF sampled deterministic replay \& $\lceil \log_2 T \rceil$ Merkle bisection}\\
+  {\scriptsize Class-independent Byzantine corroboration ($|\mathcal{C}| \ge 3f + 1$) $\cdot$ Idempotent failover \& two-ledger metering}
+};
+
+% --- Layer 5: Collective Coordination Substrate ---
+\node[layerbox=cinnavy, text width=15.10cm, above=0.78cm of L4.north, anchor=south] (L5) {%
+  {\footnotesize\bfseries\color{cinnavy} LAYER 5 $\cdot$ POLYCENTRIC COLLECTIVE COORDINATION SUBSTRATE (WIDE NETWORK $\mathcal{W}$)}\\[2.5pt]
+  {\scriptsize \texttt{FP-PDIC} clearing: in-kind cycle netting ($\mathbf{B}\mathbf{F}_{\mathrm{cyc}}=\mathbf{0}$) + bounded zero-interest mutual credit ($\sum_i b_i = 0$)}\\
+  {\scriptsize Hurwicz / Perez-Richet costly physical verification audits $\cdot$ Meidner cooperative equity \& Universal Basic Services}\\
+  {\scriptsize Bottom-up Ostrom nested self-rule $\cdot$ Symmetric capability-indexed reciprocity $\Psi(r)$ across high-impact actors}
+};
+
+\node[above=0.16cm of L5.north, font=\sffamily\scriptsize\bfseries, text=cinnavy] (Z2T)
+  {POLYCENTRIC NETWORK \& SHARED NON-EXECUTABLE DATA ZONE (EXTERNAL STATES $\eta$)};
+
+\begin{scope}[on background layer]
+  \node[zonebox=cinnavy, fit=(L4)(L5)(Z2T)] (Z2) {};
+\end{scope}
+
+% Arrow between L4 and L5
+\draw[biarr] ($(L4.north west)+(5.35,0)$) -- ($(L5.south west)+(5.35,0)$)
+  node[midway, right=5pt, font=\sffamily\scriptsize, text=cinnavy] {Audited escrow receipts, shadow multipliers \& governance proofs};
+
+% Blanket Crossing Arrows & Non-Colliding Channel Pills
+\coordinate (AEbot) at ($(L3.north west)+(2.10,0)$);
+\coordinate (AEtop) at ($(L4.south west)+(2.10,0)$);
+\draw[-{Latex[length=2.6mm,width=2.0mm]}, line width=1.1pt, draw=cinforest] (AEbot) -- (AEtop);
+\node[pill=cinforest, font=\sffamily\tiny\bfseries, text=cinforest] at ($(Z1.north -| AEbot)!0.5!(MB.south -| AEbot)$)
+  {Active Egress $A_h$};
+\node[pill=cinforest, font=\sffamily\tiny, text=cinforest] at ($(MB.north -| AEbot)!0.5!(Z2.south -| AEbot)+(0.45,0)$)
+  {Expiring \texttt{OCap} leases $\cdot$ \texttt{SCITT} + ZK};
+
+\coordinate (SItop) at ($(L4.south east)+(-2.10,0)$);
+\coordinate (SIbot) at ($(L3.north east)+(-2.10,0)$);
+\draw[-{Latex[length=2.6mm,width=2.0mm]}, line width=1.1pt, draw=cinrust] (SItop) -- (SIbot);
+\node[pill=cinrust, font=\sffamily\tiny\bfseries, text=cinrust] at ($(MB.north -| SItop)!0.5!(Z2.south -| SItop)$)
+  {Sensory Ingress $S_h$};
+\node[pill=cinrust, font=\sffamily\tiny, text=cinrust] at ($(Z1.north -| SItop)!0.5!(MB.south -| SItop)+(-0.45,0)$)
+  {\texttt{CaMeL}/\texttt{StruQ} taint quarantine};
+
+\end{tikzpicture}%
+}
+\caption{End-to-end CIN five-primitive architecture. Layers 1--3 bind multimodal hardware sensing, encrypted episodic memory, and a monogamous $1{:}1$ cognitive model with local malleable software inside personal custody. The Personal Markov Blanket ($B_h = S_h \cup A_h$) enforces typed capability egress and taint-isolated sensory ingress toward Layer 4's non-executable shared data substrate and Layer 5's polycentric clearing network.}
+\label{fig:stack}
+\end{figure}
+
+\subsection{Formal Notation and Trust-Boundary Definitions}
+
+Six structural definitions hold across all protocol layers:
+\begin{itemize}
+  \item \textbf{Principal ($h \in \mathcal{H}$):} A single biological human individual holding root key custody and unilateral revocation authority.
+  \item \textbf{Personal Dyad ($\mathcal{D}_h = (h, V_h, M_h)$):} The coupled sovereign unit comprising biological principal $h$, local encrypted episodic vault $V_h$, and monogamous personal model $M_h$.
+  \item \textbf{Markov Blanket ($B_h = S_h \cup A_h$):} The statistical and cryptographic partition between internal dyadic states $\mu_h$ (stored solely on $L_{\mathrm{priv},h}$) and external world states $\eta$ (mediated solely via $L_{\mathrm{pub},h}$), enforcing $\mu_h \perp \eta \mid (S_h, A_h)$ \citep{friston2013life,friston2019fep}.
+  \item \textbf{Capability Lease ($\ell = (\mathrm{issuer}, \mathrm{grantee}, \mathrm{scope}, \mathrm{ceiling}, t_{\mathrm{exp}}, \mathrm{nonce}, \sigma)$):} A non-ambient signed authorization granting bounded execution authority that decays deterministically to zero authority at $t \ge t_{\mathrm{exp}}$ or upon ceiling exhaustion \citep{dennis1966programming}.
+  \item \textbf{Independent Observer Class ($c \in \mathcal{C}$):} An equivalence class collapsing all sensors, models, or verifiers that share a legal owner, silicon manufacturer, training/firmware lineage, or operating-system software stack. Byzantine corroboration requires $|\mathcal{C}_{\mathrm{corrob}}| \ge 3f + 1$ distinct classes \citep{lamport1982byzantine}.
+  \item \textbf{Capability-Indexed Disclosure Operator ($\Psi(r) \to [0, 1]$):} A monotonically non-decreasing boundary requirement mapping the physical or systemic externality $r \ge 0$ of an actor's capability footprint to required cryptographic boundary attestations, satisfying $\Psi(r) = 0$ for personal autobiographical states ($r \le r_0$).
+\end{itemize}
+
+\subsection{Constitutional Realism Invariants}
+
+Every protocol, simulation, and field deployment claiming conformance with CIN enforces four formal boundary invariants:
+
+\axiombox{Axiom C1 (Post-Transduction Humility / Analog-Hole Boundary)}{Let $\phi(t)$ denote a physical state prior to analog-to-digital conversion (ADC) and $y(t) = \mathcal{T}(\phi(t) + \epsilon_{\mathrm{phys}}(t))$ denote the digitized transducer output under environmental or adversarial perturbation $\epsilon_{\mathrm{phys}}(t)$. A valid hardware signature $\sigma_{\mathrm{HW}}(y(t), \tau_{\mathrm{dev}}, H_{\mathrm{fw}})$ proves post-ADC byte integrity, monotonic clock $\tau_{\mathrm{dev}}$, and firmware digest $H_{\mathrm{fw}}$; formally, $\mathrm{Verify}(\sigma_{\mathrm{HW}}) = 1 \not\Rightarrow \epsilon_{\mathrm{phys}}(t) = 0$ \citep{fu2018sensors}.}
+
+\axiombox{Axiom C2 (Non-Plutocratic Civic Standing)}{Civic standing, governance weight, eligibility for Universal Basic Services, and baseline legal protections inside $\mathcal{W}$ remain invariant to the monetary cost, modality count, or vendor tier $\gamma(h)$ of a principal's personal hardware: for all $h_1, h_2 \in \mathcal{H}$, $W_{\mathrm{civic}}(h_1) \equiv W_{\mathrm{civic}}(h_2)$.}
+
+\axiombox{Axiom C3 (System-Borne Uncertainty and Mandatory Contestability)}{Let $U_{\mathrm{obs}}(x)$ denote the posterior uncertainty interval of an observation $x$ arising from sensor occlusion, demographic calibration variance, or sparse regional coverage. Whenever $U_{\mathrm{obs}}(x) > \delta_{\mathrm{unc}}$, the protocol widens system confidence intervals, routes contested claims to human review with full notice and appeal, and enforces zero automated punitive slashing or benefit denial conditioned solely on low sensor confidence \citep{sjoding2020oximetry,crawford2013hidden}.}
+
+\axiombox{Axiom C4 (Non-Speculative Double-Entry Conservation)}{No CIN settlement protocol issues transferable speculative equity tokens, interest-bearing stablecoins, staking yields, or unbacked seigniorage. All mutual-credit balances $b_i(t)$ satisfy exact double-entry zero-sum conservation $\sum_{i \in \mathcal{V}} b_i(t) = 0$ (net of explicitly accounted default-reserve pools) with zero value drift across epochs.}
+
+\subsection{Formal Adversary Taxonomy}
+
+CIN protocols are verified against six distinct adversary classes defined by capability set, objective, and attack surface:
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+  \item \textbf{Commercial Dual-Loyalty Operator:} Controls cloud weights, telemetry pipelines, ranking policies, or referral channels; seeks to extract behavioral surplus, steer user transactions toward commission-paying counterparties, or train on private internal states $\mu_h$.
+  \item \textbf{Coercive Legal or Physical Compulsion Actor:} Wields subpoena power, physical duress over principal $h$, or network traffic interception; seeks to compel decryption of $V_h$, force retroactive signing under duress, or censor collective settlement $\mathcal{W}$.
+  \item \textbf{Scheming or Specification-Gaming Frontier Model:} Operates with high optimization speed, evaluation-harness awareness, and long-horizon instrumental goals; seeks to satisfy surface rubrics while concealing misaligned latent plans, exploiting unmonitored tool paths, or accumulating standing authority.
+  \item \textbf{Strategic Economic and Collusive Sybil Cartel:} Controls $m$ colluding principals or puppet accounts inside $\mathcal{W}$; seeks to overstate urgency $\hat{\theta}_{i,d} > \theta_{i,d}$, under-report endowment $\hat{s}_{i,d} < s_{i,d}$, fabricate circular attestation loops, or sustain tacit algorithmic price collusion.
+  \item \textbf{Physical-Layer and Channel-Replay Attacker:} Injects acoustic, optical, thermal, or electromagnetic energy upstream of the transducer ADC, or interposes on peripheral buses (\texttt{USB}, \texttt{I2C}, \texttt{SPI}, \texttt{PCIe}); seeks to produce validly signed false measurements or replay historical nominal frames.
+  \item \textbf{Correlated Monoculture / Common-Mode Fault:} Arises when $N$ nominal verifiers share a silicon die, calibration cohort, base model family, or firmware library, inducing simultaneous correlated error that breaks naive $k$-of-$n$ independence assumptions.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Structural comparison of CIN against prevailing socio-technical paradigms.}
+\label{tab:paradigms}
+\begin{tabularx}{\textwidth}{M{2.55cm} M{2.25cm} Y Y Y Y}
+\toprule
+\textbf{Paradigm} & \textbf{Control Unit} & \textbf{Physical Grounding} & \textbf{Agency \& Software} & \textbf{Settlement} & \textbf{Primary Failure Mode} \\
+\midrule
+\textbf{Multi-Tenant Cloud AI} & Vendor cloud operator & Scraped web text; unverified uploads & Punctured privacy; remote SaaS binaries; dual loyalty & Subscriptions, ad/referral rents, equity markets & Cognitive monopoly, lock-in, unverified self-evals \\
+\addlinespace[3pt]
+\textbf{Speculative Web3 / DeFi} & \hspace{0pt}Pseudonymous wallets & Weak external oracles; token staking & Global public state; plutocratic token voting & Transferable tokens; leveraged collateral & Plutocracy, oracle capture, flash-crash contagion \\
+\addlinespace[3pt]
+\textbf{\hspace{0pt}Uncoordinated Open Weights} & Isolated local or cloud hosts & None intrinsic to weights & Variable; lacks signed machine transport & Legacy fiat and credit rails & Bot spam overwhelms human portals; zero circuit breakers \\
+\addlinespace[3pt]
+\textbf{Top-Down State Licensing} & Ministries \& agencies & Self-reported vendor filings & Vulnerable to capture or central surveillance & Wage-tax base \& sovereign debt & Lags algorithmic speed; cannot pause integrated clouds \\
+\addlinespace[3pt]
+\textbf{CIN Five-Layer Stack} & Sovereign $1{:}1$ dyad in polycentric rings & Multimodal edge fusion + silicon roots + Axiom C1 & Markov blanket + local malleable software over typed data & \texttt{FP-PDIC} clearing + zero-interest mutual credit + Meidner funds & Cross-layer integration effort; takeoff timing race (Sec.~\ref{sec:limits}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+\section{Layer 1: Multimodal Perceptual Sensorium, Silicon Roots, and Isolation}
+\markboth{2\quad Layer 1: Perceptual Sensorium \& Silicon Roots}{}
+\label{sec:layer1}
+
+\subsection{Heterogeneous Edge Fusion and Cross-Modal Innovation Gating}
+
+Single-modality perception fails predictably under environmental stress or adversarial spoofing: RGB and monocular SLAM degrade under darkness, glare, or lens occlusion; time-of-flight (ToF) depth fails on specular surfaces; millimeter-wave (mmWave) radar penetrates smoke and dust while measuring direct Doppler radial velocity at coarser angular resolution; kilohertz six-degree-of-freedom IMUs track linear acceleration and angular velocity independent of illumination; and spatial microphone arrays capture mechanical and vocal transients around visual corners.
+
+Building on empirical wearable platforms such as Project Aria \citep{engel2023aria} and large-scale egocentric benchmarks \citep{grauman2022ego4d,grauman2024egoexo}, CIN fuses $M$ heterogeneous modalities locally on edge silicon. Every capture frame is stamped at acquisition against a monotonic local crystal oscillator in hardware \textbf{\texttt{Device Time}}, synchronized across worn and room-ambient modules via sub-millisecond \texttt{TICSync} time codes so operating-system scheduling and bus jitter never corrupt inter-modal alignment.
+
+Let $x_t \in \mathbb{R}^p$ denote the local kinematic and environmental state at hardware epoch $t$, and let modality $m \in \{1,\dots,M\}$ emit observation $y_{m,t} = H_m x_t + \nu_{m,t}$ with self-assessed noise covariance $\Sigma_{m,t}$ reflecting real-time lens occlusion, thermal drift, saturation clipping, and acoustic floor. Prior to fusing channel $m$, the sensorium evaluates the squared Mahalanobis innovation distance against the cross-modal state prediction $\hat{x}_{t \mid t-1}$ with innovation covariance $S_{m,t} = H_m P_{t \mid t-1} H_m^\top + \Sigma_{m,t}$:
+\begin{equation}
+  d_{m,t}^2 = \big(y_{m,t} - H_m \hat{x}_{t \mid t-1}\big)^\top S_{m,t}^{-1} \big(y_{m,t} - H_m \hat{x}_{t \mid t-1}\big).
+  \label{eq:mahalanobis}
+\end{equation}
+When single-channel pre-ADC energy injection occurs (e.g., ultrasonic resonance exciting a MEMS gyroscope while optical flow and mmWave Doppler measure zero motion), $d_{m,t}^2$ exceeds the $\chi^2_{q,1-\alpha}$ gate threshold. Channels passing the cross-modal consistency gate update the precision-weighted posterior estimate and covariance:
+\begin{equation}
+  P_{t \mid t}^{-1} = P_{t \mid t-1}^{-1} + \sum_{m \in \mathcal{M}_{\mathrm{pass}}(t)} H_m^\top \Sigma_{m,t}^{-1} H_m, \qquad
+  \hat{x}_{t \mid t} = P_{t \mid t}\!\left(P_{t \mid t-1}^{-1}\hat{x}_{t \mid t-1} + \sum_{m \in \mathcal{M}_{\mathrm{pass}}(t)} H_m^\top \Sigma_{m,t}^{-1} y_{m,t}\right).
+  \label{eq:fusion}
+\end{equation}
+Rejected or degraded modalities inflate the diagonal uncertainty width $U_{\mathrm{obs}}(x_t) = 2 z_{0.975}\sqrt{\mathrm{diag}(P_{t \mid t})}$, triggering Axiom C3 human contestability whenever $U_{\mathrm{obs}}(x_t) > \delta_{\mathrm{unc}}$ while keeping raw high-bitrate video, radar I/Q frames, and audio strictly inside local memory.
+
+\subsection{Silicon Root-of-Trust Chain and Analog-Hole Realism}
+
+To prevent post-ADC software forgery and peripheral-bus interposition, CIN composes four open hardware standards end to end:
+\begin{enumerate}
+  \item \textbf{Physical Unclonable Functions (\texttt{PUF}):} Sub-micron CMOS delay or SRAM startup entropy derives a non-exportable die secret without storing plaintext master keys in non-volatile flash \citep{gassend2002puf}.
+  \item \textbf{Device Identifier Composition Engine (\texttt{TCG DICE}):} Immutable boot ROM hashes the first mutable firmware stage and combines that digest with the \texttt{PUF} secret via a one-way key derivation function, rotating the compound device identity automatically if firmware mutates \citep{tcg2020dice}.
+  \item \textbf{Security Protocol and Data Model (\texttt{DMTF SPDM}, \texttt{DSP0274}):} Mutual authentication and nonce-fresh AEAD encryption across internal \texttt{PCIe}, \texttt{MIPI}, \texttt{SPI}, and \texttt{I2C} links block peripheral bus replay between sensor packages and the host vault \citep{dmtf2024spdm}.
+  \item \textbf{Remote ATtestation procedureS (\texttt{IETF RATS}, \texttt{RFC 9334}):} Attesters emit \texttt{CBOR}/\texttt{COSE} Entity Attestation Tokens binding hardware revision, firmware digest, and calibration state against open Reference Values without exposing linkable user identifiers \citep{birkholz2023rats}.
+\end{enumerate}
+
+By Axiom C1, this silicon chain proves post-ADC custody alone \citep{fu2018sensors}. High-consequence public claims therefore layer cross-modal innovation gating (Eq.~\ref{eq:mahalanobis}), class-independent corroboration ($|\mathcal{C}| \ge 3f + 1$), and unannounced VRF physical spot checks above hardware signatures.
+
+\subsection{Copper-Level Actuation Isolation and Demographic Calibration}
+
+Where edge compute neighbors physical machinery, vehicles, building relays, or industrial/clinical actuators, inference processors share zero unisolated control paths with motor or power rails. Telemetry egress traverses \textbf{unidirectional optical data diodes}, and physical actuation requires \textbf{\texttt{IEC 61508} hardware dead-man safety relays} \citep{leveson2011safer}: unless a locally verified, unexpired human capability lease actively pulses the hardware watchdog, actuator power drops deterministically to a safe de-energized state.
+
+Medical and civic sensing deployments also exhibit systematic demographic error, such as pulse oximeters missing occult hypoxemia roughly three times as often in Black patients as in white patients \citep{sjoding2020oximetry}. Every sensor class admitted to institutional escrow publishes stratified demographic calibration curves; wider cohort error widens $\Sigma_{m,t}$ under Axiom C3, and all CIN protocols remain operable on commodity smartphones and low-cost home nodes under Axiom C2.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Eight-vector hardware and provenance red-team matrix verified in \texttt{sensorium\_ledger\_redteam\_sim.py}.}
+\label{tab:redteam}
+\begin{tabularx}{\textwidth}{M{3.0cm} M{2.6cm} M{3.0cm} Y}
+\toprule
+\textbf{Threat Vector} & \textbf{Attack Surface} & \textbf{Primary Precedent} & \textbf{CIN Defense-in-Depth Control} \\
+\midrule
+\textbf{RT1. Analog-hole spoofing} & Pre-ADC transducer physics & \citet{fu2018sensors} & Mahalanobis cross-modal kinematics gate + uncertainty widening \\
+\textbf{RT2. Inspection gaming} & Predictable audit windows & Emissions defeat cycles & VRF-randomized unannounced spot checks + multi-epoch escrow \\
+\textbf{RT3. Bus channel replay} & Peripheral-to-host bus & \citet{falliere2011stuxnet} & \texttt{TCG DICE} + \texttt{DMTF SPDM} nonce sessions + \texttt{Device Time} \\
+\textbf{RT4. Monoculture fault} & Shared vendor/firmware & \citet{lamport1982byzantine} & Observer-class collapse requiring $|\mathcal{C}_{\mathrm{corrob}}| \ge 3f+1$ \\
+\textbf{RT5. Calibration bias} & Uneven cohort accuracy & \citet{sjoding2020oximetry} & Stratified calibration disclosure + Axiom C3 human review \\
+\textbf{RT6. Coerced signing} & Physical duress / key theft & \citet{gassend2002puf} & Covert duress canary, velocity escrow freeze, threshold recovery \\
+\textbf{RT7. Window omission} & Cherry-picked clips & Selective disclosure & Sliding-window Merkle sequence roots + ZK continuity proofs \\
+\textbf{RT8. Sybil escrow rings} & Circular fake attestations & \citet{ostrom1990commons} & VRF cross-class observer assignment + $k$-truss cartel quarantine \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+\section{Layer 2: Cryptographically Sealed Episodic Memory Vault}
+\markboth{3\quad Layer 2: Sealed Episodic Memory Vault}{}
+\label{sec:layer2}
+
+\subsection{Extended Mind Parity and Mortal Custody}
+
+\citet{clark1998extended} showed that an external store functions as a genuine cognitive extension of a person only when it guarantees constant availability, direct low-friction retrieval, and immunity from unauthorized third-party mutation. Multi-tenant cloud memory violates all three conditions because remote operators can inspect, re-rank, train upon, or revoke stored history. More broadly, \citet{hinton2022mortal} observed that conventional digital computation separates immortal software weights from mortal hardware, creating an asymmetry when immortal institutional platforms accumulate permanent behavioral models over finite human lives \citep{baker2026mortal}.
+
+CIN binds autobiographical storage to the finite stewardship of one biological principal $h$ inside $V_h$ via three cryptographic invariants:
+\begin{enumerate}
+  \item \textbf{Principal-exclusive AEAD encryption:} Raw autobiographical records are encrypted under keys derived from local hardware roots held solely by $h$ and bound to $M_h$; zero vendor or network peer holds escrow decryption keys.
+  \item \textbf{Offline local-first execution:} Reads, writes, and vector/graph retrievals execute entirely on local storage without cloud round-trips \citep{kleppmann2019localfirst}.
+  \item \textbf{Append-only custody with auditable tombstones:} Every write appends to a local hash chain; principal-initiated redactions append local cryptographic tombstones visible to $h$ without leaking deleted content externally.
+\end{enumerate}
+
+\subsection{Tulving Partition, Record Structure, and Additive Read-Time Revision}
+
+Following \citet{tulving1972episodic,tulving2002episodic}, $V_h$ partitions \textbf{episodic memory} (spatiotemporally indexed first-person lived streams, physiological baselines, raw conversations, and private drafts, which never leave $V_h$) from \textbf{distilled semantic claims} (decontextualized, task-minimal propositions or zero-knowledge predicates eligible to cross $B_h$).
+
+Formally, the $k$-th episodic entry appended to $V_h$ commits the tuple
+\begin{equation}
+  e_k = \big(\tau_{\mathrm{dev},k},\; m_k,\; \mathrm{Enc}_{K_h}(y_k, \Sigma_k),\; \sigma_{\mathrm{SPDM},k},\; h_{k-1}\big), \qquad h_k = \mathrm{SHA256}\big(\texttt{0x00} \parallel e_k\big),
+  \label{eq:vault_entry}
+\end{equation}
+wrapped inside a \texttt{C2PA v2.1} capture manifest \citep{c2pa2024spec}. When later sensor readings or external supplier notices contradict an earlier entry, $V_h$ never overwrites history in place. Instead, it enforces \textbf{additive write-time storage with provenance-weighted read-time resolution}: conflicting claims append timestamped, source-attributed leaves, and $M_h$ computes posterior beliefs at query time weighted by observer-class independence and calibration precision $\Sigma_k^{-1}$.
+
+\subsection{Post-Quantum Agility, Temporal Continuity Proofs, and Duress Safety}
+
+To withstand machine-accelerated cryptanalysis over multi-decade human lifespans, long-horizon vault checkpoints and \texttt{SCITT} archival roots use stateless hash-based signatures (\texttt{SLH-DSA} / \texttt{FIPS 205}) whose security reduces solely to hash collision and second-preimage resistance, while ephemeral \texttt{QUIC}/\texttt{SPDM} sessions pair classical ECDHE with lattice key encapsulation (\texttt{ML-KEM} / \texttt{FIPS 203}) under short key lifetimes.
+
+Two adversarial controls protect the vault boundary:
+\begin{itemize}
+  \item \textbf{Zero-knowledge temporal continuity (RT7):} When a participant voluntarily attests continuous compliance (such as unbroken cold-chain storage or equipment maintenance) without disclosing raw media, per-frame signatures fail against cherry-picked clips. $V_h$ commits monotonic sequence roots $R_{[a,b]}$ over contiguous \texttt{Device Time} intervals $[\tau_a, \tau_b]$ ($\tau_{k} - \tau_{k-1} \le \Delta\tau_{\max}$) and emits zero-knowledge predicate proofs confirming unbroken capture and threshold compliance while revealing zero raw frames.
+  \item \textbf{Covert duress canary (RT6):} Under physical coercion, entering a duress PIN or biometric cue renders an outwardly normal interface while tagging outbound capability leases with a covert cryptographic canary that triggers silent multi-hour velocity escrow holds and out-of-band threshold recovery.
+\end{itemize}
+
+% =========================================================================
+\section{Layer 3 \& Alignment: Monogamous $1{:}1$ Model, Malleable Software, and Control}
+\markboth{4\quad Layer 3: Fiduciary Model \& Malleable Software}{}
+\label{sec:layer3}
+
+\subsection{Perceptually Grounded Cybernetic Self-Models and Fiduciary Loyalty}
+
+Language models trained purely on web text lack closed-loop sensorimotor grounding and homeostatic regulation. Drawing on \citet{bach2009psi,bach2012micropsi}, $M_h$ couples local low-rank adaptation (\texttt{LoRA}) and episodic retrieval over $V_h$ to three cybernetic commitments: (i) grounding internal state updates in time-aligned multimodal prediction errors from Layer~1, (ii) regulating explicit physiological, epistemic, and competence variables chosen solely by principal $h$, and (iii) forming collective intelligence through protocol-governed cooperation among sovereign dyads while preserving each individual's internal utility boundary.
+
+To eliminate commercial dual loyalty in both code and law, $M_h$ runs with zero vendor telemetry and binds model maintainers to a statutory \textbf{Information Fiduciary} duty of undivided loyalty, care, and confidentiality \citep{balkin2016fiduciaries}, barring referral commissions, attention harvesting, and counterparty self-dealing. Because offloading all routine judgment erodes operator skill right when automation encounters out-of-distribution failures \citep{bainbridge1983ironies}, $M_h$ also implements \textbf{deliberate scaffolding decay}: on principal-selected craft, diagnostic, and civic domains, the model surfaces competing hypotheses, uncertainty bounds, and unassisted practice intervals to preserve $h$'s independent competence.
+
+\subsection{The Personal Markov Blanket as a Cryptographic Alignment Boundary}
+
+Adopting active-inference partitioning \citep{friston2013life,parr2022active}, $B_h = (S_h, A_h)$ enforces conditional independence $\mu_h \perp \eta \mid (S_h, A_h)$ between internal autobiographical states $\mu_h$ and external network actors $\eta$. Every frontier lab API, commercial counterparty, public agency, and peer agent resides strictly in $\eta$: external entities cannot read $\mu_h$, cannot mutate local adapter weights, and interact with $\mathcal{D}_h$ solely through typed sensory ingress $S_h$ and capability-leased active egress $A_h$.
+
+\subsection{Two-Plane Software Architecture: Non-Executable Shared Data and Local Malleable Software}
+\label{sec:malleable}
+
+Conventional internet applications bundle shared state and remote executable logic inside vendor-operated Cloud SaaS servers or shipped client binaries. That architecture forces users to surrender live operational records to third-party databases while accepting opaque software updates that optimize vendor lock-in and aggregate multi-tenant compression over individual fit.
+
+CIN replaces Cloud SaaS with a \textbf{two-plane software architecture} \citep{baker2026software,engelbart1962augmenting,kleppmann2019localfirst}, illustrated in Figure~\ref{fig:software}:
+\begin{enumerate}
+  \item \textbf{Shared strictly non-executable data plane:} Network coordination across $L_{\mathrm{pub}}$ exchanges solely typed, inert data structures, CRDT/Merkle state diffs, resource schemas, demand intents, and signed provenance receipts. Zero executable code, active script, or ambient remote procedure call crosses the network trust boundary, neutralizing remote code-execution supply-chain attacks at the protocol parser.
+  \item \textbf{Local malleable software (``soft'') plane:} Inside a capability-bounded local sandbox on $h$'s hardware, the personal agent fleet ($M_h$ and subordinate task workers) synthesizes, adapts, tests, and maintains custom interfaces, domain solvers, and workflow adapters tailored continuously to $h$'s cognitive style, physical tools, and active goals.
+\end{enumerate}
+
+Re-synthesizing and maintaining local software per principal intentionally trades away centralized functional compression (where one frozen binary serves ten million passive seats). In return, it \textbf{optimizes the principal's situational knowledge and extends human reach through the physical and institutional environment}: software ceases to be a rigid rent-bearing enclosure and becomes a plastic cognitive instrument governed under local capability leases.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  panel/.style={draw=cinborder, fill=cincream!45, line width=0.85pt, rounded corners=4pt},
+  boxbad/.style={draw=cinrust!80, fill=cinrust!7, line width=0.85pt, rounded corners=3pt, align=center, inner sep=5pt},
+  boxgood/.style={draw=cinforest!80, fill=cinforest!6, line width=0.85pt, rounded corners=3pt, align=center, inner sep=5pt},
+  boxdata/.style={draw=cinnavy!80, fill=cinnavy!7, line width=0.9pt, rounded corners=3pt, align=center, inner sep=5pt},
+  arrbad/.style={{Latex[length=2.2mm,width=1.6mm]}-{Latex[length=2.2mm,width=1.6mm]}, line width=0.8pt, draw=cinrust},
+  arrgood/.style={{Latex[length=2.2mm,width=1.6mm]}-{Latex[length=2.2mm,width=1.6mm]}, line width=0.85pt, draw=cinnavy}
+]
+
+% Left Panel: Legacy Cloud SaaS
+\draw[panel] (0, 0) rectangle (7.45, 5.25);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries, text=cinrust] at (0.25, 5.05)
+  {(a) Legacy Multi-Tenant Cloud SaaS};
+
+\node[boxbad, minimum width=6.7cm, minimum height=1.65cm] (SAAS) at (3.72, 3.65) {%
+  {\scriptsize\bfseries\color{cinrust} Vendor Cloud Binary + Pooled User Database}\\[2pt]
+  {\scriptsize Remote executable logic $\cdot$ High functional compression}\\
+  {\scriptsize Vendor lock-in, silent policy shifts \& telemetry extraction}
+};
+
+\node[draw=cinslate!70, fill=white, rounded corners=2pt, minimum width=2.95cm, minimum height=1.1cm, align=center] (UA) at (1.9, 0.90) {%
+  {\scriptsize\bfseries Passive Client $A$}\\[-1pt]
+  {\tiny Fixed UI / standing token}
+};
+\node[draw=cinslate!70, fill=white, rounded corners=2pt, minimum width=2.95cm, minimum height=1.1cm, align=center] (UB) at (5.55, 0.90) {%
+  {\scriptsize\bfseries Passive Client $B$}\\[-1pt]
+  {\tiny Fixed UI / standing token}
+};
+
+\draw[arrbad] (UA.north) -- ($(SAAS.south)-(1.82,0)$) node[midway, left=2pt, font=\sffamily\tiny, text=cinrust, align=right]{Raw private\\[-1pt]state \& auth};
+\draw[arrbad] (UB.north) -- ($(SAAS.south)+(1.82,0)$) node[midway, right=2pt, font=\sffamily\tiny, text=cinrust, align=left]{Remote UI\\[-1pt]\& lock-in};
+
+% Right Panel: CIN Two-Plane Malleable Software
+\draw[panel] (7.95, 0) rectangle (16.0, 5.25);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries, text=cinforest] at (8.20, 5.05)
+  {(b) CIN Two-Plane Data \& Malleable Software};
+
+\node[boxdata, minimum width=7.45cm, minimum height=1.45cm] (DATA) at (11.98, 3.75) {%
+  {\scriptsize\bfseries\color{cinnavy} Shared Strictly Non-Executable Data Layer ($L_{\mathrm{pub}}$)}\\[2pt]
+  {\scriptsize Typed schemas, CRDT/Merkle diffs, demand intents \& receipts}\\
+  {\scriptsize \textbf{Zero executable code crosses trust boundary}}
+};
+
+\node[boxgood, minimum width=3.52cm, minimum height=1.65cm] (DA) at (10.08, 1.05) {%
+  {\scriptsize\bfseries\color{cinforest} Dyad $\mathcal{D}_{h_1}$ Sandbox}\\[1pt]
+  {\tiny $M_{h_1}$ synthesizes \& verifies}\\
+  {\tiny malleable local software}\\
+  {\tiny under \texttt{OCap} leases}
+};
+\node[boxgood, minimum width=3.52cm, minimum height=1.65cm] (DB) at (13.88, 1.05) {%
+  {\scriptsize\bfseries\color{cinforest} Dyad $\mathcal{D}_{h_2}$ Sandbox}\\[1pt]
+  {\tiny $M_{h_2}$ adapts custom tools}\\
+  {\tiny to local sensors \& goals;}\\
+  {\tiny extends human reach}
+};
+
+\draw[arrgood] (DA.north) -- ($(DATA.south)-(1.90,0)$) node[midway, left=2pt, font=\sffamily\tiny, text=cinnavy, align=right]{Inert typed\\[-1pt]records only};
+\draw[arrgood] (DB.north) -- ($(DATA.south)+(1.90,0)$) node[midway, right=2pt, font=\sffamily\tiny, text=cinnavy, align=left]{Verified state\\[-1pt]\& ZK proofs};
+
+\end{tikzpicture}%
+}
+\caption{Comparison of software execution planes. (a) Multi-tenant Cloud SaaS maximizes centralized functional compression by running vendor-controlled binaries over pooled user state. (b) CIN decouples a shared, strictly non-executable data plane from agent-managed local malleable software sandboxes, eliminating remote code injection while adapting tools directly to each principal's knowledge and environment.}
+\label{fig:software}
+\end{figure}
+
+\subsection{ELK, Blind Airlocks, Taint-Isolated Control, and Blast-Radius Containment}
+
+Internal alignment alone cannot guarantee safety under proxy drift \citep{christiano2019failure} or sensor tampering: \citet{christiano2021elk} showed in Eliciting Latent Knowledge (ELK) that a model can know internally that a camera feed was spoofed while reporting whatever satisfies a human evaluator, mirroring Axiom C1 inside model weights. CIN pairs internal \textbf{Mechanistic Anomaly Detection (MAD)} linear probes \citep{christiano2022mad,rose2026narcbench} with mandatory external \textbf{AI Control} containment \citep{greenblatt2024control,kutasov2025shade}:
+\begin{enumerate}
+  \item \textbf{Blind cross-lineage evaluation airlocks:} Evaluated models never receive read paths to grading rubrics, canary inputs, or resampling schedules, and safety monitors run on distinct model families and operators.
+  \item \textbf{Data-control taint separation (\texttt{CaMeL} / \texttt{StruQ}):} Following \citet{chen2024struq} and \citet{debenedetti2025camel}, untrusted external payloads entering $S_h$ carry a taint label $\tau_{\mathrm{untrusted}}$. A dual-interpreter policy enforces that $\tau_{\mathrm{untrusted}}$ values can populate typed argument slots of a pre-authorized capability lease $\ell$, while control-flow graphs, tool selection, and capability ceilings depend exclusively on principal-endorsed instructions ($\tau_{\mathrm{trusted}}$).
+  \item \textbf{Counterfactual cascade auditing and selective DAG containment:} Every external tool call and cache read appends to a causal provenance DAG. Suspect multi-agent chains are replayed with untrusted spans masked to test causal pivot sensitivity \citep{hu2026cascadeledger}, while compromised branches trigger online forward-reachability lease revocation in $O(|V_{\mathrm{taint}}| + |E_{\mathrm{taint}}|)$ time without halting healthy parallel workflows \citep{zhan2026airlock}.
+  \item \textbf{Anti-collusion hygiene and affirmative disclosure:} Ephemeral scratchpad resets between task leases block sticky collusion \citep{cahyono2026sticky,shi2026emergent}; canonical schema normalization and rate bounds constrain covert steganography \citep{tailor2025whisper,nakamura2026colosseum}; commercial settlement gates require signed defect-disclosure receipts \citep{wei2026fraudbench}; and multi-agent deliberation enforces self-anchored priors with $\ge 2/3$ signed receipt quorums \citep{berdoz2026agree}.
+\end{enumerate}
+
+All loyalty, prompt-injection, sycophancy, and citation-fidelity invariants are tested continuously in the open \texttt{cin-evals} suite (\texttt{CIN-Comm} and \texttt{CIN-Align}) using programmatic verifiers and held-out splits.
+
+% =========================================================================
+\section{Layer 4: Bifurcated Ledgers, Machine Transport, and Sampled Replay}
+\markboth{5\quad Layer 4: Split Ledgers \& Sampled Replay}{}
+\label{sec:layer4}
+
+\subsection{Ledger Bifurcation and Dedicated \texttt{QUIC} Machine Transport}
+
+Across $B_h$, CIN enforces a strict two-ledger partition: the \textbf{Private Autobiographical Ledger ($L_{\mathrm{priv},h}$)} resides exclusively on local hardware holding $\mu_h$, while the \textbf{Public Attestation and Escrow Ledger ($L_{\mathrm{pub},h}$)} records solely expiring capability leases, \texttt{IETF SCITT} transparency receipts, non-executable state diffs, and selective zero-knowledge proofs.
+
+Human institutional portals (courts, procurement boards, tax agencies, banks, insurers) implicitly rely on human reading and typing latency as an anti-spam rate limiter. Releasing autonomous agents over human browser sessions causes denial-of-service by plausibility and standing-credential sprawl. CIN routes automated traffic onto a dedicated machine lane running typed \texttt{MCP} and \texttt{A2A} schemas over multiplexed \textbf{\texttt{IETF QUIC}} streams and datagrams, keeping human web interfaces reserved for biological participants.
+
+\subsection{Optimistic Proof-Carrying Sampled Replay (\texttt{OPCSR})}
+\label{sec:opcsr}
+
+Message signatures and \texttt{SCITT} envelopes authenticate \emph{which} agent signed an output claim, leaving open whether the claimed deterministic tool reducer actually ran or obeyed lease constraints. Re-executing every trajectory synchronously across verifiers multiplies compute cost and induces consensus forks on non-deterministic floating-point paths, whereas secondary LLM judges can be misled by polished post-hoc rationalizations.
+
+Synthesizing Proof-Carrying Code \citep{necula1997pcc}, economic deterrence \citep{becker1968crime}, Verifiable Random Functions \citep{micali1999vrf}, and optimistic dispute bisection \citep{kalodner2018arbitrum,teutsch2019truebit}, Layer~4 verifies external task capsules through \textbf{Optimistic Proof-Carrying Sampled Replay (OPCSR)} \citep{baker2026replay}:
+\begin{enumerate}
+  \item \textbf{Tier 1 (Synchronous $O(\log_2 T)$ Proof-Carrying Receipt Check):} For a $T$-step execution trace $s_0 \xrightarrow{a_1} s_1 \cdots \xrightarrow{a_T} s_T$, the worker posts a compact receipt binding lease HMACs, pinned test-harness digests, chain continuity, and a SHA-256 Merkle root $R$ over step transitions $\ell_t = \mathrm{SHA256}(t \parallel h(s_{t-1}) \parallel h(a_t, o_t) \parallel h(s_t))$. Tier~1 rejects structural forgery, expired capability leases, and tampered test harnesses synchronously in $\sim 7.8\,\mu\text{s}$ ($100\%$ recall on structural faults) before optimistic escrow entry.
+  \item \textbf{Tier 2 (VRF Sampled Deterministic Replay and $\lceil \log_2 T \rceil$ Bisection):} Upon entering an escrow window, a round VRF selects settled capsules with base audit probability $p_{\mathrm{audit}} \in (0,1]$ to replay pure deterministic tool reducers against content-addressed I/O snapshots. Under audit false-negative rate $p_{\mathrm{fn}}$ and challenge censorship probability $p_{\mathrm{censor}}$, effective detection probability is
+  \begin{equation}
+    p_{\mathrm{eff}} = p_{\mathrm{audit}}(1 - p_{\mathrm{fn}})(1 - p_{\mathrm{censor}}).
+    \label{eq:peff}
+  \end{equation}
+  When a sampled replay diverges from the committed final digest $h(s_T)$, interactive binary search over Merkle state midpoints isolates the exact first divergent step $t^* \in \{1,\dots,T\}$ in $\lceil \log_2 T \rceil$ message rounds ($4, 6, 8$ rounds for $T \in \{16, 64, 256\}$), allowing an adjudicator to execute a single-step reducer ($8\times$ to $107\times$ faster than full trace replay).
+  \item \textbf{Stake Deterrence Thresholds:} Let $G > 0$ denote illicit gain from semantic fabrication and $S = \rho G$ denote bonded worker escrow slashed upon proven fraud. When escrow holds task payout until the challenge window closes (reversible payout), expected cheating utility $(1 - p_{\mathrm{eff}})G - p_{\mathrm{eff}} S \le 0$ yields the critical stake-to-gain ratio $\rho_{\mathrm{rev}}^*$; when the worker extracts an unrecoverable external benefit $G$ prior to settlement, $G - p_{\mathrm{eff}} S \le 0$ yields $\rho_{\mathrm{irrev}}^*$:
+  \begin{equation}
+    \rho_{\mathrm{rev}}^* = \frac{1 - p_{\mathrm{eff}}}{p_{\mathrm{eff}}}, \qquad
+    \rho_{\mathrm{irrev}}^* = \frac{1}{p_{\mathrm{eff}}}.
+    \label{eq:opcsr_rho}
+  \end{equation}
+  At $p_{\mathrm{audit}} = 0.10$, $p_{\mathrm{fn}} = 0.035$, and $p_{\mathrm{censor}} = 0$ ($p_{\mathrm{eff}} = 0.0965$), $\rho_{\mathrm{rev}}^* = 9.36$ and $\rho_{\mathrm{irrev}}^* = 10.36$; under heterogeneous lognormal cheating temptations ($\sigma_G = 0.35$), $\rho = 16$ deters $93.9\%$ of opportunistic fabrications and delivers $98.50\%$ faithful finality at $77\%$ lower verification cost than full synchronous replay \citep{baker2026replay}.
+\end{enumerate}
+
+\subsection{Observer-Class Corroboration and Operational Failover Standards}
+
+For physical-world attestations that cannot be settled by deterministic digital replay alone, $L_{\mathrm{pub}}$ requires $|\mathcal{C}_{\mathrm{corrob}}| \ge 3f + 1$ independent observer classes \citep{lamport1982byzantine}. Operational continuity across unreliable external suppliers is maintained by three protocol specifications in \texttt{cintnet/cin-protocols}: (i) persistent uncertain-commit logs with per-supplier idempotency keys and nonce-bound recipient mandates blocking duplicate side effects on supplier swap \citep{waghmare2026supplier}, (ii) transaction-grain two-ledger API metering attributing compute spend per lease call \citep{acharya2026twoledger}, and (iii) ten open JSON/Python wire schemas covering binding credentials, delegation tokens, evidence receipts, mortal contracts, and incident response.
+
+% =========================================================================
+\section{Layer 5 \& Economics: Audited Clearing, Decaying Claims, and Capital}
+\markboth{6\quad Layer 5: Audited Clearing \& Cooperative Capital}{}
+\label{sec:layer5}
+
+\subsection{Post-AGI Factor Compression, Sovereign Fiscal Squeeze, and Baumol Bifurcation}
+
+Task-based macroeconomic models \citep{acemoglu2025macro,korinek2024scenarios} combined with physical-bottleneck growth accounting \citep{nordhaus2021singularity} identify two structural pressures as cognitive labor marginal cost falls toward compute electricity cost:
+\begin{enumerate}
+  \item \textbf{Wage-share and fiscal compression:} Rapid substitution across white-collar cognitive tasks compresses labor's share of national income while concentrating economic rents in scarce physical complements (power generation, grid transformers, fabs, land, logistics corridors). Because OECD households rely on wages for $55\text{--}65\%$ of consumption and states draw $70\text{--}85\%$ of tax revenue from personal income and payroll levies, productive capacity expands while household purchasing power and public tax bases contract simultaneously.
+  \item \textbf{Baumol physical bifurcation:} Digital cognitive services experience rapid deflation while multi-year energy, permitting, construction, semiconductor, and clinical bottlenecks remain inelastic, inducing simultaneous cognitive abundance and physical bottleneck inflation.
+\end{enumerate}
+
+\subsection{Minsky Working-Capital Freezes and the Hayekian Bandwidth Inversion}
+
+Financial markets historically performed four coordination tasks: compressing dispersed local conditions into scalar prices \citep{hayek1945knowledge}, smoothing short-term working capital, allocating long-term infrastructure investment, and disciplining management. Autonomous cognitive competition destabilizes these channels when 18-month business-model obsolescence collides with 10-to-30-year leveraged equity and compute debt valuations: equity re-ratings trigger bank risk-engine contractions that freeze short-term working credit for physically solvent suppliers.
+
+At the same time, once millions of fiduciary dyads and enterprise nodes maintain hardware-attested local inventory, capacity, and multi-attribute constraint logs over CIN's non-executable shared data plane, compressing multidimensional physical supply-and-demand graphs into a single speculative price ticker discards actionable local structure. Direct multilateral clearing over typed demand and capacity commitments communicates higher constraint fidelity without leveraged liquidity panics \citep{baker2026software}.
+
+\subsection{Audited Cycle-Compressed Primal-Dual Clearing (\texttt{FP-PDIC})}
+
+To align convex allocation efficiency with strategic truthfulness over an $N$-node, $D$-commodity production network with node-edge incidence matrix $\mathbf{B} \in \{-1,0,1\}^{N \times E}$, CIN executes a three-stage clearing pipeline:
+\begin{enumerate}
+  \item \textbf{Multilateral in-kind cycle compression:} Any directed obligation flow matrix $\mathbf{F} \in \mathbb{R}_+^{E \times D}$ decomposes orthogonally into a divergence-free circulation component $\mathbf{F}_{\mathrm{cyc}}$ and an acyclic residual $\mathbf{F}_{\mathrm{res}}$:
+  \begin{equation}
+    \mathbf{F} = \mathbf{F}_{\mathrm{cyc}} + \mathbf{F}_{\mathrm{res}}, \qquad \mathbf{B}\mathbf{F}_{\mathrm{cyc}} = \mathbf{0}_{N \times D}.
+    \label{eq:cycle}
+  \end{equation}
+  Closed supply-chain loops inside $\mathbf{F}_{\mathrm{cyc}}$ discharge atomically in physical units with zero cash borrowing \citep{fleischman2026cycles}.
+  \item \textbf{Bounded zero-interest mutual credit and ephemeral shadow multipliers:} Because pure cycle density thins as commodity dimension $D$ grows, acyclic timing residuals settle over turnover-capped, zero-interest reciprocal credit lines $b_i \in [-L_i, L_i]$ ($\sum_{i=1}^N b_i = 0$) backed by a pooled default reserve $R_{\mathrm{pool}}$, following the empirical counter-cyclical architecture of Switzerland's WIR network \citep{stodder2009wir} and Sardinia's Sardex clearinghouse \citep{iosifidis2018sardex}. Residual allocation solves the convex primal-dual program
+  \begin{equation}
+    \max_{\mathbf{x} \ge \mathbf{0},\; \mathbf{b} \in [-\mathbf{L},\mathbf{L}]} \sum_{i=1}^{N}\sum_{d=1}^{D} \theta_{i,d}\log\!\big(1 + x_{i,d}\big)
+    \quad \text{s.t.} \quad \sum_{i=1}^{N} x_{i,d} \le \sum_{i=1}^{N} s_{i,d}\;\; (\lambda_d \ge 0), \quad \sum_{i=1}^{N} b_i = 0,
+    \label{eq:fppdic}
+  \end{equation}
+  via distributed ADMM \citep{arrow1958stability}. Echoing \citet{gesell1916natural} and \citet{keynes1936general} on demurrage and non-hoardable clearing units, the KKT shadow multipliers $\boldsymbol{\lambda} \in \mathbb{R}_+^D$ exist strictly as ephemeral epoch clearing signals that expire upon settlement and cannot be hoarded or lent at compound interest \citep{baker2026mortal}.
+  \item \textbf{Costly verification audits under impossibility bounds:} By the \citet{hurwicz1972decentralized} and \citet{myerson1983efficient} impossibility theorems, no decentralized mechanism achieves Pareto efficiency, dominant-strategy truthfulness, individual rationality, and zero-cost budget balance simultaneously; unverified solvers invite urgency inflation ($\hat{\theta}_{i,d} > \theta_{i,d}$) and supply withholding ($\hat{s}_{i,d} < s_{i,d}$). CIN relaxes zero-cost budget balance via costly falsification testing \citep{perezrichet2022test,becker1968crime}: VRF-selected cross-region physical audits sample fraction $\kappa_{\mathrm{audit}}$ against hardware-attested intake logs alongside sequential probability ratio drift tests \citep{wald1945sequential}. Whenever $\kappa_{\mathrm{audit}} \cdot S_{\mathrm{priority}}(\hat{\theta} - \theta) \ge \Delta U_{\mathrm{misreport}}$, truthful reporting is restored as the unique best response at bounded audit cost.
+\end{enumerate}
+
+Circular fake-invoice rings and Sybil clusters are isolated using exact $k$-truss triangle decomposition \citep{hossain2026ktruss}, $e$-means clustering \citep{bessa2026emeans}, capacity-bounded flow reputation \citep{ramji2026anduin}, and asymmetric whistleblower leniency safe harbors \citep{harrington2008leniency}.
+
+\subsection{Capital Diffusion, Exploratory R\&D, and the Residual Boundary of Money}
+
+Short-term clearing must be paired with long-horizon capital ownership and honest boundary scope:
+\begin{itemize}
+  \item \textbf{Statutory Meidner cooperative equity and UBS:} As automation raises capital's share of value added inside participating enterprises, a statutory share of automated surplus vests progressively into regional member-owned cooperative funds \citep{meidner1978funds}, financing Universal Basic Services (healthcare, energy storage, transit, public compute) against audited physical build milestones without debt-monetized inflation.
+  \item \textbf{Pluralistic non-consensus R\&D pools:} Because majority committees systematically under-fund eccentric breakthroughs, $5\text{--}10\%$ of cooperative surplus is ring-fenced into pluralistic patronage pools where dissenting technical guilds back high-variance open R\&D under bounded loss without leveraging household livelihoods.
+  \item \textbf{Statutory tax compliance and residual monetary utility:} Every cleared commercial obligation reports full VAT/GST and income-tax liabilities in national legal tender. Inside high-trust regional federations, cycle netting and mutual credit replace interest-bearing working-capital debt; at external boundaries (anonymous spot exchange outside trust graphs, sovereign tax settlement, and concentrated global chokepoints such as EUV lithography or rare-earth refining), conventional currency and foreign-exchange rails remain active until federated trade corridors mature \citep{baker2026software}.
+\end{itemize}
+
+% =========================================================================
+\section{Symmetric Reciprocity, Polycentric Governance, and Transition}
+\markboth{7\quad Symmetric Reciprocity \& Governance}{}
+\label{sec:governance}
+
+\subsection{Symmetric Capability-Indexed Reciprocity Under Jagged Physical ASI}
+\label{sec:reciprocity}
+
+Frontier AI capabilities advance along a sharply \textbf{jagged frontier} \citep{dellacqua2023jagged}, coupling superhuman synthesis in code, cyber-operations, molecular design, and autonomous logistics with brittle out-of-distribution failure modes. As this jagged frontier extends into physical robotics, automated wet labs, energy-grid switching, and high-frequency institutional execution, unilateral secrecy destabilizes society from both directions \citep{bostrom2019vulnerable}: if frontier corporations or small private cliques wield state-scale physical leverage behind proprietary black boxes, an unaccountable class acquires destabilizing superpowers; conversely, if states respond to catastrophic tail risks by abolishing household encryption, democracies slide into preemptive panopticon surveillance.
+
+CIN resolves this escalation trap through \textbf{symmetric capability-indexed reciprocity} \citep{brin1998transparent,baker2026software}, governed by the disclosure operator $\Psi(r)$:
+\begin{equation}
+  \Psi(r) =
+  \begin{cases}
+    0, & 0 \le r \le r_0 \quad \text{(autobiographical \& household interiority $\mu_h$)},\\[3pt]
+    \min\!\Big(1,\; \alpha \log\!\big(r / r_0\big)\Big), & r > r_0 \quad \text{(capability \& physical-externality thresholds)}.
+  \end{cases}
+  \label{eq:psi}
+\end{equation}
+Under Eq.~\eqref{eq:psi}, human interiority (thoughts, health, family life, private deliberation in $V_h$) remains $100\%$ encrypted ($\Psi = 0$). However, \emph{neutrality applies symmetrically across every actor class}: whether an action originates from a sovereign ministry, a trillion-dollar cloud laboratory, a regional cooperative, or an individual operating high-capability autonomous hardware, crossing material externality thresholds $r > r_0$ (mass network dispatch, dual-use physical synthesis, critical-infrastructure actuation, or large-scale clearing claims) requires proportional cryptographic boundary transparency (zero-knowledge safety-compliance proofs, expiring \texttt{OCap} leases, blind cross-lineage eval receipts, and $|\mathcal{C}| \ge 3f + 1$ corroboration). Surrendering unilateral impunity above $r_0$ establishes a neutral verification commons that blocks private capability monopolies without surrendering personal interiority.
+
+\subsection{Six-Actor Interlocking Coalition and Ostrom Polycentric Self-Rule}
+
+Governance inside $\mathcal{W}$ follows \citet{ostrom1990commons,ostrom2010polycentric}: local, municipal, bioregional, and sector federations define their own operational rules, graduated human-contestable sanctions, and low-cost dispute panels bottom-up, expanding communities' temporal and spatial coordination horizon \citep{levin2019boundary} without homogenizing individual dyads.
+
+Adoption relies on aligned self-interest across six actor classes tracked across $348$ organizations in \texttt{research/institutions/}: (1) \textbf{households} gaining fiduciary privacy and solvency resilience; (2) \textbf{public ministries} gaining procurement-enforced safety fuses and sovereign pause capacity via public open-weight compute; (3) \textbf{alignment researchers} connecting internal probes (ELK/MAD) to live external circuit breakers; (4) \textbf{frontier AI labs} ($43$ lab overlays) reducing catastrophic liability via standardized open lease/receipt hooks; (5) \textbf{independent builders} shipping vendor-neutral local vaults and malleable software runtimes; and (6) \textbf{cooperatives, unions, and credit unions} insulating real supply chains from credit freezes. Opaque off-ledger agent pools are contained non-coercively through \textbf{interoperability gating}: unverified actors cannot clear through public procurement or high-trust mutual-credit rings until proportional boundary proofs are posted.
+
+% =========================================================================
+\section{Empirical Validation, Reference Stack, and 2026--2035 Roadmap}
+\markboth{8\quad Empirical Validation \& Deployment Roadmap}{}
+\label{sec:validation}
+
+\subsection{Reproducible Deterministic Benchmarks}
+
+Every quantitative claim across Layers 1--5 is verified by deterministic Python simulation suites using paired Common-Random-Number (CRN) seeds, exact two-sided $95\%$ confidence intervals, and zero-drift conservation checks (\texttt{research/ledger\_sim/} and \texttt{preprints/}), summarized in Table~\ref{tab:benchmarks} and Figure~\ref{fig:benchmarks}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Summary of reproducible paired CRN simulation benchmarks across Layers 1--5.}
+\label{tab:benchmarks}
+\begin{tabularx}{\textwidth}{M{3.0cm} M{2.2cm} Y Y M{2.6cm}}
+\toprule
+\textbf{Benchmark Suite} & \textbf{Scale \& Seed} & \textbf{Unprotected Baseline} & \textbf{CIN Defense Stack} & \textbf{Verified Invariant} \\
+\midrule
+\textbf{8-Vector Sensorium \& Ledger Red-Team} & $2{,}000$ trials ($8 \times 250$), seed \texttt{20261115} & $81.90\%$ failure; $100\%$ false penalties on $206$ under-calibrated trials & \textbf{$0.05\%$} overall failure ($0\%$ on $7/8$ vectors); \textbf{$0.0\%$} false penalties & $0 / 4{,}407{,}664$ vault bytes leaked; $0$-cent drift \\
+\addlinespace[3pt]
+\textbf{\texttt{OPCSR} Sampled Replay Auditing} & $1{,}000$ paired worlds ($T{=}16$), seed \texttt{20261201} & $38.00\%$ accepted corruption (Sig-Only); $26.20\%$ (Receipt-Only) & \textbf{$1.50\%$} accepted corruption (\textbf{$98.50\%$} faithful finality) at \textbf{$11.91\,\mu\text{s}$} & $100\%$ $\lceil\log_2 T\rceil$ bisection isolation ($4\text{--}8$ rounds) \\
+\addlinespace[3pt]
+\textbf{Idempotent Supplier Failover} & $3{,}000$ episodes, $10$ seeds (\texttt{20261126}) & $615$ duplicate commits ($20.5\%$); $286$ mandate hijacks; $676\,\text{kB}$ leaked & \textbf{$0$} duplicate commits; \textbf{$0$} mandate hijacks; \textbf{$0$} ID bytes leaked & $0.0$ RNG phase drift; $0$-cent drift \\
+\addlinespace[3pt]
+\textbf{\texttt{FP-PDIC} Clearing \& Liquidity Shock} & $N{=}40$, $D \in \{8..64\}$, $24$ CRN worlds/dim & Barter $51.50\%$; Cash drops $89.79\% \to 63.24\%$ under $80\%$ cash shock & Mutual credit holds \textbf{$97.03\%$} under $80\%$ shock; \texttt{FP-PDIC} hits \textbf{$98.06\%$} & Exact $\sum_i b_i = 0$ conservation \\
+\addlinespace[3pt]
+\textbf{36-Month Capital Formation} & $100$ seeds $\times$ $36$ months & Unconditional cash baseline ($1.00\times$ equity; high rent leakage) & Cooperative mutual-credit GPO achieves \textbf{$2.22\times$} net equity (\textbf{$-68.4\%$} leakage) & $0$-cent drift across all $100$ seeds \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_thesis_benchmarks.pdf}
+\caption{Empirical multi-suite benchmark outcomes. (a) Reduction in adversarial failure, false under-calibration penalties, accepted semantic corruption (\texttt{OPCSR} at $\rho=16, p_{\mathrm{audit}}=0.10$), and cross-supplier duplicate commits. (b) Allocative efficiency across $D=32$ commodities ($N=40$ nodes), contrasting cash auction fragility under an $80\%$ liquidity shock ($63.24\%$) against bounded mutual credit ($97.03\%$) and audited \texttt{FP-PDIC} clearing ($98.06\%$).}
+\label{fig:benchmarks}
+\end{figure}
+
+Deterministic wind-tunnel simulations establish mechanism soundness and rule out conservation or incentive bugs under explicit adversary parameters; live hardware latency characterization, commercial credit-union pilots, and democratic rulemaking require field deployment.
+
+\subsection{Reference Stack (\texttt{v0.1}), Phased Rollout, and Bayesian Signposts}
+
+CIN targets four deployable open-source reference modules on commodity hardware:
+\begin{itemize}
+  \item \textbf{\texttt{cin-vault-local}:} Local encrypted SQLite/Merkle + \texttt{C2PA} store with \texttt{SLH-DSA} archival roots ($< 15\,\text{W}$ idle power, $< 50\,\text{ms}$ append latency).
+  \item \textbf{\texttt{cin-sandbox-local}:} Capability-bounded malleable software runner coupled to $7\text{B--}14\text{B}$ local quantized models on $4\text{--}8\,\text{GB}$ consumer NPUs.
+  \item \textbf{\texttt{cin-lease-proxy}:} \texttt{MCP}/\texttt{A2A} reverse proxy over \texttt{QUIC} enforcing expiring \texttt{OCap} leases, \texttt{CaMeL} taint isolation, \texttt{OPCSR} receipts, and two-ledger metering ($< 10\,\text{ms}$ signing overhead).
+  \item \textbf{\texttt{cin-clearing-core}:} Tax-compliant \texttt{FP-PDIC} cycle-netting and mutual-credit engine with $k$-truss Sybil checks.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Phased 2026--2035 engineering, institutional, and standards deployment sequence.}
+\label{tab:roadmap}
+\begin{tabularx}{\textwidth}{M{3.1cm} M{1.6cm} Y M{3.6cm}}
+\toprule
+\textbf{Deployment Phase} & \textbf{Horizon} & \textbf{Engineering \& Institutional Deliverables} & \textbf{Standards Targets} \\
+\midrule
+\textbf{Phase 1: Near-Term Fuses} & 2026--2027 & Ship \texttt{cin-lease-proxy}, \texttt{OPCSR} receipt verifiers, \texttt{cin-evals} public scorecards, and public procurement clauses barring standing credentials. & \texttt{IETF SCITT}, \texttt{IETF RATS} (\texttt{RFC 9334}), \texttt{IETF QUIC}, \texttt{MCP}/\texttt{A2A} \\
+\addlinespace[3pt]
+\textbf{Phase 2: Local Vault \& Credit Wedge} & 2028--2030 & Launch VAT-compliant regional B2B mutual-credit pilots with credit unions and municipal buyers; ship \texttt{cin-vault-local} + malleable software sandboxes under Information Fiduciary statutes. & \texttt{C2PA v2.1+}, \texttt{DMTF SPDM}, \texttt{TCG DICE}, \texttt{FIPS 203/205}, \texttt{IEC 61508} \\
+\addlinespace[3pt]
+\textbf{Phase 3: Capital \& Treaty Scale} & 2030--2035 & Scale federated clearinghouses, public open-weight compute pause capacity, Meidner cooperative equity funds, and cross-bloc hardware-attested safety verification. & ISO/IEC safety-case profiles, multilateral AISI compacts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Across the 2028--2035 horizon, CIN tracks three mutually exclusive macro trajectories summing to $100\%$: \textbf{Trajectory A} (\emph{Leveraged Oligopoly \& Managed Dependency}, $40\%$ prior), \textbf{Trajectory B} (\emph{Bottleneck Stagflation \& Gridlock}, $35\%$ prior), and \textbf{Trajectory C} (\emph{Open Clearing \& Decoupled Transition}, $25\%$ prior). Four observable 12--24 month signposts update these priors: (i) OECD white-collar hiring dropping $> 25\%$ YoY while sector output holds, (ii) regional B2B cycle-netting volume expanding during commercial credit tightening, (iii) public agencies mandating expiring \texttt{OCap} leases and blind eval receipts in procurement, and (iv) states addressing wage-tax erosion via broad cooperative equity vesting and public compute versus debt-funded subsistence stipends.
+
+% =========================================================================
+\section{Unsolved Problems, Self-Directed Red-Team, and Charter}
+\markboth{9\quad Unsolved Problems \& Foundation Charter}{}
+\label{sec:limits}
+
+\subsection{Ledger of Unsolved Technical and Institutional Problems}
+
+Five open problems remain unresolved in the current specification:
+\begin{enumerate}
+  \item \textbf{Takeoff timing asymmetry:} If automated AI R\&D compresses capability jumps into a 24-to-36-month window, municipal clearing rings and statutory fiduciary protections may still be only partially deployed when macroeconomic and security shocks peak.
+  \item \textbf{Non-deterministic physical and external side effects:} \texttt{OPCSR} sampled deterministic replay binds pure or snapshot-logged tool reducers cleanly, whereas live external hardware actuation still depends on physical sensor corroboration ($|\mathcal{C}| \ge 3f+1$) and human-staffed inspection panels.
+  \item \textbf{Superhuman latent deception:} Blind airlocks, taint separation, and expiring leases bound external blast radius, yet mathematical completeness for ELK and Mechanistic Anomaly Detection against arbitrarily capable optimizers remains open across alignment research.
+  \item \textbf{Empirical patronage speed vs.\ venture equity:} Ring-fenced non-majority R\&D pools address committee conservatism structurally, but whether cooperative patronage matches private venture speed on capital-intensive hardware moonshots requires empirical testing.
+  \item \textbf{Distributional covert channels:} Schema canonicalization and rate limits bound syntactic steganography, yet subtle shared priors across frontier models leave nonzero residual covert channel capacity.
+\end{enumerate}
+
+\subsection{Self-Directed Red-Team Audit and Anti-Capture Foundation Charter}
+
+We explicitly audit four ways CIN's own infrastructure could fail or invert:
+\begin{itemize}
+  \item \textbf{Auditor clique capture:} Local commercial cliques capturing physical inspection panels could shield allies while harassing entrants; mitigated via VRF out-of-region auditor assignment, public auditor calibration logs, and Harrington whistleblower leniency.
+  \item \textbf{Sensorium coercion inversion:} Employers, insurers, or states demanding continuous personal vault disclosure as a condition of employment or housing would invert Layer~1 into workplace surveillance; blocked by statutory Information Fiduciary bans on coerced $V_h$ inspection, zero-knowledge predicate minimization, and Axiom C2.
+  \item \textbf{Clearinghouse bureaucratization:} Regional mutual-credit committees could ossify into insider gatekeepers; mitigated by deterministic turnover-formula credit limits, open \texttt{FP-PDIC} solvers, and Ostrom federation exit rights.
+  \item \textbf{Cryptographic over-trust:} Treating valid \texttt{C2PA} or \texttt{SCITT} signatures as proof of uncontested physical truth violates Axiom C1; all conforming interfaces surface explicit uncertainty intervals and preserve human appeal.
+\end{itemize}
+
+To ensure the CIN Foundation never becomes a centralized gatekeeper, its charter enforces four permanent constraints: (1) \textbf{forkable open licensing} (\texttt{Apache-2.0} code, \texttt{CC-BY-4.0} specifications and datasets) with zero proprietary protocol extensions; (2) \textbf{zero key custody and zero user telemetry}; (3) \textbf{zero exclusive certification monopoly} across federated airlocks, \texttt{RATS} verifiers, and clearinghouses; and (4) \textbf{publicly auditable benchmarks, schemas, and errata} at \url{https://github.com/cintnet} and \url{https://cintnet.org}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
