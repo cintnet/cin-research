@@ -382,7 +382,7 @@ To ensure the CIN Foundation never becomes a centralized gatekeeper, its charter
 6. Bainbridge, Lisanne (1983). "Ironies of Automation." *Automatica*, 19(6), 775-779. `https://doi.org/10.1016/0005-1098(83)90046-8`
 7. Baker, Dima (2026a). *Mortal Computation, Decaying Claims, and Asymmetric Transparency: Constitutional Political Economy for Sovereign Human-Model Dyads*. Collective Intelligence Network (`cintnet/cin-research`).
 8. Baker, Dima (2026b). *Auditing Agent Work Through Sampled Deterministic Replay: Proof-Carrying Receipts, Stake Deterrence, and Bisection Dispute Bounds* (Version 1.0.0). Collective Intelligence Network. `https://doi.org/10.5281/zenodo.24710287`
-9. Baker, Dima (2026c). *Local Malleable Software, Non-Executable Data Layers, and Network-Measured Trust* (Version 2.0.0). Collective Intelligence Network. `https://doi.org/10.5281/zenodo.24709209`
+9. Baker, Dima (2026c). *Local Malleable Software, Non-Executable Data Layers, and Network-Measured Trust* (Version 3.0.0). Collective Intelligence Network. `https://doi.org/10.5281/zenodo.24725856`
 10. Balkin, Jack M. (2016). "Information Fiduciaries and the First Amendment." *UC Davis Law Review*, 49(4), 1183-1234.
 11. Becker, Gary S. (1968). "Crime and Punishment: An Economic Approach." *Journal of Political Economy*, 76(2), 169-217.
 12. Berdoz, Frederic, Leonardo Rugli, and Roger Wattenhofer (2026). "Can AI Agents Agree?" `arXiv:2603.01213`
