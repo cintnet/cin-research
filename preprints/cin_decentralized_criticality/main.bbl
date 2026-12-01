@@ -1,0 +1,269 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ashby(1956)]{ashby1956cybernetics}
+W.~Ross Ashby.
+\newblock \emph{An Introduction to Cybernetics}.
+\newblock Chapman \& Hall, 1956.
+
+\bibitem[Bak et~al.(1987)Bak, Tang, and Wiesenfeld]{bak1987soc}
+Per Bak, Chao Tang, and Kurt Wiesenfeld.
+\newblock Self-organized criticality: An explanation of the $1/f$ noise.
+\newblock \emph{Physical Review Letters}, 59\penalty0 (4):\penalty0 381--384,
+  1987.
+\newblock \doi{10.1103/PhysRevLett.59.381}.
+
+\bibitem[Baker(2026{\natexlab{a}})]{baker2026replay}
+Dima Baker.
+\newblock Auditing agent work through sampled deterministic replay:
+  Proof-carrying receipts, stake deterrence, and bisection dispute bounds.
+\newblock Technical Report Version 1.0.0, Collective Intelligence Network,
+  2026{\natexlab{a}}.
+\newblock Zenodo DOI:
+  \href{https://doi.org/10.5281/zenodo.24710287}{\texttt{10.5281/zenodo.24710287}}.
+
+\bibitem[Baker(2026{\natexlab{b}})]{baker2026software}
+Dima Baker.
+\newblock Local malleable software, non-executable data layers, and
+  network-measured trust.
+\newblock Technical Report Version 2.0.0, Collective Intelligence Network,
+  2026{\natexlab{b}}.
+\newblock Zenodo DOI:
+  \href{https://doi.org/10.5281/zenodo.24709209}{\texttt{10.5281/zenodo.24709209}}.
+
+\bibitem[Baker(2026{\natexlab{c}})]{baker2026thesis}
+Dima Baker.
+\newblock The collective intelligence network: Unified technical thesis and
+  reproducible multi-agent benchmarks.
+\newblock Technical Report Version 2.0.0, Collective Intelligence Network,
+  2026{\natexlab{c}}.
+\newblock Zenodo DOI:
+  \href{https://doi.org/10.5281/zenodo.24711623}{\texttt{10.5281/zenodo.24711623}}.
+
+\bibitem[Beggs and Plenz(2003)]{beggs2003avalanches}
+John~M. Beggs and Dietmar Plenz.
+\newblock Neuronal avalanches in neocortical circuits.
+\newblock \emph{Journal of Neuroscience}, 23\penalty0 (35):\penalty0
+  11167--11177, 2003.
+\newblock \doi{10.1523/JNEUROSCI.23-35-11167.2003}.
+
+\bibitem[Bostrom(2019)]{bostrom2019vulnerable}
+Nick Bostrom.
+\newblock The vulnerable world hypothesis.
+\newblock \emph{Global Policy}, 10\penalty0 (4):\penalty0 455--476, 2019.
+\newblock \doi{10.1111/1758-5899.12718}.
+
+\bibitem[Conant and Ashby(1970)]{conant1970good}
+Roger~C. Conant and W.~Ross Ashby.
+\newblock Every good regulator of a system must be a model of that system.
+\newblock \emph{International Journal of Systems Science}, 1\penalty0
+  (2):\penalty0 89--97, 1970.
+\newblock \doi{10.1080/00207727008920220}.
+
+\bibitem[Dell'Acqua et~al.(2023)Dell'Acqua, McFowland, Mollick, Lifshitz-Assaf,
+  Kellogg, Rajendran, Krayer, Candelon, and Lakhani]{dellacqua2023jagged}
+Fabrizio Dell'Acqua, Edward McFowland, Ethan~R. Mollick, Hila Lifshitz-Assaf,
+  Katherine Kellogg, Saran Rajendran, Lisa Krayer, Fran{\c{c}}ois Candelon, and
+  Karim~R. Lakhani.
+\newblock Navigating the jagged technological frontier: Field experimental
+  evidence of the effects of {AI} on knowledge worker productivity and quality.
+\newblock Working Paper 24-013, Harvard Business School, 2023.
+
+\bibitem[Dennis and Van~Horn(1966)]{dennis1966programming}
+Jack~B. Dennis and Earl~C. Van~Horn.
+\newblock Programming semantics for multiprogrammed computations.
+\newblock \emph{Communications of the ACM}, 9\penalty0 (3):\penalty0 143--155,
+  1966.
+\newblock \doi{10.1145/365230.365252}.
+
+\bibitem[Engelbart(1962)]{engelbart1962augmenting}
+Douglas~C. Engelbart.
+\newblock Augmenting human intellect: A conceptual framework.
+\newblock Technical Report AFOSR-3223, Stanford Research Institute, 1962.
+
+\bibitem[Fleischman et~al.(2026)Fleischman, Buchman,
+  et~al.]{fleischman2026cycles}
+Toma{\v{z}} Fleischman, Ethan Buchman, et~al.
+\newblock Deepening the secondary market: Integrating trade credit into market
+  clearing with the cycles protocol.
+\newblock \emph{arXiv preprint arXiv:2605.02436}, 2026.
+
+\bibitem[Friston(2013)]{friston2013life}
+Karl Friston.
+\newblock Life as we know it.
+\newblock \emph{Journal of the Royal Society Interface}, 10\penalty0
+  (86):\penalty0 20130475, 2013.
+\newblock \doi{10.1098/rsif.2013.0475}.
+
+\bibitem[Fu and Xu(2018)]{fu2018sensors}
+Kevin Fu and Wenyuan Xu.
+\newblock Risks of trusting the physics of sensors.
+\newblock \emph{Communications of the ACM}, 61\penalty0 (2):\penalty0 20--23,
+  2018.
+\newblock \doi{10.1145/3176402}.
+
+\bibitem[Grass{\'e}(1959)]{grasse1959stigmergy}
+Pierre-Paul Grass{\'e}.
+\newblock La reconstruction du nid et les coordinations interindividuelles chez
+  {Bellicositermes natalensis} et {Cubitermes} sp.\ {La} th{\'e}orie de la
+  stigmergie.
+\newblock \emph{Insectes Sociaux}, 6\penalty0 (1):\penalty0 41--80, 1959.
+\newblock \doi{10.1007/BF02223791}.
+
+\bibitem[Hinton(2022)]{hinton2022mortal}
+Geoffrey Hinton.
+\newblock The forward-forward algorithm: Some preliminary investigations.
+\newblock \emph{arXiv preprint arXiv:2212.13345}, 2022.
+
+\bibitem[Iosifidis et~al.(2018)Iosifidis, Charette, Airoldi, Littera,
+  Tassiulas, and Christakis]{iosifidis2018sardex}
+George Iosifidis, Yanick Charette, Edoardo~M. Airoldi, Giuseppe Littera,
+  Leandros Tassiulas, and Nicholas~A. Christakis.
+\newblock Cyclic motifs in the {Sardex} monetary network.
+\newblock \emph{Nature Human Behaviour}, 2:\penalty0 822--829, 2018.
+\newblock \doi{10.1038/s41562-018-0450-0}.
+
+\bibitem[Jerne(1974)]{jerne1974immune}
+Niels~Kaj Jerne.
+\newblock Towards a network theory of the immune system.
+\newblock \emph{Annales d'Immunologie}, 125C\penalty0 (1--2):\penalty0
+  373--389, 1974.
+
+\bibitem[Kauffman(1993)]{kauffman1993origins}
+Stuart~A. Kauffman.
+\newblock \emph{The Origins of Order: Self-Organization and Selection in
+  Evolution}.
+\newblock Oxford University Press, 1993.
+
+\bibitem[Kiers et~al.(2011)Kiers, Duhamel, Beesetty, Mensah, Franken,
+  Verbruggen, Fellbaum, Kowalchuk, Hart, Bago, Palmer, West, Vandenkoornhuyse,
+  Jansa, and B{\"u}cking]{kiers2011mycorrhizal}
+E.~Toby Kiers, Marie Duhamel, Yugandhar Beesetty, Jerry~A. Mensah, Oscar
+  Franken, Erik Verbruggen, Carl~R. Fellbaum, George~A. Kowalchuk, Miranda~M.
+  Hart, Alberto Bago, Todd~M. Palmer, Stuart~A. West, Philippe
+  Vandenkoornhuyse, Jan Jansa, and Heike B{\"u}cking.
+\newblock Reciprocal rewards stabilize cooperation in the mycorrhizal
+  symbiosis.
+\newblock \emph{Science}, 333\penalty0 (6044):\penalty0 880--882, 2011.
+\newblock \doi{10.1126/science.1208473}.
+
+\bibitem[Kinouchi and Copelli(2006)]{kinouchi2006optimal}
+Osame Kinouchi and Mauro Copelli.
+\newblock Optimal dynamical range of excitable networks at criticality.
+\newblock \emph{Nature Physics}, 2\penalty0 (5):\penalty0 348--351, 2006.
+\newblock \doi{10.1038/nphys289}.
+
+\bibitem[Kleinberg and Raghavan(2021)]{kleinberg2021monoculture}
+Jon Kleinberg and Manish Raghavan.
+\newblock Algorithmic monoculture and social welfare.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118\penalty0
+  (22):\penalty0 e2018340118, 2021.
+\newblock \doi{10.1073/pnas.2018340118}.
+
+\bibitem[Kleppmann et~al.(2019)Kleppmann, Wiggins, van Hardenberg, and
+  McGranaghan]{kleppmann2019localfirst}
+Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.
+\newblock Local-first software: You own your data, in spite of the cloud.
+\newblock In \emph{Proceedings of the 2019 ACM SIGPLAN International Symposium
+  on New Ideas, New Paradigms, and Reflections on Programming and Software
+  (Onward!)}, pages 154--178, 2019.
+\newblock \doi{10.1145/3359591.3359737}.
+
+\bibitem[Lamport et~al.(1982)Lamport, Shostak, and Pease]{lamport1982byzantine}
+Leslie Lamport, Robert Shostak, and Marshall Pease.
+\newblock The {Byzantine} generals problem.
+\newblock \emph{ACM Transactions on Programming Languages and Systems},
+  4\penalty0 (3):\penalty0 382--401, 1982.
+\newblock \doi{10.1145/357172.357176}.
+
+\bibitem[Langton(1990)]{langton1990edge}
+Chris~G. Langton.
+\newblock Computation at the edge of chaos: Phase transitions and emergent
+  computation.
+\newblock \emph{Physica D: Nonlinear Phenomena}, 42\penalty0 (1--3):\penalty0
+  12--37, 1990.
+\newblock \doi{10.1016/0167-2789(90)90064-V}.
+
+\bibitem[Leveson(2011)]{leveson2011safer}
+Nancy~G. Leveson.
+\newblock \emph{Engineering a Safer World: Systems Thinking Applied to Safety}.
+\newblock MIT Press, 2011.
+
+\bibitem[Levin(2019)]{levin2019boundary}
+Michael Levin.
+\newblock The computational boundary of a ``self'': Developmental
+  bioelectricity drives multicellularity and scale-free cognition.
+\newblock \emph{Frontiers in Psychology}, 10:\penalty0 2688, 2019.
+\newblock \doi{10.3389/fpsyg.2019.02688}.
+
+\bibitem[Levina et~al.(2007)Levina, Herrmann, and Geisel]{levina2007dynamical}
+Anna Levina, J.~Michael Herrmann, and Theo Geisel.
+\newblock Dynamical synapses causing self-organized criticality in neural
+  networks.
+\newblock \emph{Nature Physics}, 3\penalty0 (12):\penalty0 857--860, 2007.
+\newblock \doi{10.1038/nphys758}.
+
+\bibitem[Mora and Bialek(2011)]{mora2011criticality}
+Thierry Mora and William Bialek.
+\newblock Are biological systems poised at criticality?
+\newblock \emph{Journal of Statistical Physics}, 144\penalty0 (2):\penalty0
+  268--302, 2011.
+\newblock \doi{10.1007/s10955-011-0229-4}.
+
+\bibitem[Mu{\~n}oz(2018)]{munoz2018colloquium}
+Miguel~A. Mu{\~n}oz.
+\newblock Colloquium: Criticality and dynamical scaling in living systems.
+\newblock \emph{Reviews of Modern Physics}, 90\penalty0 (3):\penalty0 031001,
+  2018.
+\newblock \doi{10.1103/RevModPhys.90.031001}.
+
+\bibitem[Ostrom(1990)]{ostrom1990commons}
+Elinor Ostrom.
+\newblock \emph{Governing the Commons: The Evolution of Institutions for
+  Collective Action}.
+\newblock Cambridge University Press, 1990.
+
+\bibitem[Ostrom(2010)]{ostrom2010polycentric}
+Elinor Ostrom.
+\newblock Beyond markets and states: Polycentric governance of complex economic
+  systems.
+\newblock \emph{American Economic Review}, 100\penalty0 (3):\penalty0 641--672,
+  2010.
+\newblock \doi{10.1257/aer.100.3.641}.
+
+\bibitem[Polanyi(1962)]{polanyi1962republic}
+Michael Polanyi.
+\newblock The republic of science: Its political and economic theory.
+\newblock \emph{Minerva}, 1\penalty0 (1):\penalty0 54--73, 1962.
+\newblock \doi{10.1007/BF01101453}.
+
+\bibitem[Shew et~al.(2009)Shew, Yang, Petermann, Roy, and
+  Plenz]{shew2009dynamic}
+Woodrow~L. Shew, Hongdian Yang, Thomas Petermann, Rajarshi Roy, and Dietmar
+  Plenz.
+\newblock Neuronal avalanches imply maximum dynamic range in cortical networks
+  at criticality.
+\newblock \emph{Journal of Neuroscience}, 29\penalty0 (49):\penalty0
+  15595--15600, 2009.
+\newblock \doi{10.1523/JNEUROSCI.3864-09.2009}.
+
+\bibitem[Stodder(2009)]{stodder2009wir}
+James Stodder.
+\newblock Complementary credit networks and macroeconomic stability:
+  {Switzerland}'s {Wirtschaftsring}.
+\newblock \emph{Journal of Economic Behavior \& Organization}, 72\penalty0
+  (1):\penalty0 79--95, 2009.
+\newblock \doi{10.1016/j.jebo.2009.06.002}.
+
+\bibitem[Wolpert and Macready(1997)]{wolpert1997nfl}
+David~H. Wolpert and William~G. Macready.
+\newblock No free lunch theorems for optimization.
+\newblock \emph{IEEE Transactions on Evolutionary Computation}, 1\penalty0
+  (1):\penalty0 67--82, 1997.
+\newblock \doi{10.1109/4235.585893}.
+
+\end{thebibliography}

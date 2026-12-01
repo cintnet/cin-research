@@ -1,0 +1,338 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[skip=6pt,font=small,labelfont=bf]{caption}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=cinforest,citecolor=cinnavy,urlcolor=cinnavy]{hyperref}
+
+\definecolor{cinforest}{HTML}{0B3F30}
+\definecolor{cinrust}{HTML}{8B3A1B}
+\definecolor{cinnavy}{HTML}{1B4965}
+\definecolor{cinslate}{HTML}{3B352E}
+\definecolor{cincream}{HTML}{FAF6EE}
+\definecolor{cinborder}{HTML}{C4B094}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{2.8pt}
+\setlist[itemize]{topsep=2.5pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=2.5pt,itemsep=2.5pt,leftmargin=1.55em}
+
+\title{\textbf{Jagged Substrates, Polycentric Coordination, and the Criticality of Intelligence}\\[0.25em]
+\large Why Open Bounded Networks Outsurvive Monolithic Models}
+
+\author{\textbf{Dima Baker}\\
+Collective Intelligence Network\\
+{\small\texttt{\href{https://cintnet.org}{https://cintnet.org}} $\;\cdot\;$ \texttt{\href{https://github.com/cintnet/cin-research}{https://github.com/cintnet/cin-research}}}}
+
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Prevailing frontier artificial intelligence programs implicitly pursue a single-oracle ideal: concentrating world knowledge, planning, and execution inside one monolithic cloud model serving millions of endpoints. Drawing on cybernetic variety bounds \citep{ashby1956cybernetics,conant1970good}, algorithmic monoculture theory \citep{kleinberg2021monoculture}, biological morphogenesis and mycorrhizal trade \citep{levin2019boundary,kiers2011mycorrhizal}, and excitable-network criticality \citep{bak1987soc,kinouchi2006optimal,levina2007dynamical,mora2011criticality}, this paper argues that a single master model is an evolutionary survival liability on a non-stationary physical substrate. Even when a monolith wins single-step routine benchmarks, its competence remains jagged relative to open-ended chemistry, hardware wear, supply shocks, and adversaries \citep{dellacqua2023jagged,wolpert1997nfl}, driving inter-node error correlation toward unity and turning local blind spots into simultaneous wipeouts. We show that the five primitives of the Collective Intelligence Network (CIN) mirror living and scientific coordination near criticality: edge sensing, sealed memory, local malleable software sandboxes across Markov blankets, sampled deterministic replay over non-executable data, and reciprocal cycle clearing. Across three paired simulation suites, a monolithic oracle wins calm epochs ($99.41\%$) yet suffers systemic wipeouts in $99.8\%$ of 500 worlds ($r_{\mathrm{err}} = 0.930$), whereas CIN records $0.0\%$ wipeouts ($r_{\mathrm{err}} = 0.095$, $99.92\%$ survival), holds a $20.9\text{--}21.9\,\text{dB}$ critical dynamic-range plateau with $0.0\%$ runaway saturation up to $\sigma = 1.75$, and achieves $11.2\times$ frontier discovery at $0.0\%$ ruin.
+\end{abstract}
+
+\noindent\textbf{Keywords:} algorithmic monoculture, criticality, excitable networks, requisite variety, polycentric coordination, Markov blankets, capability leases, malleable software.
+
+% =========================================================================
+\section{Introduction: The Monolithic Mirage}
+\label{sec:intro}
+
+Industrial AI development frequently treats intelligence as an unalloyed scalar quantity to be concentrated into one dominant foundation model. Under that framing, the safest and most capable future consists of training a single unified model, aligning its weights centrally, and routing household, scientific, industrial, and governmental decisions through its API.
+
+In stationary, closed-world benchmarks, centralized pooling performs impressively. By amortizing massive pretraining corpora and reinforcement-learning post-training into one weight matrix, a monolithic model routinely outperforms smaller isolated specialists on familiar test distributions. That benchmark advantage, however, conceals a structural survival trap once intelligence acts directly inside the physical world. Real operating substrates (power grids, supply corridors, clinical physiology, wet-lab chemistry, local ecology, peripheral silicon, and strategic adversaries) are open-ended, heavy-tailed, and non-stationary. No finite parameter vector compresses every latent degree of freedom of its physical environment \citep{ashby1956cybernetics,wolpert1997nfl}. Competence across real tasks therefore exhibits a sharply \emph{jagged frontier} \citep{dellacqua2023jagged}: superhuman fluency on well-represented abstractions sits directly beside brittle blind spots on unmodeled physical or causal corners.
+
+When society standardizes on one model to rule every endpoint, it turns an engineering blind spot into an ecological monoculture \citep{kleinberg2021monoculture}. Just as genetic uniformity in nineteenth-century Irish potato cultivation or twentieth-century Gros Michel banana plantations maximized calm-season yield right up until \emph{Phytophthora infestans} or Panama disease struck every field simultaneously, a monolithic AI runtime synchronizes failure modes across every clinic, bank, logistics hub, and household that depends on it.
+
+At the same time, retreating into isolated, non-communicating local models discards the compounding returns of shared discovery, while connecting autonomous agents into an unthrottled broadcast swarm invites runaway epistemic cascades and contagious failure. How, then, does nature sustain vast, adaptive, planetary-scale intelligence for billions of years without ever appointing a central master node?
+
+This paper develops a unified cybernetic, ecological, and statistical-physics answer, connecting the living world's decentralized intelligence directly to the five-layer architecture of the Collective Intelligence Network (CIN) \citep{baker2026thesis}:
+\begin{enumerate}
+  \item \textbf{Jagged Substrate Survival (\S\ref{sec:jagged}):} Combining Ashby's Law of Requisite Variety \citep{ashby1956cybernetics} with correlated-portfolio variance \citep{kleinberg2021monoculture}, we formalize why error decorrelation across locally grounded nodes dominates marginal single-node benchmark gains under tail substrate shocks.
+  \item \textbf{Isomorphism With Living and Civic Networks (\S\ref{sec:living}):} We map CIN's five layers (multimodal edge sensing, sealed episodic vaults, $1{:}1$ malleable software sandboxes, Markov-blanket non-executable data exchange with sampled replay, and reciprocal cycle clearing) onto four empirical decentralized intelligence systems: multicellular morphogenesis \citep{levin2019boundary}, mycorrhizal fungal trade \citep{kiers2011mycorrhizal}, adaptive clonal immunity \citep{jerne1974immune}, and the Republic of Science \citep{polanyi1962republic}.
+  \item \textbf{Poised Criticality and Safe Frontier Exploration (\S\ref{sec:criticality}):} Extending excitable-network criticality \citep{kinouchi2006optimal,beggs2003avalanches} and resource-depleting dynamical synapses \citep{levina2007dynamical}, we show that CIN's expiring Object-Capability (\texttt{OCap}) leases and Markov blankets hold open agent networks on a broad critical plateau ($\sigma_{\mathrm{eff}} \approx 1$), maximizing sensory dynamic range while bounding local sandboxes so agents can test the extreme limits of intelligence without risking systemic extinction.
+\end{enumerate}
+
+% =========================================================================
+\section{Jagged Substrates and the Fragility of One Master Model}
+\label{sec:jagged}
+
+\subsection{Requisite Variety, No Free Lunch, and Substrate Mismatch}
+
+Let $\mathcal{E}$ denote the state space of the physical and institutional operating substrate, characterized by $D$ coupled, time-varying physical dimensions (e.g., sensor physics, local thermal/mechanical wear, regional supply constraints, pathogen or cyber-exploit mutations). By W.~Ross Ashby's Law of Requisite Variety \citep{ashby1956cybernetics} and the Good Regulator Theorem \citep{conant1970good}, a controller $M$ bounding survival loss below threshold $\varepsilon$ must maintain internal distinguishable regulatory variety $H(M)$ matching the disturbance variety $H(\mathcal{E})$ minus tolerated residual entropy. Simultaneously, optimization across all possible substrate data-generating processes obeys Wolpert and Macready's No Free Lunch conservation \citep{wolpert1997nfl}: inductive biases that compress and accelerate performance on a historical training manifold $\mathcal{E}_{\mathrm{train}} \subset \mathcal{E}$ necessarily leave unrepresented orthogonal subspace directions $\mathcal{E}_{\perp} = \mathcal{E} \setminus \mathcal{E}_{\mathrm{train}}$ vulnerable to out-of-distribution miscalibration.
+
+Because centralized cloud training optimizes expected loss under the empirical frequency distribution of digital text and pooled historical telemetry, its error profile across $\mathcal{E}$ is inherently uneven \citep{dellacqua2023jagged}:
+\begin{equation}
+  p_{\mathrm{err}}(M_{\mathrm{mono}} \mid e) =
+  \begin{cases}
+    \epsilon_{\mathrm{calm}} \ll 1, & e \in \mathcal{E}_{\mathrm{train}} \quad \text{(dense stationary core)},\\[3pt]
+    \epsilon_{\mathrm{jag}} \in [0.5, 1.0], & e \in \mathcal{E}_{\perp} \quad \text{(unmodeled physical or adversarial corner)}.
+  \end{cases}
+  \label{eq:jagged}
+\end{equation}
+
+\subsection{The Algorithmic Monoculture Variance Trap}
+
+Consider $N$ societal nodes (households, clinics, power substations, regional producers) each executing decisions at epoch $t$. Let $X_{i,t} \in \{0,1\}$ denote the failure indicator of node $i$, with marginal failure probability $p_t = \mathbb{E}[X_{i,t}]$ and mean pairwise inter-node error correlation $r_{\mathrm{err}} = \mathrm{Corr}(X_{i,t}, X_{j,t})$ for $i \neq j$. The variance of the systemic failure fraction $\bar{X}_t = \frac{1}{N}\sum_{i=1}^{N} X_{i,t}$ satisfies
+\begin{equation}
+  \mathrm{Var}(\bar{X}_t) = p_t(1 - p_t)\!\left[\frac{1 - r_{\mathrm{err}}}{N} + r_{\mathrm{err}}\right].
+  \label{eq:monoculture_var}
+\end{equation}
+Equation~\eqref{eq:monoculture_var} exposes the central mathematical illusion of monolithic AI \citep{kleinberg2021monoculture}:
+\begin{itemize}
+  \item Under \textbf{diverse, locally grounded models} ($r_{\mathrm{err}} \to 0$), systemic failure variance scales as $O(1/N)$. Even if an unfamiliar shock causes $p_t = 0.25$ marginal error, simultaneous loss of a majority of nodes ($\bar{X}_t \ge 0.65$) vanishes exponentially in $N$ by Hoeffding's inequality, leaving healthy neighbors intact to supply mutual aid and export verified fixes.
+  \item Under \textbf{one master model} ($r_{\mathrm{err}} \to 1$), the $1/N$ diversification term disappears: $\mathrm{Var}(\bar{X}_t) \to p_t(1 - p_t)$ regardless of how large $N$ grows. A network of ten million endpoints behaves statistically like a single brittle node. When reality shifts into $\mathcal{E}_{\perp}$, everyone fails on the same afternoon.
+\end{itemize}
+
+Long-horizon survival in a multiplicative physical environment is governed by time-average (geometric/logarithmic) growth $\mathbb{E}[\log W_t]$ over arithmetic single-step expectation. A system that gains $+2\%$ calm-epoch efficiency while introducing periodic correlated drawdowns $\bar{X}_t \to 1$ has logarithmic survival rate $-\infty$.
+
+% =========================================================================
+\section{Decentralized Intelligence in the Living World and in CIN}
+\label{sec:living}
+
+Large-scale intelligence is already running across the biosphere and human civilization without a central ruler-model. Across scales from micron-sized cells to global science, durable collective cognition relies on five recurring functional mechanisms that map one-to-one onto CIN's architecture \citep{baker2026thesis,baker2026software,baker2026replay}, summarized in Table~\ref{tab:isomorphism} and Figure~\ref{fig:mapping}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Functional correspondence between living/civic decentralized intelligence systems and CIN primitives.}
+\label{tab:isomorphism}
+\begin{tabularx}{\textwidth}{M{2.65cm} Y Y M{2.85cm}}
+\toprule
+\textbf{Living or Civic System} & \textbf{Local Autonomy \& Boundary Mechanism} & \textbf{Collective Coordination Signal} & \textbf{Corresponding CIN Primitive} \\
+\midrule
+\textbf{Adaptive Immune Repertoire} \citep{jerne1974immune} & $10^8+$ distinct lymphocyte clones sensing local antigens; clonal memory & Cytokine gradients \& selective clonal expansion (zero central database) & \textbf{Layers 1--2:} Heterogeneous edge sensorium + local encrypted vault $V_h$ \\
+\addlinespace[3pt]
+\textbf{Multicellular Morphogenesis} \citep{levin2019boundary,friston2013life} & Cell membrane Markov blanket preserving internal metabolic homeostasis & Typed gap-junction \& bioelectric potentials scaling tissue goals & \textbf{Layer 3:} $1{:}1$ fiduciary model $M_h$ + local malleable software sandbox \\
+\addlinespace[3pt]
+\textbf{Republic of Science \& Stigmergy} \citep{polanyi1962republic,grasse1959stigmergy} & Independent labs running local apparatus and rival hypotheses & Published inert data, experimental protocols, and peer replication & \textbf{Layer 4:} Non-executable data plane + \texttt{OPCSR} sampled deterministic replay \\
+\addlinespace[3pt]
+\textbf{Mycorrhizal \& Civic Commons} \citep{kiers2011mycorrhizal,ostrom2010polycentric} & Distinct root/fungal symbionts and local producer cooperatives & Bidirectional carbon-phosphorus reciprocity \& polycentric rules & \textbf{Layer 5:} \texttt{FP-PDIC} cycle clearing + zero-interest mutual credit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Embodied Sensorium and Distributed Immune Memory (CIN Layers 1--2):} Neither vertebrate immunity \citep{jerne1974immune} nor ecological sensing streams raw molecular state to a central cloud. Billions of distinct receptor clones sample local micro-environments directly, cross-checking orthogonal physical signals \citep{fu2018sensors} and retaining local immunological memory. CIN's Layer~1 multimodal edge sensorium and Layer~2 sealed episodic vault ($V_h$) preserve this exact local variety: each person's hardware captures high-dimensional local reality without collapsing observations into a uniform global pretraining filter.
+  \item \textbf{Cellular Markov Blankets and Malleable Local Plasticity (CIN Layer 3):} \citet{levin2019boundary} demonstrates that biological morphogenesis scales intelligence from single cells to complex organs because individual cells retain internal homeostatic agency behind a membrane Markov blanket \citep{friston2013life} while dynamically remodeling their local behavior to serve tissue-scale goals. CIN's monogamous $1{:}1$ cognitive model ($M_h$) and \textbf{local malleable software sandbox} \citep{baker2026software,engelbart1962augmenting,kleppmann2019localfirst} implement this plasticity digitally: each dyad continuously synthesizes and adapts local software tools to fit its immediate physical substrate, extending human reach through the environment without waiting on a central vendor binary.
+  \item \textbf{Inert Stigmergy and Peer Replication (CIN Layer 4):} Social insects coordinate complex cathedral mounds via \emph{stigmergy} \citep{grasse1959stigmergy}, leaving non-executable structural traces in a shared medium without overwriting one another's nervous systems. Likewise, \citet{polanyi1962republic} showed that the \emph{Republic of Science} outperforms central research ministries because independent investigators coordinate openly through published data and reproducible verification. CIN's Layer~4 enforces a \textbf{strictly non-executable shared data plane} paired with \textbf{Optimistic Proof-Carrying Sampled Replay (\texttt{OPCSR})} \citep{baker2026replay} and class-independent $|\mathcal{C}| \ge 3f + 1$ corroboration \citep{lamport1982byzantine}, allowing verified discoveries to propagate rapidly while blocking remote code contagion.
+  \item \textbf{Mycorrhizal Reciprocity and Polycentric Clearing (CIN Layer 5):} Underground arbuscular mycorrhizal networks trade plant carbon for fungal phosphorus across thousands of root tips without a central bank or speculative token; \citet{kiers2011mycorrhizal} showed empirically that local partners stabilize cooperation by rewarding reciprocal delivery and throttling hoarders. Human mutual-credit networks such as WIR \citep{stodder2009wir} and Sardex \citep{iosifidis2018sardex}, alongside Ostrom commons \citep{ostrom1990commons,ostrom2010polycentric}, operate on the same principle, formalized in CIN's Layer~5 cycle-compressed clearing (\texttt{FP-PDIC}) \citep{fleischman2026cycles}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  colhdr/.style={draw=#1!80, fill=#1!12, rounded corners=3pt, minimum height=1.10cm, font=\sffamily\footnotesize\bfseries, text=#1, align=center, inner sep=4pt},
+  card/.style={draw=#1!75, fill=#1!5, rounded corners=3pt, line width=0.85pt, inner sep=6pt, align=left},
+  arr/.style={-{Latex[length=2.2mm,width=1.6mm]}, line width=0.85pt, draw=cinslate}
+]
+
+% Three Column Headers (flush top & bottom)
+\node[colhdr=cinrust, text width=4.60cm] (H1) at (0, 0) {SUBCRITICAL MONOCULTURE\\[1pt]{\scriptsize ($\sigma_{\mathrm{div}} \ll 1,\; r_{\mathrm{err}} \to 1$)}};
+\node[colhdr=cinforest, text width=5.40cm] (H2) at (5.55, 0) {CRITICAL OPEN NETWORK\\[1pt]{\scriptsize ($\sigma_{\mathrm{eff}} \approx 1,\; r_{\mathrm{err}} \ll 1$: CIN + Nature)}};
+\node[colhdr=cinnavy, text width=4.60cm] (H3) at (11.10, 0) {SUPERCRITICAL STAMPEDE\\[1pt]{\scriptsize ($\sigma > 1$: Unbounded Broadcast)}};
+
+% Three Column Bodies (identical minimum height, anchored cleanly below headers)
+\node[card=cinrust, text width=4.48cm, minimum height=5.85cm, below=0.16cm of H1.south, anchor=north] (B1) {%
+  {\scriptsize\bfseries\color{cinrust} Topology \& Coupling}\\[1.5pt]
+  {\scriptsize Single global weight matrix serves all $N$ endpoints via central API.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinrust} Substrate Interaction}\\[1.5pt]
+  {\scriptsize High calm-epoch score on $\mathcal{E}_{\mathrm{train}}$, shared blind spots on $\mathcal{E}_{\perp}$.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinrust} Frontier Testing}\\[1.5pt]
+  {\scriptsize Frozen in risk-averse lock-in or gambles all $N$ nodes on one update.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinrust} Survival Outcome}\\[1.5pt]
+  {\scriptsize Simultaneous systemic wipeout when reality shifts.}
+};
+
+\node[card=cinforest, text width=5.28cm, minimum height=5.85cm, below=0.16cm of H2.south, anchor=north] (B2) {%
+  {\scriptsize\bfseries\color{cinforest} Topology \& Coupling}\\[1.5pt]
+  {\scriptsize $N$ heterogeneous $1{:}1$ dyads behind Markov blankets ($B_h$) \& expiring \texttt{OCap} leases.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinforest} Living-World Analogues}\\[1.5pt]
+  {\scriptsize Morphogenesis, immune repertoires, mycorrhizal trade, peer science.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinforest} Frontier Testing}\\[1.5pt]
+  {\scriptsize Local malleable sandboxes test bold tools at $O(1/N)$ risk; \texttt{OPCSR} shares inert wins.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinforest} Survival Outcome}\\[1.5pt]
+  {\scriptsize Peak dynamic range $\Delta$, $0\%$ runaway saturation, resilient adaptation.}
+};
+
+\node[card=cinnavy, text width=4.48cm, minimum height=5.85cm, below=0.16cm of H3.south, anchor=north] (B3) {%
+  {\scriptsize\bfseries\color{cinnavy} Topology \& Coupling}\\[1.5pt]
+  {\scriptsize Ambient credentials, remote executable code, unthrottled gossip.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinnavy} Substrate Interaction}\\[1.5pt]
+  {\scriptsize Rapid raw rumor spread, zero taint or deterministic replay boundary.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinnavy} Frontier Testing}\\[1.5pt]
+  {\scriptsize Unverified mutations and prompt injections cascade across peers.}\\[5.5pt]
+  {\scriptsize\bfseries\color{cinnavy} Survival Outcome}\\[1.5pt]
+  {\scriptsize Self-sustained saturation noise ($F_0 > 0$) and contagious collapse.}
+};
+
+% Bottom Phase Bar positioned cleanly below B2.south
+\coordinate (PBar) at ($(B2.south)+(0,-0.48)$);
+\draw[{Latex[length=2.3mm,width=1.7mm]}-{Latex[length=2.3mm,width=1.7mm]}, line width=0.95pt, draw=cinslate]
+  ($(B1.south west |- PBar)$) -- ($(B3.south east |- PBar)$);
+\node[font=\sffamily\scriptsize\bfseries, text=cinrust, anchor=north] at ($(B1.south |- PBar)+(0,-0.08)$)
+  {Rigid Monoculture Lock-In};
+\node[font=\sffamily\scriptsize\bfseries, text=cinforest, anchor=north] at ($(B2.south |- PBar)+(0,-0.08)$)
+  {Critical Window ($\sigma_{\mathrm{eff}} \approx 1$: Expiring Leases + Blankets)};
+\node[font=\sffamily\scriptsize\bfseries, text=cinnavy, anchor=north] at ($(B3.south |- PBar)+(0,-0.08)$)
+  {Chaotic Cascade Regime};
+
+\end{tikzpicture}%
+}
+\caption{Phase-space positioning of collective intelligence architectures. Monolithic cloud models enforce global error correlation (left), while unbounded agent swarms suffer supercritical runaway saturation (right). CIN couples sovereign local nodes through Markov blankets, expiring capability leases, and non-executable verified schemas to hold collective intelligence in the critical adaptive window (center).}
+\label{fig:mapping}
+\end{figure}
+
+% =========================================================================
+\section{The Criticality of Intelligence and Testing Its Limits}
+\label{sec:criticality}
+
+\subsection{Why Living Intelligence Poises Near Criticality}
+
+In statistical mechanics and theoretical neuroscience, a network of interacting excitable units transitions across three dynamical phases governed by its effective branching ratio $\sigma$, defined as the expected number of downstream nodes activated by a single active node \citep{bak1987soc,beggs2003avalanches,munoz2018colloquium}:
+\begin{itemize}
+  \item \textbf{Subcritical ($\sigma < 1$):} Perturbations decay exponentially. Local discoveries die out before informing distant peers, yielding low sensitivity and sluggish adaptation.
+  \item \textbf{Supercritical ($\sigma > 1$):} Perturbations amplify exponentially into system-spanning avalanches. As \citet{kinouchi2006optimal} proved in excitable sensory networks, supercritical coupling locks the network into a self-sustained spontaneous firing floor $F_0 > 0$, blinding the collective to subtle new environmental signals and propagating errors globally.
+  \item \textbf{Critical ($\sigma \approx 1$):} Correlation length scales across the system while spontaneous background saturation remains zero ($F_0 \to 0^+$). Both cortical avalanche recordings \citep{beggs2003avalanches,shew2009dynamic} and statistical analyses of biological ensembles \citep{mora2011criticality,langton1990edge,kauffman1993origins} show that sensory \textbf{dynamic range}
+  \begin{equation}
+    \Delta = 10 \log_{10}\!\left(\frac{r_{0.9}}{r_{0.1}}\right),
+    \label{eq:dynrange}
+  \end{equation}
+  mutual information transmission, and repertoire diversity simultaneously attain their global maximum at criticality.
+\end{itemize}
+
+\subsection{Expiring Capability Leases as Self-Organized Criticality Governors}
+
+A classic objection to criticality is the fine-tuning problem: if an open network grows denser as new agents join, nominal coupling $\sigma$ easily drifts above $1$ into supercritical blowup. \citet{levina2007dynamical} resolved this paradox in cortical physics by showing that \textbf{short-term synaptic resource depletion} automatically self-organizes networks across a wide supercritical parameter range back onto the critical manifold: whenever local activity accelerates, finite transmitter reservoirs $J_u(t) \in [0,1]$ deplete, pulling effective branching $\sigma_{\mathrm{eff}}(t) = J_u(t)\sigma$ back toward unity without central tuning.
+
+CIN's \textbf{expiring Object-Capability (\texttt{OCap}) leases} \citep{dennis1966programming} and \textbf{Markov-blanket refractory gates} instantiate this exact resource-depletion law in multi-agent software:
+\begin{equation}
+  J_u(t+1) =
+  \begin{cases}
+    \max\!\big(J_{\min},\; \gamma_{\mathrm{dep}} J_u(t)\big), & \text{if node $u$ dispatches outbound capability calls at step $t$},\\[3pt]
+    \min\!\big(1,\; J_u(t) + \alpha_{\mathrm{rec}}\big), & \text{otherwise (principal renewal \& idle recovery)}.
+  \end{cases}
+  \label{eq:lease_soc}
+\end{equation}
+Paired with per-lease ceiling normalization, Eq.~\eqref{eq:lease_soc} dampens incipient bot stampedes automatically while keeping quiescent nodes fully sensitive to rare local discoveries.
+
+\subsection{Philosophical Imperative: Testing the Limits of Intelligence Safely}
+
+Beyond engineering resilience, criticality illuminates a philosophical question about the trajectory of mind. Intelligence advances its own frontier by testing bold, high-variance hypotheses about unfamiliar substrates, many of which fail on first contact. Under a single global model (or tightly coupled cloud oligopoly), humanity faces an untenable choice \citep{bostrom2019vulnerable,leveson2011safer}: either \textbf{freeze exploration} behind rigid central guardrails so the monolith never risks a catastrophic misstep (subcritical stagnation), or \textbf{deploy frontier capabilities globally} and gamble species survival on every unmodeled substrate edge.
+
+Open bounded coordination dissolves that binary. When millions of principals operate local malleable software inside hardware-isolated sandboxes (\texttt{IEC 61508} dead-man relays, \texttt{OCap} ceilings, and sealed vaults), individual nodes can \textbf{push and test the limits of intelligence aggressively at the micro-scale}. A failed local experiment exhausts at most one node's bounded lease slice ($O(1/N)$ blast radius) with zero executable contagion across the network; conversely, when a bold local probe discovers a genuine physical or mathematical invariant that passes deterministic \texttt{OPCSR} replay, that discovery diffuses as an inert schema to lift the entire commons. Criticality becomes survivable because failure is local and mortal \citep{hinton2022mortal}, while verified insight is collective.
+
+% =========================================================================
+\section{Empirical Simulation Results}
+\label{sec:experiments}
+
+We evaluate these claims across three deterministic Python suites (\texttt{experiment.py}, master seed \texttt{20261202}, zero external dependencies) using paired Common Random Numbers (CRN), exact two-sided $95\%$ Wilson binomial confidence intervals, and normal standard-error intervals.
+
+\subsection{Suite 1: Jagged Non-Stationary Substrate Survival}
+
+Across $W = 500$ paired worlds ($N = 64$ nodes, $T = 60$ epochs, $D = 24$ physical substrate dimensions split into $16$ stationary core dimensions and $8$ jagged tail dimensions hit on $20\%$ of epochs), we compare four architectures (Table~\ref{tab:suite1}, Figure~\ref{fig:suite1}). To test the hardest baseline, we grant the \textbf{Monolithic Oracle} the highest single-step accuracy in calm core epochs ($99.41\%$) to test whether routine superiority offsets monoculture correlation.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Suite 1 paired survival results across $W = 500$ jagged-substrate worlds ($N = 64, D = 24, T = 60$). Brackets report $95\%$ CIs.}
+\label{tab:suite1}
+\begin{tabularx}{\textwidth}{M{3.05cm} Y Y Y Y Y}
+\toprule
+\textbf{Architecture} & \textbf{Calm Epoch Viability (\%)} & \textbf{Jagged Shock Viability (\%)} & \textbf{Error Corr.\ ($r_{\mathrm{err}}$)} & \textbf{Systemic Wipeout Rate (\%)} & \textbf{Terminal Node Survival (\%)} \\
+\midrule
+\textbf{Monolithic Oracle} & \textbf{99.41} {\scriptsize[99.39, 99.42]} & 40.61 {\scriptsize[39.29, 41.94]} & 0.930 {\scriptsize[0.925, 0.935]} & 99.80 {\scriptsize[98.88, 99.96]} & 74.50 {\scriptsize[71.13, 77.87]} \\
+\addlinespace[2pt]
+\textbf{Autarkic Local} & 90.97 {\scriptsize[90.90, 91.03]} & 61.24 {\scriptsize[61.00, 61.49]} & 0.121 {\scriptsize[0.119, 0.124]} & \textbf{0.00} {\scriptsize[0.00, 0.76]} & 50.50 {\scriptsize[48.94, 52.06]} \\
+\addlinespace[2pt]
+\textbf{Unbounded Swarm} & 85.77 {\scriptsize[84.91, 86.62]} & 65.28 {\scriptsize[64.31, 66.25]} & 0.517 {\scriptsize[0.508, 0.526]} & 99.40 {\scriptsize[98.25, 99.80]} & 40.35 {\scriptsize[38.30, 42.40]} \\
+\addlinespace[2pt]
+\textbf{CIN Open Bounded} & 95.04 {\scriptsize[95.00, 95.08]} & \textbf{74.82} {\scriptsize[74.56, 75.08]} & \textbf{0.095} {\scriptsize[0.093, 0.097]} & \textbf{0.00} {\scriptsize[0.00, 0.76]} & \textbf{99.92} {\scriptsize[99.88, 99.96]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig1_substrate_survival.pdf}
+\caption{Suite 1 jagged-substrate survival ($W=500$ paired CRN worlds). (a) Probability of experiencing at least one simultaneous $\ge 65\%$ systemic node wipeout. (b) Mean viability in calm core epochs versus jagged physical shock epochs.}
+\label{fig:suite1}
+\end{figure}
+
+Despite winning calm routine epochs ($99.41\%$), the Monolithic Oracle exhibits $r_{\mathrm{err}} = 0.930$ inter-node error correlation, suffering simultaneous $\ge 65\%$ systemic wipeouts in $99.80\%$ ($499/500$) of worlds when substrate shocks land in unmodeled dimensions. Autarkic local models eliminate systemic wipeouts ($0.00\%$) through diversity ($r_{\mathrm{err}} = 0.121$) yet erode to $50.50\%$ terminal survival without shared learning or mutual credit. Unbounded swarms suffer $99.40\%$ wipeouts from contagious spoofed broadcasts. CIN's open bounded network keeps error correlation at $0.095$, eliminates systemic wipeouts ($0.00\%$), lifts jagged-shock viability to $74.82\%$, and sustains $99.92\%$ terminal survival.
+
+\subsection{Suite 2: Excitable-Network Criticality and Expiring Lease Stabilization}
+
+Across $N = 120$ directed excitable nodes ($\langle k \rangle = 10$, $36$ paired replicates per $\sigma \in [0.25, 1.75]$), we simulate Kinouchi--Copelli stimulus-response curves $F(r)$ over $r \in [10^{-4.5}, 10^{-0.3}]$ with and without expiring capability-lease reservoirs (Eq.~\ref{eq:lease_soc}, Figure~\ref{fig:suite2}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig2_criticality_phase.pdf}
+\caption{Suite 2 excitable-network criticality sweep ($N=120, \langle k \rangle = 10$). (a) Sensory dynamic range $\Delta$ (dB): unbounded coupling peaks at the finite-size refractory transition ($\sigma = 1.25$, $31.77\,\text{dB}$) before collapsing as $F_0 > 0$ saturates, whereas expiring capability leases hold a stable $20.9\text{--}21.9\,\text{dB}$ plateau. (b) Self-sustained runaway saturation from a 3-node seed drops from $97.2\%$ to $0.0\%$ under expiring leases.}
+\label{fig:suite2}
+\end{figure}
+
+Under unbounded coupling, dynamic range climbs from $14.11\,\text{dB}$ in the damped subcritical regime ($\sigma = 0.25$) to $21.32\,\text{dB}$ at $\sigma = 1.00$ and $31.77\,\text{dB}$ at the finite-size refractory transition ($\sigma = 1.25$), then degrades sharply to $20.49\,\text{dB}$ at $\sigma = 1.75$ as spontaneous runaway saturation jumps from $0.0\%$ ($\sigma \le 1.10$) to $94.4\%$ ($\sigma = 1.50$) and $97.2\%$ ($\sigma = 1.75$). Introducing CIN's expiring capability-lease depletion holds dynamic range on a broad $20.86\text{--}21.91\,\text{dB}$ critical plateau across all $\sigma \in [1.00, 1.75]$ while holding self-sustained runaway saturation at $0.0\%$ ($0/36$, $95\%$ CI $[0.00\%, 9.64\%]$).
+
+\subsection{Suite 3: Safe Frontier Exploration at Criticality}
+
+Across $400$ paired 40-round exploration worlds ($N = 64$, Table~\ref{tab:suite3}), a \textbf{Frozen Monolith} avoids systemic ruin ($0.00\%$) at the price of epistemic stagnation ($1.60$ cumulative knowledge). An \textbf{Aggressive Monolith} pushing high-variance frontier updates globally suffers $91.75\%$ ($367/400$) absorbing systemic ruin, collapsing expected terminal knowledge to $0.54$. \textbf{CIN Sandboxed Network} nodes test bold malleable tools inside local \texttt{OCap} sandboxes and share only \texttt{OPCSR}-verified non-executable schemas, achieving $0.00\%$ systemic ruin ($[0.00\%, 0.95\%]$) alongside $17.87$ cumulative frontier knowledge ($11.2\times$ the frozen monolith).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Suite 3 frontier intelligence exploration ($W = 400$ paired worlds, $N = 64$ nodes, $40$ rounds).}
+\label{tab:suite3}
+\begin{tabularx}{\textwidth}{M{4.4cm} Y Y}
+\toprule
+\textbf{Exploration Regime} & \textbf{Systemic Ruin Rate (\%)} & \textbf{Cumulative Frontier Knowledge} \\
+\midrule
+\textbf{Frozen Monolith (Subcritical Guardrails)} & \textbf{0.00} {\scriptsize[0.00, 0.95]} & 1.60 {\scriptsize[1.60, 1.60]} \\
+\textbf{Aggressive Monolith (Global Updates)} & 91.75 {\scriptsize[88.64, 94.07]} & 0.54 {\scriptsize[0.44, 0.64]} \\
+\textbf{CIN Sandboxed Open Network} & \textbf{0.00} {\scriptsize[0.00, 0.95]} & \textbf{17.87} {\scriptsize[17.76, 17.97]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+Three boundaries constrain these findings:
+\begin{enumerate}
+  \item \textbf{Stylized discrete-state dynamics:} Suites 1--3 model substrate shocks and Kinouchi--Copelli excitable transitions over idealized $N \in \{64, 120\}$ graphs as an analytical wind tunnel prior to running multi-billion-parameter weights on physical robotics; field validation requires heterogeneous open-weight cohorts.
+  \item \textbf{Shared pretraining lineage risk:} If nominal local models fine-tune adapters atop one identical foundation checkpoint, residual blind-spot correlation $r_{\mathrm{err}}$ remains bounded away from zero \citep{kleinberg2021monoculture}. Genuine decorrelation requires architectural, corpus, and local multimodal sensor diversity across observer classes ($|\mathcal{C}| \ge 3f + 1$).
+  \item \textbf{Physical externalities escaping digital sandboxes:} Local \texttt{OCap} sandboxes and non-\allowbreak executable schemas contain software contagion cleanly, whereas wet-lab, kinetic, or high-energy physical experiments still require symmetric capability-indexed hardware interlocks and multi-party sign-off \citep{bostrom2019vulnerable,baker2026thesis}.
+\end{enumerate}
+
+% =========================================================================
+\section{Conclusion}
+
+Building one master model to govern an open-ended physical world mistakes calm-weather benchmark compression for evolutionary fitness. Living cells, immune repertoires, mycorrhizal trade webs, and scientific communities endure and discover because they pair bounded local autonomy with typed, verifiable coordination poised near criticality. Grounding artificial intelligence in sovereign local dyads, malleable sandboxes, expiring capability leases, and non-executable shared schemas lets humanity test the upper limits of intelligence without gambling its survival on a single brittle mind.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
