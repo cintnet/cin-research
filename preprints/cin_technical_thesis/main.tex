@@ -40,7 +40,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
-\fancyhead[L]{\footnotesize\scshape\color{cinslate} CIN Unified Technical Thesis (v2.0)}
+\fancyhead[L]{\footnotesize\scshape\color{cinslate} CIN Unified Technical Thesis (v2.1)}
 \fancyhead[R]{\footnotesize\color{cinslate}\nouppercase{\leftmark}}
 \fancyfoot[C]{\footnotesize\color{cinslate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -65,7 +65,7 @@
   {\large\bfseries Dima Baker}\\[0.15em]
   {\small Collective Intelligence Network Research \& Engineering}\\
   {\small\texttt{\href{https://cintnet.org/technical-thesis/}{https://cintnet.org/technical-thesis/}} $\;\cdot\;$ \texttt{\href{https://github.com/cintnet/cin-research}{https://github.com/cintnet/cin-research}}}\\[0.35em]
-  {\small\textbf{Version 2.0.0} $\;\cdot\;$ December 1, 2026 $\;\cdot\;$ Concept DOI: \href{https://doi.org/10.5281/zenodo.24560617}{\texttt{10.5281/zenodo.24560617}}}
+  {\small\textbf{Version 2.1.0} $\;\cdot\;$ December 2, 2026 $\;\cdot\;$ Concept DOI: \href{https://doi.org/10.5281/zenodo.24560617}{\texttt{10.5281/zenodo.24560617}}}
 \end{center}
 
 \vspace{0.20em}
@@ -251,7 +251,7 @@ Every protocol, simulation, and field deployment claiming conformance with CIN e
 
 \axiombox{Axiom C1 (Post-Transduction Humility / Analog-Hole Boundary)}{Let $\phi(t)$ denote a physical state prior to analog-to-digital conversion (ADC) and $y(t) = \mathcal{T}(\phi(t) + \epsilon_{\mathrm{phys}}(t))$ denote the digitized transducer output under environmental or adversarial perturbation $\epsilon_{\mathrm{phys}}(t)$. A valid hardware signature $\sigma_{\mathrm{HW}}(y(t), \tau_{\mathrm{dev}}, H_{\mathrm{fw}})$ proves post-ADC byte integrity, monotonic clock $\tau_{\mathrm{dev}}$, and firmware digest $H_{\mathrm{fw}}$; formally, $\mathrm{Verify}(\sigma_{\mathrm{HW}}) = 1 \not\Rightarrow \epsilon_{\mathrm{phys}}(t) = 0$ \citep{fu2018sensors}.}
 
-\axiombox{Axiom C2 (Non-Plutocratic Civic Standing)}{Civic standing, governance weight, eligibility for Universal Basic Services, and baseline legal protections inside $\mathcal{W}$ remain invariant to the monetary cost, modality count, or vendor tier $\gamma(h)$ of a principal's personal hardware: for all $h_1, h_2 \in \mathcal{H}$, $W_{\mathrm{civic}}(h_1) \equiv W_{\mathrm{civic}}(h_2)$.}
+\axiombox{Axiom C2 (Non-Plutocratic Civic Standing \& Universal Sensor-Fleet Access)}{Civic standing, governance weight, eligibility for Universal Basic Services, and participatory query access to shared sensor-fleet world models inside $\mathcal{W}$ remain invariant to the monetary cost, modality count, or vendor tier $\gamma(h)$ of a principal's personal hardware, including principals carrying zero personal sensors ($\gamma(h) = \varnothing$) who access shared perceptual intelligence via fiduciary community agents: for all $h_1, h_2 \in \mathcal{H}$, $W_{\mathrm{civic}}(h_1) \equiv W_{\mathrm{civic}}(h_2)$.}
 
 \axiombox{Axiom C3 (System-Borne Uncertainty and Mandatory Contestability)}{Let $U_{\mathrm{obs}}(x)$ denote the posterior uncertainty interval of an observation $x$ arising from sensor occlusion, demographic calibration variance, or sparse regional coverage. Whenever $U_{\mathrm{obs}}(x) > \delta_{\mathrm{unc}}$, the protocol widens system confidence intervals, routes contested claims to human review with full notice and appeal, and enforces zero automated punitive slashing or benefit denial conditioned solely on low sensor confidence \citep{sjoding2020oximetry,crawford2013hidden}.}
 
@@ -331,7 +331,7 @@ By Axiom C1, this silicon chain proves post-ADC custody alone \citep{fu2018senso
 
 Where edge compute neighbors physical machinery, vehicles, building relays, or industrial/clinical actuators, inference processors share zero unisolated control paths with motor or power rails. Telemetry egress traverses \textbf{unidirectional optical data diodes}, and physical actuation requires \textbf{\texttt{IEC 61508} hardware dead-man safety relays} \citep{leveson2011safer}: unless a locally verified, unexpired human capability lease actively pulses the hardware watchdog, actuator power drops deterministically to a safe de-energized state.
 
-Medical and civic sensing deployments also exhibit systematic demographic error, such as pulse oximeters missing occult hypoxemia roughly three times as often in Black patients as in white patients \citep{sjoding2020oximetry}. Every sensor class admitted to institutional escrow publishes stratified demographic calibration curves; wider cohort error widens $\Sigma_{m,t}$ under Axiom C3, and all CIN protocols remain operable on commodity smartphones and low-cost home nodes under Axiom C2.
+Medical and civic sensing deployments also exhibit systematic demographic error, such as pulse oximeters missing occult hypoxemia roughly three times as often in Black patients as in white patients \citep{sjoding2020oximetry}. Every sensor class admitted to institutional escrow publishes stratified demographic calibration curves; wider cohort error widens $\Sigma_{m,t}$ under Axiom C3. Crucially, CIN never builds artificial blinding, face-blurring, or pixel-scrubbing into its sensor fleet: participating wearables, vehicles, and ambient arrays operate at full calibrated fidelity while broadcasting cryptographic open capture beacons onto $L_{\mathrm{pub}}$, ensuring every person in range (carrying personal hardware or carrying zero personal hardware via cooperative community agents under Axiom C2) is aware of fleet capture and utilizes shared perceptual intelligence on equal footing.
 
 \begin{table}[htbp]
 \centering
@@ -505,9 +505,9 @@ All loyalty, prompt-injection, sycophancy, and citation-fidelity invariants are 
 \markboth{5\quad Layer 4: Split Ledgers \& Sampled Replay}{}
 \label{sec:layer4}
 
-\subsection{Ledger Bifurcation and Dedicated \texttt{QUIC} Machine Transport}
+\subsection{Ledger Bifurcation, Mutual Net-Zero Transparency, and \texttt{QUIC} Transport}
 
-Across $B_h$, CIN enforces a strict two-ledger partition: the \textbf{Private Autobiographical Ledger ($L_{\mathrm{priv},h}$)} resides exclusively on local hardware holding $\mu_h$, while the \textbf{Public Attestation and Escrow Ledger ($L_{\mathrm{pub},h}$)} records solely expiring capability leases, \texttt{IETF SCITT} transparency receipts, non-executable state diffs, and selective zero-knowledge proofs.
+Across $B_h$, CIN protects sovereign inner cognitive deliberation ($\mu_h$ on local $L_{\mathrm{priv},h}$) while replacing obsolete unilateral secrecy with high-bandwidth, machine-speed negotiation of \textbf{mutual net-zero transparency} across external agents on $L_{\mathrm{pub},h}$. For any cross-agent interaction between dyads or institutions $A$ and $B$, let $\Delta I(A \to B)$ denote attested observational provenance and world-state utility disclosed from $A$ to $B$; the boundary broker enforces symmetric clearing $\Delta I(A \to B) - \Delta I(B \to A) = 0$ via paired \texttt{IETF SCITT} transparency receipts, expiring capability leases, and reciprocal query entitlements, defining \emph{mutual privacy} strictly as the absence of unreciprocated surveillance advantage.
 
 Human institutional portals (courts, procurement boards, tax agencies, banks, insurers) implicitly rely on human reading and typing latency as an anti-spam rate limiter. Releasing autonomous agents over human browser sessions causes denial-of-service by plausibility and standing-credential sprawl. CIN routes automated traffic onto a dedicated machine lane running typed \texttt{MCP} and \texttt{A2A} schemas over multiplexed \textbf{\texttt{IETF QUIC}} streams and datagrams, keeping human web interfaces reserved for biological participants.
 
@@ -593,12 +593,12 @@ Short-term clearing must be paired with long-horizon capital ownership and hones
 \markboth{7\quad Symmetric Reciprocity \& Governance}{}
 \label{sec:governance}
 
-\subsection{Symmetric Capability-Indexed Reciprocity Under Jagged Physical ASI}
+\subsection{Global Complete Transparency, Gap Analysis, and Symmetric Reciprocity}
 \label{sec:reciprocity}
 
-Frontier AI capabilities advance along a sharply \textbf{jagged frontier} \citep{dellacqua2023jagged}, coupling superhuman synthesis in code, cyber-operations, molecular design, and autonomous logistics with brittle out-of-distribution failure modes. As this jagged frontier extends into physical robotics, automated wet labs, energy-grid switching, and high-frequency institutional execution, unilateral secrecy destabilizes society from both directions \citep{bostrom2019vulnerable}: if frontier corporations or small private cliques wield state-scale physical leverage behind proprietary black boxes, an unaccountable class acquires destabilizing superpowers; conversely, if states respond to catastrophic tail risks by abolishing household encryption, democracies slide into preemptive panopticon surveillance.
+In densely instrumented environments swept by multi-megapixel cameras, 3D automotive LiDAR, wireless radar, and multimodal reasoning models, the twentieth-century premise of unilateral privacy-by-hiding is physically untenable and socially detrimental: unilateral secrecy shields proprietary sensor monopolies, dark-compute cartels, and unverified autonomous deployments while leaving the public blind. Frontier AI capabilities also advance along a sharply \textbf{jagged frontier} \citep{dellacqua2023jagged}, where unilateral black-box control creates systemic tail risks \citep{bostrom2019vulnerable}.
 
-CIN resolves this escalation trap through \textbf{symmetric capability-indexed reciprocity} \citep{brin1998transparent,baker2026software}, governed by the disclosure operator $\Psi(r)$:
+CIN advances \textbf{Global Complete Transparency} by pairing machine-speed mutual net-zero negotiation ($\Delta I(A \to B) = \Delta I(B \to A)$) with continuous \textbf{shared-ledger transparency-gap analysis}. For any spatial or institutional zone $z$ at epoch $t$, let $\Phi_{\mathrm{phys}}(z,t)$ denote multi-domain physical activity observed across independent energy meters, thermal signatures, silicon dispatch, and open sensor-fleet sweeps, and let $\Phi_{\mathrm{decl}}(z,t)$ denote publicly attested ledger receipts; a non-zero residual $\mathcal{G}_{\mathrm{gap}}(z,t) = \|\Phi_{\mathrm{phys}}(z,t) - \Phi_{\mathrm{decl}}(z,t)\| > \tau_{\mathrm{gap}}$ flags dark sensor silos, off-book compute clusters, or unreciprocated corporate capture, triggering automatic border quarantine margins alongside \textbf{symmetric capability-indexed reciprocity} \citep{brin1998transparent,baker2026software} governed by $\Psi(r)$:
 \begin{equation}
   \Psi(r) =
   \begin{cases}
