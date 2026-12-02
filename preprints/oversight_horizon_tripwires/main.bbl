@@ -1,0 +1,373 @@
+\begin{thebibliography}{54}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ames et~al.(2017)Ames, Xu, Grizzle, and Tabuada]{ames2017cbf}
+Aaron~D. Ames, Xiangru Xu, Jessy~W. Grizzle, and Paulo Tabuada.
+\newblock Control barrier function based quadratic programs for safety critical
+  systems.
+\newblock \emph{IEEE Transactions on Automatic Control}, 62\penalty0
+  (8):\penalty0 3861--3876, 2017.
+\newblock \doi{10.1109/TAC.2016.2638961}.
+
+\bibitem[{Anthropic}(2023)]{anthropic2023rsp}
+{Anthropic}.
+\newblock {Anthropic's} responsible scaling policy ({RSP}).
+\newblock Technical report, Anthropic, 2023.
+\newblock URL
+  \url{https://www.anthropic.com/news/anthropics-responsible-scaling-policy}.
+
+\bibitem[{Anthropic Institute}(2026)]{anthropicbuildsitself2026}
+{Anthropic Institute}.
+\newblock When {AI} builds itself.
+\newblock Anthropic Technical Note, 2026.
+\newblock URL
+  \url{https://www.anthropic.com/institute/recursive-self-improvement}.
+
+\bibitem[Ashby(1956)]{ashby1956cybernetics}
+W.~Ross Ashby.
+\newblock \emph{An Introduction to Cybernetics}.
+\newblock Chapman \& Hall, London, 1956.
+
+\bibitem[Bai et~al.(2026)Bai, Zhang, Yu, Wu, Wang, Li, et~al.]{verifyless2026}
+Jiamu Bai, Lizhu Zhang, Xin Yu, Yanhong Wu, Zellux Wang, Serena Li, et~al.
+\newblock Verify less, evolve more: Training {Idea-Level} critics for
+  {Verification-Efficient} {ML} evolving agents.
+\newblock arXiv:2610.08993, 2026.
+
+\bibitem[Bainbridge(1983)]{bainbridge1983ironies}
+Lisanne Bainbridge.
+\newblock Ironies of automation.
+\newblock \emph{Automatica}, 19\penalty0 (6):\penalty0 775--779, 1983.
+\newblock \doi{10.1016/0005-1098(83)90046-8}.
+
+\bibitem[Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan, Madry,
+  et~al.]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, et~al.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation.
+\newblock arXiv:2503.11926, 2025.
+
+\bibitem[Balkin(2016)]{balkin2016fiduciaries}
+Jack~M. Balkin.
+\newblock Information fiduciaries and the {First Amendment}.
+\newblock \emph{UC Davis Law Review}, 49\penalty0 (4):\penalty0 1183--1234,
+  2016.
+
+\bibitem[Beane(2019)]{beane2019shadow}
+Matt Beane.
+\newblock Shadow learning: Building robotic surgical skill when approved means
+  fail.
+\newblock \emph{Administrative Science Quarterly}, 64\penalty0 (1):\penalty0
+  87--123, 2019.
+\newblock \doi{10.1177/0001839217751692}.
+
+\bibitem[Becker(1968)]{becker1968crime}
+Gary~S. Becker.
+\newblock Crime and punishment: An economic approach.
+\newblock \emph{Journal of Political Economy}, 76\penalty0 (2):\penalty0
+  169--217, 1968.
+\newblock \doi{10.1086/259394}.
+
+\bibitem[Birkholz et~al.(2023)Birkholz, Thaler, Richardson, Smith, and
+  Pan]{birkholz2023rats}
+Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan.
+\newblock Remote {ATtestation} {procedureS} ({RATS}) architecture.
+\newblock IETF RFC 9334, 2023.
+\newblock URL \url{https://www.rfc-editor.org/rfc/rfc9334}.
+
+\bibitem[Bostrom(2019)]{bostrom2019vulnerable}
+Nick Bostrom.
+\newblock The vulnerable world hypothesis.
+\newblock \emph{Global Policy}, 10\penalty0 (4):\penalty0 455--476, 2019.
+\newblock \doi{10.1111/1758-5899.12718}.
+
+\bibitem[Brier(1950)]{brier1950verification}
+Glenn~W. Brier.
+\newblock Verification of forecasts expressed in terms of probability.
+\newblock \emph{Monthly Weather Review}, 78\penalty0 (1):\penalty0 1--3, 1950.
+\newblock \doi{10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}.
+
+\bibitem[Brin(1998)]{brin1998transparent}
+David Brin.
+\newblock \emph{The Transparent Society: Will Technology Force Us to Choose
+  Between Privacy and Freedom?}
+\newblock Addison-Wesley, Reading, MA, 1998.
+
+\bibitem[Calvano et~al.(2020)Calvano, Calzolari, Denicol{\`o}, and
+  Pastorello]{calvano2020collusion}
+Emilio Calvano, Giacomo Calzolari, Vincenzo Denicol{\`o}, and Sergio
+  Pastorello.
+\newblock Artificial intelligence, algorithmic pricing, and collusion.
+\newblock \emph{American Economic Review}, 110\penalty0 (10):\penalty0
+  3267--3297, 2020.
+\newblock \doi{10.1257/aer.20190623}.
+
+\bibitem[Chen(2026)]{chen2026govdecay}
+Shiyang Chen.
+\newblock Governance decay: How context compaction silently erases safety
+  constraints in {Long-Horizon} {LLM} agents.
+\newblock arXiv:2606.22528, 2026.
+
+\bibitem[Dalkey and Helmer(1963)]{dalkey1963delphi}
+Norman Dalkey and Olaf Helmer.
+\newblock An experimental application of the {DELPHI} method to the use of
+  experts.
+\newblock \emph{Management Science}, 9\penalty0 (3):\penalty0 458--467, 1963.
+\newblock \doi{10.1287/mnsc.9.3.458}.
+
+\bibitem[Dennis and Van~Horn(1966)]{dennis1966programming}
+Jack~B. Dennis and Earl~C. Van~Horn.
+\newblock Programming semantics for multiprogrammed computations.
+\newblock \emph{Communications of the ACM}, 9\penalty0 (3):\penalty0 143--155,
+  1966.
+\newblock \doi{10.1145/365230.365252}.
+
+\bibitem[Dragan et~al.(2024)Dragan, King, and Legg]{deepmind2024fsf}
+Anca Dragan, Helen King, and Shane Legg.
+\newblock Frontier safety framework.
+\newblock Technical report, Google DeepMind, 2024.
+\newblock URL
+  \url{https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/}.
+
+\bibitem[Eleftheriou et~al.(2026)Eleftheriou, Pallis, and
+  Constantinides]{eleftheriou2026confidence}
+Elena Eleftheriou, George Pallis, and Marios Constantinides.
+\newblock Confidence without competence in {AI}-assisted knowledge work.
+\newblock In \emph{Proceedings of CHIWORK '26}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.09444}.
+
+\bibitem[Friston(2013)]{friston2013life}
+Karl Friston.
+\newblock Life as we know it.
+\newblock \emph{Journal of the Royal Society Interface}, 10\penalty0
+  (86):\penalty0 20130475, 2013.
+\newblock \doi{10.1098/rsif.2013.0475}.
+
+\bibitem[Fu and Xu(2018)]{fu2018sensors}
+Kevin Fu and Wenyuan Xu.
+\newblock Risks of trusting the physics of sensors.
+\newblock \emph{Communications of the ACM}, 61\penalty0 (2):\penalty0 20--23,
+  2018.
+\newblock \doi{10.1145/3176402}.
+
+\bibitem[Goel et~al.(2025)Goel, Str{\"u}ber, Geiping, and
+  Tram{\`e}r]{goel2025correlated}
+Shashwat Goel, Joschka Str{\"u}ber, Jonas Geiping, and Florian Tram{\`e}r.
+\newblock Great models think alike and this undermines {AI} oversight.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.04313}.
+
+\bibitem[Haskins et~al.(2026)Haskins, Chughtai, and
+  Engels]{haskins2026obfuscation}
+Reilly Haskins, Bilal Chughtai, and Joshua Engels.
+\newblock Training on documents about monitoring leads to {CoT} obfuscation.
+\newblock arXiv:2605.15257, 2026.
+
+\bibitem[Huang et~al.(2026)Huang, Xu, Ma, and Wang]{huang2026rewardhacking}
+Yue Huang, Zhangchen Xu, Yuchen Ma, and Wenjie Wang.
+\newblock Reward hacking challenges oversight of autonomous research agents.
+\newblock arXiv:2609.28614, 2026.
+
+\bibitem[Karnofsky(2024)]{karnofsky2024if}
+Holden Karnofsky.
+\newblock {If-Then} commitments for {AI} risk reduction.
+\newblock Technical report, Carnegie Endowment for International Peace, 2024.
+\newblock URL
+  \url{https://carnegieendowment.org/research/2024/09/if-then-commitments-for-ai-risk-reduction}.
+
+\bibitem[Kay and Goldberg(1977)]{kay1977personal}
+Alan Kay and Adele Goldberg.
+\newblock Personal dynamic media.
+\newblock \emph{Computer}, 10\penalty0 (3):\penalty0 31--41, 1977.
+\newblock \doi{10.1109/C-M.1977.217672}.
+
+\bibitem[Kleinberg and Raghavan(2021)]{kleinberg2021monoculture}
+Jon Kleinberg and Manish Raghavan.
+\newblock Algorithmic monoculture and social welfare.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118\penalty0
+  (22):\penalty0 e2018340118, 2021.
+\newblock \doi{10.1073/pnas.2018340118}.
+
+\bibitem[Kwa et~al.(2025)Kwa, West, Becker, Deng, Garcia, Hasin, Jawhar,
+  Kinniment, Rush, Von~Arx, Bloom, Broadley, Du, Goodrich, Jurkovic, Miles,
+  Nix, Lin, Parikh, Rein, Sato, Wijk, Ziegler, Barnes, and
+  Chan]{kwa2025longtasks}
+Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin, Sami
+  Jawhar, Megan Kinniment, Nate Rush, Sydney Von~Arx, Ryan Bloom, Thomas
+  Broadley, Haoxing Du, Brian Goodrich, Nikola Jurkovic, Luke~Harold Miles,
+  Seraphina Nix, Tao Lin, Neev Parikh, David Rein, Lucas Jun~Koba Sato, Hjalmar
+  Wijk, Daniel~M. Ziegler, Elizabeth Barnes, and Lawrence Chan.
+\newblock Measuring {AI} ability to complete long tasks.
+\newblock arXiv:2503.14499, 2025.
+
+\bibitem[Lamport et~al.(1982)Lamport, Shostak, and Pease]{lamport1982byzantine}
+Leslie Lamport, Robert Shostak, and Marshall Pease.
+\newblock The {Byzantine} generals problem.
+\newblock \emph{ACM Transactions on Programming Languages and Systems},
+  4\penalty0 (3):\penalty0 382--401, 1982.
+\newblock \doi{10.1145/357172.357176}.
+
+\bibitem[Lee et~al.(2025)Lee, Sarkar, Tankelevitch, Drosos, Rintel, Banks, and
+  Wilson]{lee2025critical}
+Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard
+  Banks, and Nicholas Wilson.
+\newblock The impact of generative {AI} on critical thinking: {Self-Reported}
+  reductions in cognitive effort and confidence effects from a survey of
+  knowledge workers.
+\newblock In \emph{Proceedings of the CHI Conference on Human Factors in
+  Computing Systems}, 2025.
+\newblock \doi{10.1145/3706598.3713778}.
+
+\bibitem[Leino(2010)]{leino2010dafny}
+K.~Rustan~M. Leino.
+\newblock Dafny: An automatic program verifier for functional correctness.
+\newblock In \emph{International Conference on Logic for Programming,
+  Artificial Intelligence, and Reasoning (LPAR), LNCS 6355}, pages 348--370,
+  2010.
+\newblock \doi{10.1007/978-3-642-17511-4_20}.
+
+\bibitem[Leveson(2011)]{leveson2011engineering}
+Nancy~G. Leveson.
+\newblock \emph{Engineering a Safer World: Systems Thinking Applied to Safety}.
+\newblock MIT Press, Cambridge, MA, 2011.
+
+\bibitem[Levina et~al.(2007)Levina, Herrmann, and Geisel]{levina2007dynamical}
+Anna Levina, J.~Michael Herrmann, and Theo Geisel.
+\newblock Dynamical synapses causing self-organized criticality in neural
+  networks.
+\newblock \emph{Nature Physics}, 3\penalty0 (12):\penalty0 857--860, 2007.
+\newblock \doi{10.1038/nphys758}.
+
+\bibitem[Mackworth(1948)]{mackworth1948vigilance}
+Norman~H. Mackworth.
+\newblock The breakdown of vigilance during prolonged visual search.
+\newblock \emph{Quarterly Journal of Experimental Psychology}, 1\penalty0
+  (1):\penalty0 6--21, 1948.
+\newblock \doi{10.1080/17470214808416738}.
+
+\bibitem[Mei and Douglas(2026)]{mei2026autoform}
+Anna Mei and Michael~R. Douglas.
+\newblock Beyond {LLM} judge: Mechanical verification for agentic
+  autoformalization.
+\newblock arXiv:2610.20573, 2026.
+
+\bibitem[{METR (Model Evaluation and Threat Research)}(2026)]{metr2026aeci}
+{METR (Model Evaluation and Threat Research)}.
+\newblock Independent assessment of {AI} {R\&D} acceleration at {Anthropic}.
+\newblock METR Technical Report, November 5, 2026.
+\newblock URL \url{https://metr.org/}.
+
+\bibitem[Moreau and Missier(2013)]{moreau2013prov}
+Luc Moreau and Paolo Missier.
+\newblock {PROV-DM}: The {PROV} data model.
+\newblock W3C Recommendation, 2013.
+\newblock URL \url{https://www.w3.org/TR/prov-dm/}.
+
+\bibitem[Naur(1985)]{naur1985theory}
+Peter Naur.
+\newblock Programming as theory building.
+\newblock \emph{Microprocessing and Microprogramming}, 15\penalty0
+  (5):\penalty0 253--261, 1985.
+\newblock \doi{10.1016/0165-6074(85)90032-8}.
+
+\bibitem[Necula(1997)]{necula1997pcc}
+George~C. Necula.
+\newblock Proof-carrying code.
+\newblock In \emph{Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on
+  Principles of Programming Languages (POPL)}, pages 106--119. ACM, 1997.
+\newblock \doi{10.1145/263699.263712}.
+
+\bibitem[Ostrom(2010)]{ostrom2010beyond}
+Elinor Ostrom.
+\newblock Beyond markets and states: Polycentric governance of complex economic
+  systems.
+\newblock \emph{American Economic Review}, 100\penalty0 (3):\penalty0 641--672,
+  2010.
+\newblock \doi{10.1257/aer.100.3.641}.
+
+\bibitem[Perez-Richet and Skreta(2022)]{perezrichet2022falsification}
+Eduardo Perez-Richet and Vasiliki Skreta.
+\newblock Test design under falsification.
+\newblock \emph{Econometrica}, 90\penalty0 (3):\penalty0 1109--1142, 2022.
+\newblock \doi{10.3982/ECTA16346}.
+
+\bibitem[Sarma et~al.(2026)Sarma, Steratore, Jacob, and Bhatt]{rand2026rsi}
+Gopal~P. Sarma, Rachel Steratore, Michael Jacob, and Sunny~D. Bhatt.
+\newblock Recursive {Self-Improvement} and automated {AI} research and
+  development.
+\newblock Technical Report PE-A5068-1, RAND Corporation, 2026.
+
+\bibitem[Srikanth et~al.(2026)Srikanth, Zhao, Xu, Wu, and Jiang]{aide2_2026}
+Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, and Zhengyao Jiang.
+\newblock Recursive {Self-Improvement} of {AI} research agents.
+\newblock arXiv:2609.26457, 2026.
+
+\bibitem[Stodder(2009)]{stodder2009wir}
+James Stodder.
+\newblock Complementary credit networks and macroeconomic stability:
+  {Switzerland}'s {Wirtschaftsring}.
+\newblock \emph{Journal of Economic Behavior \& Organization}, 72\penalty0
+  (1):\penalty0 79--95, 2009.
+\newblock \doi{10.1016/j.jebo.2009.06.002}.
+
+\bibitem[Su et~al.(2026)Su, Zhang, Shao, Pang, Yao, et~al.]{coevorsi2026}
+Jiaqi Su, Guibin Zhang, Jie-Jing Shao, Cong Pang, Tiankuo Yao, et~al.
+\newblock {CoEvo-RSI}: When harnesses evolve, which models should follow?
+\newblock arXiv:2610.25078, 2026.
+
+\bibitem[Sweller(1988)]{sweller1988cognitive}
+John Sweller.
+\newblock Cognitive load during problem solving: Effects on learning.
+\newblock \emph{Cognitive Science}, 12\penalty0 (2):\penalty0 257--285, 1988.
+\newblock \doi{10.1207/s15516709cog1202_4}.
+
+\bibitem[Tetlock and Gardner(2015)]{tetlock2015superforecasting}
+Philip~E. Tetlock and Dan Gardner.
+\newblock \emph{Superforecasting: The Art and Science of Prediction}.
+\newblock Crown, New York, 2015.
+
+\bibitem[Vangala et~al.(2025)Vangala, Adibifar, Gehani, and
+  Malik]{vangala2025reproducible}
+Bhanu~Prakash Vangala, Ali Adibifar, Ashish Gehani, and Tanu Malik.
+\newblock {AI}-generated code is not reproducible (yet): An empirical study of
+  dependency gaps in {LLM}-based coding agents.
+\newblock arXiv:2512.22387, 2025.
+
+\bibitem[Voros(2003)]{voros2003foresight}
+Joseph Voros.
+\newblock A generic foresight process framework.
+\newblock \emph{Foresight}, 5\penalty0 (3):\penalty0 10--21, 2003.
+\newblock \doi{10.1108/14636680310698379}.
+
+\bibitem[Wang et~al.(2026)Wang, Yi, Herrlein, Mahmoud, Gosai, Hua,
+  et~al.]{rsiforge2026}
+Renxiong Wang, Darvin Yi, Abril Herrlein, Anas Mahmoud, Advait Gosai, Lisiman
+  Hua, et~al.
+\newblock {RSI-Forge}: From research papers to environments for recursive
+  {Self-Improvement}.
+\newblock arXiv:2610.09426, 2026.
+
+\bibitem[Wei et~al.(2026)Wei, Shi, Lin, He, Liu, Sang, et~al.]{evoharness2026}
+Tianxin Wei, Zhan Shi, Minhua Lin, Bing He, Zewen Liu, Yisi Sang, et~al.
+\newblock {Evo-Harness}: {Context-to-Harness} skill compilation for
+  {Self-Evolving} agents.
+\newblock arXiv:2608.15071, 2026.
+
+\bibitem[Young(2026)]{young2026lietome}
+Richard~J. Young.
+\newblock Lie to me: How faithful is {Chain-of-Thought} reasoning in
+  {Open-Weight} reasoning models?
+\newblock arXiv:2603.22582, 2026.
+
+\bibitem[Yu et~al.(2026)Yu, Liu, Long, Zhang, and Xue]{yu2026harnesssurvey}
+Xin Yu, Chengyuan Liu, Wenxin Long, Haochen Zhang, and Lingzhou Xue.
+\newblock From harness optimization to recursive {Self-Improvement}: A survey
+  of language model agents.
+\newblock Preprints.org, 2026.
+
+\end{thebibliography}

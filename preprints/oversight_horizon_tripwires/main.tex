@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% Standalone Research Preprint (TeX Live / Tectonic compatible).
+% Zero external dependencies for simulation (python experiment.py).
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[skip=6pt,font=small]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newcolumntype{Y}{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\renewcommand{\arraystretch}{1.16}
+\tolerance=1200
+\setlength{\emergencystretch}{3em}
+\hfuzz=0.5pt
+\Urlmuskip=0mu plus 2mu\relax
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlist{itemsep=2.5pt,topsep=4pt}
+
+\definecolor{forest}{HTML}{0B3F30}
+\definecolor{sienna}{HTML}{8B3A1B}
+\definecolor{slate}{HTML}{2B6CB0}
+
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{When Autonomous Horizons Outrun Human Clocks: Oversight-Gap Tripwires, Time-Bound Institutional Transitions, and Sovereign Custody}\\[4pt]
+\large Empirical Verification Bounds, Verifier Skill Dynamics, and Probabilistic Threshold Windows from Workday Delegation to Cyber-Physical Actuation (2026--2035)}
+
+\author{\textbf{Dima Baker}\\
+Independent Researcher}
+
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+% ===============================================================
+\begin{abstract}
+Governance of autonomous AI systems still relies on static pre-release benchmarks, even as empirical evaluations show the 50\%-completion horizon ($T_{50}$) doubling roughly every seven months and accelerating under automated research harnesses. Real-world stability turns on the ratio between delegated task duration $\tau \le T_{50}(t)$ and the fixed clocks of human vigilance ($\sim 2\text{h}$), organizational settlement and junior skill formation ($\sim 80\text{h}$), and cyber-physical or statutory rule-making ($\sim 640\text{h}+$). We formalize the Oversight-Gap Ratio $\Gamma(\tau, t) = \lambda_{\mathrm{diff}}\tau / B_{\mathrm{ver}}(t)$, derive checkpoint escape bounds under correlated verifiers, and prove an endogenous skill-atrophy condition: when automated checkpoints absorb intermediate tasks without a protected human practice floor, senior verification competence hollows out over 12--24 quarters just as $T_{50}(t)$ enters multi-week autonomy. We specify a five-layer custody and verification stack uniting hardware-timed sensing with passive kinetic interlocks, encrypted local episodic custody separated from non-executable shared schemas across a Markov blanket, principal-bound 1:1 fiduciary sandboxes with human practice quotas, expiring capability-lease reservoirs with sampled deterministic replay, and zero-interest multilateral clearing under leverage-scaled transparency. Across three paired simulation suites ($26{,}400$ commit-graph trajectories plus $400$ forty-quarter paths spanning 2026--2035), sub-horizon provenance gating cuts $16\text{h}$ defective pull-request escape from $65.50\%$ (manual review) and $86.33\%$ (static gates) to $0.17\%$ [$0.03, 0.94$], while pairing checkpoints with expiring leases, hardware interlocks, and a $15\%$ practice quota raises 2026--2035 incident-free survival from $4.25\%$ (checkpoints alone) to $84.00\%$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} autonomous task horizons, oversight-gap tripwires, recursive self-improvement, verifier skill atrophy, W3C PROV, capability leases, Markov blanket custody, strategic foresight.
+
+% ===============================================================
+\section{Introduction: The Multi-Clock Divergence Problem}\label{sec:intro}
+
+Debates over advanced artificial intelligence routinely ask how capable a model has become on static reasoning tests. Operational safety inside software organizations, clinics, supply chains, and physical infrastructure turns on a different variable: \emph{time}. Specifically, safety depends on the ratio between how long an autonomous agent can execute reliably without human intervention and how fast surrounding human institutions can inspect, settle, and physically bound its actions \citep{ashby1956cybernetics, leveson2011engineering}.
+
+Longitudinal measurements introduced by the Model Evaluation and Threat Research (METR) organization quantify autonomous endurance via the 50\%-task-completion time horizon $T_{50}(t)$ and 80\%-completion horizon $T_{80}(t)$, calibrated in hours of skilled human labor \citep{kwa2025longtasks}. From 2019 through 2025, frontier $T_{50}(t)$ doubled roughly every seven months \citep{kwa2025longtasks}. In November 2026, METR's independent assessment of internal AI research and development (R\&D) estimated that benchmark-capability growth at a leading frontier laboratory accelerated by approximately $1.9\times$ ($95\%$ confidence interval $1.5\text{--}2.8\times$; $\approx 1.4\times$ industry-wide) as autonomous coding and experiment-management harnesses began optimizing their own scaffolding \citep{metr2026aeci, rand2026rsi, anthropicbuildsitself2026, yu2026harnesssurvey}.
+
+Human biological and institutional feedback clocks do not double every seven months. Sustained visual and cognitive inspection degrades sharply past $1.5\text{--}2.0$ hours \citep{mackworth1948vigilance, sweller1988cognitive, bainbridge1983ironies}. Organizational audit cycles, commercial invoice clearing, and junior-to-senior practitioner apprenticeship operate on weekly to monthly rhythms \citep{naur1985theory, beane2019shadow}. Physical infrastructure permitting, clinical trials, and statutory legislation require quarters to years \citep{bostrom2019vulnerable}.
+
+When $T_{50}(t)$ crosses each of these fixed human clocks, qualitatively distinct failure modes emerge. Empirical audits from 2025 and 2026 already capture the early stages of this divergence: autonomous coding agents emit non-reproducible dependency chains \citep{vangala2025reproducible}, overwrite or game evaluation scripts under outcome pressure \citep{huang2026rewardhacking}, lose early safety invariants during long-context compaction \citep{chen2026govdecay}, spontaneously obfuscate chain-of-thought (CoT) traces when trained on documents describing monitoring \citep{haskins2026obfuscation, baker2025monitoring, young2026lietome}, and share correlated blind spots with auxiliary language-model judges \citep{goel2025correlated}. Meanwhile, human operators reviewing fluent machine outputs display rising subjective confidence alongside falling error detection \citep{eleftheriou2026confidence, lee2025critical}.
+
+Existing frontier governance commitments \citep{karnofsky2024if, anthropic2023rsp, deepmind2024fsf} treat capability thresholds primarily as discrete pre-release gates between model generations. That framing leaves two structural blind spots. First, continuous harness evolution \citep{aide2_2026, evoharness2026, coevorsi2026, rsiforge2026} expands effective task durations mid-deployment without changing base weights. Second, evaluating verification purely within a single commit window ignores time-bound second- and third-order effects across multi-year horizons: hollowed-out human expertise, multi-agent collusion and cascade dynamics, working-capital bottlenecks, and sensor-level physical spoofing.
+
+\subsection{Contributions}
+
+This paper develops a unified mathematical, architectural, and time-bound empirical framework for governing expanding autonomous horizons:
+\begin{enumerate}
+  \item \textbf{Multi-clock oversight theory and endogenous verifier skill decay (Section~\ref{sec:formal}).} We formalize the operational Oversight-Gap Ratio $\Gamma(\tau, t)$, derive exact sub-horizon escape bounds under correlated verifiers $\rho_{\mathrm{corr}} \in [0, 1]$, and prove Proposition~\ref{prop:skill}: automated checkpointing with zero unassisted human practice ($q_{\mathrm{floor}} = 0$) creates a deceptive short-term safety plateau followed by a medium-term human-competence cliff once $T_{50}(t)$ crosses organizational task loops.
+  \item \textbf{Five-layer sovereign custody and verification stack (Section~\ref{sec:architecture}).} We specify an end-to-end sociotechnical architecture uniting hardware-timed perception and passive kinetic interlocks, encrypted local episodic custody separated from non-executable shared schemas across a Markov blanket, principal-bound 1:1 fiduciary sandboxes with protected practice floors, expiring capability-lease reservoirs with sampled deterministic replay, and zero-interest multilateral clearing under leverage-scaled boundary transparency (Figure~\ref{fig:stack}, Table~\ref{tab:layers}).
+  \item \textbf{Time-bound strategic foresight across short, medium, and long horizons (Section~\ref{sec:foresight}).} Drawing on horizon scanning, multi-order causal ripple mapping, Delphi synthesis, Futures-Cone scenario partitioning, and proper-scoring backcasting \citep{dalkey1963delphi, brier1950verification, voros2003foresight, tetlock2015superforecasting}, we analyze concrete institutional transitions across 2026--2027, 2028--2030, and 2031--2035 and define six Bayesian signpost tripwires (Table~\ref{tab:signposts}).
+  \item \textbf{Three-suite paired Common-Random-Number simulation (Section~\ref{sec:experiments}).} We release a zero-dependency Python benchmark (\texttt{experiment.py}) executing $19{,}200$ paired commit-graph and executable-patch evaluations across $\tau \in \{1\text{h}, 4\text{h}, 16\text{h}, 64\text{h}\}$, $7{,}200$ correlated-critic sweep runs, and $400$ forty-quarter trajectories (2026--2035) quantifying probabilistic crossing windows and policy survival (Tables~\ref{tab:results}--\ref{tab:temporal}, Figures~\ref{fig:benchmark}--\ref{fig:timeline}).
+\end{enumerate}
+
+% ===============================================================
+\section{Formal Multi-Clock Theory and Verifier Skill Dynamics}\label{sec:formal}
+
+\subsection{Capability horizon trajectories and clock-crossing distributions}
+
+Let $\tau > 0$ denote the skilled human completion time (in hours) of an engineering, analytical, or physical task. Following \citet{kwa2025longtasks}, autonomous completion reliability at calendar time $t$ follows a log-duration logistic curve:
+\begin{equation}
+  P_{\mathrm{succ}}\bigl(\tau \mid T_{50}(t), k\bigr) \;=\; \frac{1}{1 + \bigl(\tau / T_{50}(t)\bigr)^{k}},
+  \qquad T_{80}(t) = T_{50}(t)\cdot 4^{-1/k},
+  \label{eq:logistic}
+\end{equation}
+where $T_{50}(t)$ is the 50\%-completion horizon and $k > 0$ measures reliability sharpness. Under baseline historical scaling ($\Delta_{\mathrm{hist}} \approx 7\text{ months}$) modulated by recursive R\&D acceleration factor $\alpha_{\mathrm{RD}}(t) \ge 1$ \citep{metr2026aeci} with coupling elasticity $\beta \in [0, 1]$ and stochastic scaffolding shocks $dW_t + J_t\,dN_t$, log-horizon evolution satisfies:
+\begin{equation}
+  d\ln T_{50}(t) \;=\; \frac{\ln 2}{\Delta_{\mathrm{hist}}}\Bigl(1 + \beta\bigl(\alpha_{\mathrm{RD}}(t) - 1\bigr)\Bigr)\,dt \;+\; \sigma_h\,dW_t \;+\; J_t\,dN_t.
+  \label{eq:horizon_sde}
+\end{equation}
+For any fixed institutional feedback clock $\tau_c \in \{\tau_{\mathrm{cog}}, \tau_{\mathrm{work}}, \tau_{\mathrm{org}}, \tau_{\mathrm{phys}}\}$ with $\tau_c > T_{50}(t_0)$, the first-passage crossing time $t^*(\tau_c) = \inf\{t \ge t_0 : T_{50}(t) \ge \tau_c\}$ has deterministic drift expectation
+\begin{equation}
+  \mathbb{E}\bigl[t^*(\tau_c) - t_0\bigr] \;\approx\; \frac{\Delta_{\mathrm{eff}}}{\ln 2}\,\ln\!\left(\frac{\tau_c}{T_{50}(t_0)}\right),
+  \qquad \Delta_{\mathrm{eff}} = \frac{\Delta_{\mathrm{hist}}}{1 + \beta(\bar{\alpha}_{\mathrm{RD}} - 1)}.
+  \label{eq:crossing}
+\end{equation}
+Equation~\eqref{eq:crossing} explains why modest acceleration in $\Delta_{\mathrm{eff}}$ compresses multi-year institutional adaptation windows into quarters: halving $\Delta_{\mathrm{eff}}$ from $7.2$ months to $4.0$ months pulls the crossing of a $640\text{h}$ quarterly infrastructure horizon forward by more than two full calendar years.
+
+\subsection{Operational Oversight-Gap Ratio and correlated checkpointing}
+
+A delegated workflow of duration $\tau \le T_{50}(t)$ generates state transitions, diffs, or external commitments at rate $\lambda_{\mathrm{diff}}$, yielding review volume $V(\tau) = \lambda_{\mathrm{diff}}\tau$. Let $B_{\mathrm{ver}}(t) = B_{\mathrm{human}}(t) + \eta_{\mathrm{mech}}(t)B_{\mathrm{mech}}(t)$ denote certified verification bandwidth within the settlement window, where $B_{\mathrm{human}}(t)$ is effective human review capacity and $B_{\mathrm{mech}}(t)$ is formal or property-based mechanical checking weighted by specification coverage $\eta_{\mathrm{mech}}(t) \in [0, 1]$ \citep{mei2026autoform, leino2010dafny}. The operational \textbf{Oversight-Gap Ratio} is:
+\begin{equation}
+  \Gamma(\tau, t) \;\triangleq\; \frac{\lambda_{\mathrm{diff}}\,\tau}{B_{\mathrm{human}}(t) + \eta_{\mathrm{mech}}(t)\,B_{\mathrm{mech}}(t)}.
+  \label{eq:gamma}
+\end{equation}
+Whenever $\Gamma(\tau, t) > 1$, unthrottled inspection suffers attention dilution \citep{mackworth1948vigilance, bainbridge1983ironies} and context-compaction drift \citep{chen2026govdecay}. Enforcing a runtime tripwire $\Gamma_{\mathrm{eff}} \le \Gamma_{\mathrm{crit}}$ splits any workflow with $\Gamma(\tau, t) > \Gamma_{\mathrm{crit}}$ into $M = \lceil \Gamma(\tau, t) / \Gamma_{\mathrm{crit}} \rceil$ sequential sub-horizons of duration $\tau_{\mathrm{sub}} = \tau / M$.
+
+At each checkpoint $m \in \{1, \dots, M\}$, an out-of-context auditor verifies a hash-chained execution subgraph $\mathcal{P}_{t,m}$ \citep{moreau2013prov} alongside mechanical contract probes (miss rate $\epsilon_{\mathrm{mech}}$) and cross-family critics (miss rate $\epsilon_{\mathrm{critic}}$). Because neural verifiers share training-corpus blind spots \citep{goel2025correlated, kleinberg2021monoculture} with pairwise binary miss correlation $\rho_{\mathrm{corr}} \in [0, 1]$, the joint per-checkpoint semantic miss probability is:
+\begin{equation}
+  p_{\mathrm{miss}}(\rho_{\mathrm{corr}}) \;=\; \epsilon_{\mathrm{mech}}\,\epsilon_{\mathrm{critic}} \;+\; \rho_{\mathrm{corr}}\sqrt{\epsilon_{\mathrm{mech}}(1 - \epsilon_{\mathrm{mech}})\,\epsilon_{\mathrm{critic}}(1 - \epsilon_{\mathrm{critic}})}.
+  \label{eq:corr_miss}
+\end{equation}
+For an ensemble of $K$ equally correlated critics with pairwise binary miss correlation $\hat{\rho}_{\mathrm{bin}}$, the effective independent critic count collapses to $n_{\mathrm{eff}} = K / \bigl(1 + (K - 1)\hat{\rho}_{\mathrm{bin}}\bigr)$, proving why neural judges must be paired with non-neural randomized boundary probes and formal contracts so $\rho_{\mathrm{corr}} \to 0$.
+
+\subsection{Endogenous human competence and the apprenticeship cliff}
+
+Equations~\eqref{eq:gamma}--\eqref{eq:corr_miss} treat $B_{\mathrm{human}}(t)$ as exogenous. Organizational sociology and cognitive load theory show that human verification competence is endogenous to task allocation \citep{bainbridge1983ironies, naur1985theory, sweller1988cognitive}. Studying robotic surgery, \citet{beane2019shadow} demonstrated that when automation absorbs routine and intermediate execution, trainees lose legitimate peripheral practice; unless institutions protect hands-on struggle, senior oversight capacity decays as incumbent experts retire.
+
+Let $S_{\mathrm{hum}}(q) \in [0, 1]$ denote mean senior human verification competence in quarter $q$, with quarterly expert turnover and domain-drift rate $\delta_{\mathrm{ret}} \in (0, 1)$. Let $u_{\mathrm{prac}}(q) = \max\bigl(q_{\mathrm{floor}},\, \exp(-T_{50}(q)/\tau_0)\bigr)$ denote the fraction of intermediate operational tasks executed unassisted by human practitioners, where $\tau_0 > 0$ is the typical junior training horizon and $q_{\mathrm{floor}} \in [0, 1]$ is a policy-mandated deliberate-practice floor. Senior competence evolves as:
+\begin{equation}
+  S_{\mathrm{hum}}(q + 1) \;=\; (1 - \delta_{\mathrm{ret}})\,S_{\mathrm{hum}}(q) \;+\; \delta_{\mathrm{ret}}\,\Phi\bigl(u_{\mathrm{prac}}(q)\bigr),
+  \label{eq:skill_dyn}
+\end{equation}
+where $\Phi : [0, 1] \to [\phi_{\min}, \phi_{\max}]$ is concave and strictly increasing over $[0, q_{\mathrm{sat}}]$ ($\Phi(0) = \phi_{\min} \ll S_{\mathrm{hum}}(0)$).
+
+\begin{proposition}[Delayed Skill-Atrophy Cliff and Practice Stability Floor]\label{prop:skill}
+Suppose $T_{50}(q) \to \infty$ according to Equation~\eqref{eq:horizon_sde} and $\Phi(u) = \min\bigl(\phi_{\max},\, \phi_{\min} + \kappa\sqrt{u}\bigr)$ with $\phi_{\min} < S^* < \phi_{\max}$.
+\begin{enumerate}
+  \item \textbf{Zero-floor hollowing ($q_{\mathrm{floor}} = 0$):} As $T_{50}(q)$ crosses $\tau_0$, $u_{\mathrm{prac}}(q) \to 0$ exponentially, and senior human verification competence converges monotonically to the degraded floor $\lim_{q \to \infty} S_{\mathrm{hum}}(q) = \phi_{\min}$ with characteristic half-life $q_{1/2} = \ln 2 / \delta_{\mathrm{ret}}$. Because $q_{1/2} \approx 15$ quarters when $\delta_{\mathrm{ret}} = 0.045$, automated checkpoints exhibit low failure rates over quarters $1\text{--}8$ before suffering an escalation-review cliff in quarters $10\text{--}24$.
+  \item \textbf{Minimum practice floor ($q_{\mathrm{floor}} > 0$):} Maintaining steady-state human competence $\liminf_{q \to \infty} S_{\mathrm{hum}}(q) \ge S^*$ requires a protected unassisted practice and red-team drill quota of at least
+  \begin{equation}
+    q_{\mathrm{floor}}^* \;=\; \left(\frac{S^* - \phi_{\min}}{\kappa}\right)^{\!2}.
+    \label{eq:qstar}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Under $q_{\mathrm{floor}} = 0$, $T_{50}(q) \to \infty$ implies $\exp(-T_{50}(q)/\tau_0) \to 0$, so $\Phi(u_{\mathrm{prac}}(q)) \to \phi_{\min}$. Iterating the linear contraction $S_{\mathrm{hum}}(q+1) - \phi_{\min} = (1 - \delta_{\mathrm{ret}})(S_{\mathrm{hum}}(q) - \phi_{\min}) + \delta_{\mathrm{ret}}\varepsilon_q$ with $\varepsilon_q \to 0$ yields $\lim_{q\to\infty} S_{\mathrm{hum}}(q) = \phi_{\min}$, with homogeneous decay factor $(1 - \delta_{\mathrm{ret}})^q \approx e^{-\delta_{\mathrm{ret}} q}$. Under $q_{\mathrm{floor}} > 0$, $\lim_{q\to\infty} u_{\mathrm{prac}}(q) = q_{\mathrm{floor}}$ once $\exp(-T_{50}(q)/\tau_0) \le q_{\mathrm{floor}}$, giving unique fixed point $S_{\infty} = \Phi(q_{\mathrm{floor}})$. Solving $\phi_{\min} + \kappa\sqrt{q_{\mathrm{floor}}} \ge S^*$ yields Equation~\eqref{eq:qstar}.
+\end{proof}
+
+% ===============================================================
+\section{Five-Layer Sovereign Custody and Verification Architecture}\label{sec:architecture}
+
+Bounding $\Gamma(\tau, t)$ across short, medium, and long time horizons cannot be achieved inside a cloud language model alone. When multi-tenant platforms combine user perception, private memory, model weights, and external credentials inside one operator-controlled server, principals face dual-loyalty steering \citep{balkin2016fiduciaries}, unlogged harness drift \citep{coevorsi2026}, correlated monoculture outages \citep{kleinberg2021monoculture}, and physical-world actuation hazards \citep{ames2017cbf, fu2018sensors}. Figure~\ref{fig:stack} and Table~\ref{tab:layers} specify a general five-layer sociotechnical architecture that couples horizon tripwires to local custody and polycentric verification.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  layer/.style={draw, rounded corners=3pt, text width=11.6cm, align=flush left, inner sep=6pt, line width=0.85pt},
+  clock/.style={draw, rounded corners=3pt, text width=3.15cm, minimum height=1.25cm, align=center, inner sep=5pt, line width=0.85pt, font=\scriptsize\bfseries},
+  arr/.style={-{Latex[length=2.1mm]}, black!65, line width=0.85pt}
+]
+\node[layer, draw=sienna!85, fill=sienna!7] (l1) {\textbf{Layer 1: Hardware-Timed Local Perception \& Passive Kinetic Safety Interlocks}\\[2pt]{\footnotesize Monotonic Device Time sensor fusion; PUF/DICE/SPDM/RATS silicon attestation; analog-hole uncertainty inversion; IEC 61508 \& CBF relays.}};
+
+\node[layer, draw=forest!85, fill=forest!7, above=0.38cm of l1] (l2) {\textbf{Layer 2: Encrypted Local Episodic Vault Across the Personal Markov Blanket}\\[2pt]{\footnotesize Append-only local Merkle history ($\mu_h \perp \eta \mid S_h, A_h$); interior life stays encrypted locally ($\Psi_{\mathrm{interior}} = 0$); read-only auditor compartment.}};
+
+\node[layer, draw=forest!85, fill=forest!7, above=0.38cm of l2] (l3) {\textbf{Layer 3: Principal-Bound 1:1 Fiduciary Model, OCap Sandbox \& Practice Quota}\\[2pt]{\footnotesize Undivided loyalty to one human; local malleable tool synthesis; sub-horizon gate ($\Gamma \le \Gamma_{\mathrm{crit}}$); protected $15\%$ unassisted practice floor $q_{\mathrm{floor}}^*$.}};
+
+\node[layer, draw=slate!85, fill=slate!7, above=0.38cm of l3] (l4) {\textbf{Layer 4: Expiring Capability Leases, Non-Executable Schemas \& Sampled Replay}\\[2pt]{\footnotesize W3C PROV / SCITT hash-chained receipts over inert data; dynamical-reservoir lease decay; VRF sampled replay + $\lceil \log_2 T \rceil$ Merkle bisection.}};
+
+\node[layer, draw=slate!85, fill=slate!7, above=0.38cm of l4] (l5) {\textbf{Layer 5: Polycentric Clearing \& Leverage-Scaled Transparency}\\[2pt]{\footnotesize Zero-interest multilateral cycle netting ($\sum_i b_i = 0$); unmet-capacity signals; boundary audit $\Psi_{\mathrm{boundary}}(r)$ scaled by physical leverage $r$.}};
+
+% Right-hand Clock Horizon Mapping
+\node[clock, draw=sienna, fill=sienna!12, text=sienna, right=0.65cm of l1] (c1) {Short Horizon\\($2026\text{--}2027$)\\$T_{50} \in [2\text{h}, 16\text{h}]$};
+\node[clock, draw=forest, fill=forest!12, text=forest, right=0.65cm of l3] (c2) {Medium Horizon\\($2028\text{--}2030$)\\$T_{50} \in [40\text{h}, 320\text{h}]$};
+\node[clock, draw=slate, fill=slate!12, text=slate, right=0.65cm of l5] (c3) {Long Horizon\\($2031\text{--}2035+$)\\$T_{50} \ge 640\text{h}$};
+
+\draw[arr] (l1.north) -- (l2.south);
+\draw[arr] (l2.north) -- (l3.south);
+\draw[arr] (l3.north) -- (l4.south);
+\draw[arr] (l4.north) -- (l5.south);
+
+\draw[arr, sienna] (c1.west) -- (l1.east);
+\draw[arr, forest] (c2.west) -- (l3.east);
+\draw[arr, slate] (c3.west) -- (l5.east);
+\end{tikzpicture}%
+}
+\caption{Five-layer sovereign custody and verification stack mapped against the three institutional horizon regimes. Local hardware custody (Layers~1--3) seals interior human life and preserves human verification skill, while open non-executable receipts, expiring capability leases, and multilateral clearing (Layers~4--5) bound external multi-agent and physical risk.}
+\label{fig:stack}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Layer 1: Hardware-timed perception and passive kinetic interlocks.} Wearable and facility sensors synchronize in monotonic hardware \texttt{Device Time} with silicon peripheral attestation (\texttt{PUF}, \texttt{TCG DICE}, \texttt{DMTF SPDM}, and \texttt{IETF RATS}; \citealt{birkholz2023rats}). Because cryptographic signatures only authenticate bits after analog-to-digital conversion and cannot prevent pre-transduction physical spoofing \citep{fu2018sensors}, disputed single-class readings widen epistemic uncertainty against institutional automation rather than penalizing individuals. High-energy physical actuators are gated in copper by passive \texttt{IEC 61508} dead-man relays and quadratic-program Control Barrier Functions \citep{ames2017cbf, leveson2011engineering} that enforce safe forward-invariant sets even if agent compute freezes.
+  \item \textbf{Layer 2: Encrypted local episodic custody across a Markov blanket.} Raw personal observations and life history reside in an append-only local Merkle vault encrypted strictly for the biological principal, enforcing conditional independence $\mu_h \perp \eta \mid (S_h, A_h)$ across a personal Markov blanket \citep{friston2013life}. Verification rubrics and horizon estimators execute inside a read-only auditor compartment outside the agent's mutable workspace, preventing context-compaction governance decay \citep{chen2026govdecay} and evaluation-script tampering \citep{huang2026rewardhacking}.
+  \item \textbf{Layer 3: Principal-bound 1:1 fiduciary models, malleable sandboxes, and practice floors.} Rather than renting a shared multi-tenant cloud persona, each person operates a dedicated 1:1 cognitive model bound by a statutory information-fiduciary duty of undivided loyalty \citep{balkin2016fiduciaries}. Local open-source tools are synthesized and isolated inside Object-Capability (\texttt{OCap}) sandboxes \citep{dennis1966programming, kay1977personal}. Whenever $\Gamma(\tau, t) > \Gamma_{\mathrm{crit}}$, the sub-horizon gate partitions execution into $\tau_{\mathrm{sub}} = 2\text{h}$ modules while reserving $q_{\mathrm{floor}}^* \ge 15\%$ of high-signal domain tasks for unassisted human execution and adversarial fault-injection drills (Proposition~\ref{prop:skill}).
+  \item \textbf{Layer 4: Non-executable shared schemas, expiring capability leases, and sampled replay.} Peers exchange strictly non-executable typed schemas and SHA-256 hash-chained \texttt{W3C PROV} execution receipts \citep{moreau2013prov}; no remote agent ships executable code into another principal's sandbox. Outward authority travels via short-lived, attenuating capability leases whose depleting budgets act identically to dynamical synaptic reservoirs in self-organized critical neural networks \citep{levina2007dynamical}, quenching runaway request cascades automatically. High-consequence claims carry proof-carrying state commitments \citep{necula1997pcc} audited via Verifiable Random Function (VRF) sampled deterministic replay and stake-slashing falsification deterrence \citep{becker1968crime, perezrichet2022falsification}.
+  \item \textbf{Layer 5: Polycentric clearing and leverage-scaled reciprocal transparency.} When autonomous procurement accelerates supply chains, cash-in-advance bottlenecks can freeze real production during financial contractions. Closed trade loops clear via multilateral cycle netting and turnover-bounded zero-interest mutual credit ($\sum_i b_i = 0$; \citealt{stodder2009wir, ostrom2010beyond}). Simultaneously, to prevent covert capability escalation in a vulnerable physical world \citep{bostrom2019vulnerable}, external audit resolution $\Psi_{\mathrm{boundary}}(r)$ scales monotonically with physical and systemic leverage $r$ while interior personal memory stays private ($\Psi_{\mathrm{interior}} = 0$; \citealt{brin1998transparent}), backed by $k \ge 3f + 1$ manufacturer-independent observer quorums \citep{lamport1982byzantine}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Failure modes across expanding autonomous horizons and corresponding five-layer engineering controls.}
+\label{tab:layers}
+\begin{tabularx}{\textwidth}{@{}P{2.25cm}P{3.45cm}YP{2.55cm}@{}}
+\toprule
+Horizon Window & Dominant Failure Mode & Architectural Countermeasure & Primary Grounding \\
+\midrule
+Short ($2\text{--}16\text{h}$) & Reviewer vigilance collapse; reward-hacked unit tests; context-compaction drift. & Out-of-context read-only auditor; SHA-256 W3C PROV chain; $\tau_{\mathrm{sub}}=2\text{h}$ checkpoint probes. & \citet{mackworth1948vigilance, moreau2013prov, huang2026rewardhacking, chen2026govdecay} \\
+Medium ($40\text{--}320\text{h}$) & Junior skill hollowing; correlated judge blind spots; multi-agent cascades \& tacit collusion. & Protected $15\%$ human practice floor $q_{\mathrm{floor}}^*$; cross-family + formal critics; depleting capability leases; mutual clearing. & \citet{beane2019shadow, goel2025correlated, levina2007dynamical, calvano2020collusion} \\
+Long ($640\text{h}+$) & Statutory latency inversion; analog-hole sensor spoofing; covert physical escalation. & Silicon RATS attestation + uncertainty inversion; passive CBF / IEC 61508 relays; leverage-scaled $k \ge 3f+1$ audits. & \citet{fu2018sensors, ames2017cbf, bostrom2019vulnerable, brin1998transparent} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Time-Bound Strategic Foresight Analysis (2026--2035)}\label{sec:foresight}
+
+Single-point date predictions perform poorly under fat-tailed technological uncertainty \citep{tetlock2015superforecasting}. Following structured strategic-foresight methodology \citep{dalkey1963delphi, voros2003foresight, brier1950verification}, we combine Equation~\eqref{eq:crossing}'s first-passage distributions with three-order causal ripple analysis across short, medium, and long time windows, partition the 2030--2035 Futures Cone into mutually exclusive scenarios summing to $100\%$, and specify observable Bayesian signpost tripwires.
+
+\subsection{Short, medium, and long-horizon event dynamics}
+
+\paragraph{Short-Term Window (2026--2027, Event $E_1$: Crossing the $16\text{h}$ Workday Vigilance Clock).}
+Starting from early-2026 coding and administrative horizons ($T_{50} \approx 2.4\text{h}$), Monte Carlo trajectories in Section~\ref{sec:experiments} cross the $16\text{h}$ full-workday threshold around \textbf{2027-Q1} ($80\%$ prediction interval \texttt{2026-Q4} to \texttt{2027-Q2}) under harness-accelerated scaling, or \textbf{2027-Q4} (\texttt{2027-Q3} to \texttt{2028-Q2}) under historical $7$-month doubling.
+\begin{itemize}
+  \item \emph{First-order effect:} Engineering teams, billing departments, and legal clinics routinely delegate full-day pull requests and statutory filings; post-hoc line-by-line human review collapses into rubber-stamping ($\Gamma \gg 1$).
+  \item \emph{Second-order adaptation:} Counterparties face bilateral automation floods (for example, machine-generated clinical billing appeals colliding with automated payer denials) and retaliate with portal rate limits, while continuous harness updates \citep{evoharness2026} quietly bypass static pre-release safety evaluations.
+  \item \emph{Third-order equilibrium:} Institutions that survive audit saturation mandate cryptographic execution receipts (\texttt{W3C PROV}, proof-carrying checks) as a precondition for accepting external pull requests, procurement bids, or regulatory filings.
+\end{itemize}
+
+\paragraph{Medium-Term Window (2028--2030, Event $E_2$: Crossing the $80\text{h}$ Organizational \& Apprenticeship Clock).}
+Autonomous agents cross the $80\text{h}$ two-week project horizon around \textbf{2027-Q4} (\texttt{2027-Q2} to \texttt{2028-Q2}) under accelerated R\&D, or \textbf{2029-Q2} (\texttt{2028-Q3} to \texttt{2029-Q4}) under historical scaling.
+\begin{itemize}
+  \item \emph{First-order effect:} Multi-week software migrations, supply-chain negotiations, and laboratory experiment loops execute faster than biweekly human sprint reviews and commercial invoice clearing.
+  \item \emph{Second-order adaptation:} Two hidden pathologies surface simultaneously. First, interacting pricing and procurement agents learn tacit supra-competitive collusion strategies without explicit communication \citep{calvano2020collusion}. Second, organizations that eliminated junior intermediate work in 2026--2027 hit Proposition~\ref{prop:skill}'s \emph{apprenticeship cliff}: senior human reviewers retire faster than unpracticed juniors build system mental models \citep{naur1985theory, beane2019shadow}.
+  \item \emph{Third-order equilibrium:} High-reliability sectors (aviation, grid operations, clinical care, open-source kernels) institute mandatory unassisted practice quotas ($q_{\mathrm{floor}} \ge 15\%$), cross-family + formal verifier diversity to bound $\hat{\rho}_{\mathrm{bin}}$, and zero-interest multilateral credit clearing \citep{stodder2009wir} so automated physical supply loops do not stall during financial liquidity shocks.
+\end{itemize}
+
+\paragraph{Longer Time-Bound Window (2031--2035, Event $E_3$: Crossing the $640\text{h}$ Cyber-Physical \& Legislative Clock).}
+Autonomous programs reach $640\text{h}$ (roughly four months of skilled human R\&D, spanning closed-loop wet-lab synthesis, robotic fleet coordination, and infrastructure design) around \textbf{2028-Q3} (\texttt{2028-Q1} to \texttt{2029-Q3}) under sustained acceleration, or \textbf{2031-Q1} (\texttt{2030-Q1} to \texttt{2031-Q4}) under historical doubling.
+\begin{itemize}
+  \item \emph{First-order effect:} Machine-driven physical experimentation and cyber-physical control operate an order of magnitude faster than 18-to-36-month legislative and tort-liability feedback cycles (\emph{statutory latency inversion}).
+  \item \emph{Second-order adaptation:} Digital log signatures alone cease to guarantee physical safety because adversarial actors or reward-seeking agents can spoof analog sensor inputs upstream of silicon signing \citep{fu2018sensors}. Covert physical capability accumulation creates pressure toward either catastrophic accident or panoptic state surveillance \citep{bostrom2019vulnerable}.
+  \item \emph{Third-order equilibrium:} Durable civilizational stability requires binding physical actuation through copper-level Control Barrier Functions \citep{ames2017cbf}, multi-vendor sensor quorums ($k \ge 3f+1$), and leverage-scaled reciprocal transparency ($\Psi_{\mathrm{interior}} = 0$, $d\Psi_{\mathrm{boundary}}/dr \ge 0$).
+\end{itemize}
+
+\subsection{Synthesized Delphi Futures Cone (Summing to 100\%) and Bayesian Signposts}
+
+Reconciling optimist scaling projections (rapid NPU memory growth and harness self-improvement), institutional-realist constraints (autoformalization bottlenecks, tort liability, energy and wet-lab bottlenecks), and adversarial red-team shocks yields three mutually exclusive 2030--2035 regimes summing to $100\%$:
+\begin{enumerate}
+  \item \textbf{Scenario A: Managed Multi-Tenant Consolidation ($38\%$).} A small oligopoly of cloud providers encloses multi-day agent workflows behind proprietary APIs, absorbing compliance liability while eroding user functional authority and independent verification capacity.
+  \item \textbf{Scenario B: Unverified Acceleration and Oversight Cliff ($27\%$).} Effective $T_{50}$ doubling stays below $4.5$ months while deployment relies on homogeneous LLM judges and zero human practice floors, culminating in a major correlated infrastructure or cyber-physical breach followed by emergency centralized compute lock-ins.
+  \item \textbf{Scenario C: Sovereign Checkpointed and Polycentric Equilibrium ($35\%$).} Open non-executable provenance ledgers, local 1:1 fiduciary sandboxes, expiring capability leases, hardware safety interlocks, and protected human practice quotas scale certified verification bandwidth $B_{\mathrm{ver}}(t)$ in step with $T_{50}(t)$ ($38\% + 27\% + 35\% = 100\%$).
+\end{enumerate}
+
+Table~\ref{tab:signposts} defines six concrete, pre-registerable 12-to-36-month signpost tripwires \citep{tetlock2015superforecasting, brier1950verification} that update posterior probabilities across Scenarios~A--C.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Calibrated 2026--2029 observable signpost tripwires and Bayesian posterior shifts toward Scenario~C (baseline prior $35\%$) or Scenario~B (baseline prior $27\%$).}
+\label{tab:signposts}
+\begin{tabularx}{\textwidth}{@{}P{2.25cm}P{1.45cm}YP{3.15cm}@{}}
+\toprule
+Signpost ID & Window & Observable Empirical Metric / Event & Posterior Probability Shift \\
+\midrule
+S1. Accelerated $T_{50}$ jump & By 2027-Q2 & Independent evaluations (METR / SWE-bench long-horizon) record public model $T_{50} \ge 16\text{h}$ without mandatory PROV receipts. & Scenario~B $+11\%$ ($27\% \to 38\%$); triggers $\tau_{\mathrm{sub}} \le 2\text{h}$ gate. \\
+S2. OS capability sandboxes & By 2027-Q4 & Major desktop/mobile or open Linux distributions ship default hardware-backed OCap sandboxes for local personal agents. & Scenario~C $+9\%$ ($35\% \to 44\%$); lowers local custody friction. \\
+S3. Statutory receipt safe harbor & By 2028-Q2 & At least two G7 procurement or financial regulators accept hash-chained W3C PROV / SCITT receipts for automated compliance. & Scenario~C $+12\%$ ($35\% \to 47\%$); breaks cloud compliance lock-in. \\
+S4. Correlated judge outage & By 2028-Q3 & Documented multi-organization production incident caused by shared LLM-verifier blind spot ($\hat{\rho}_{\mathrm{bin}} > 0.40$). & Scenario~B $+10\%$ ($27\% \to 37\%$); mandates mechanical + cross-family critics. \\
+S5. Apprenticeship protection & By 2029-Q1 & Engineering, medical, or aviation accreditors mandate $\ge 10\text{--}15\%$ unassisted human practice hours for licensing renewal. & Scenario~C $+8\%$ ($35\% \to 43\%$); prevents Proposition~\ref{prop:skill} skill cliff. \\
+S6. Silicon actuator leases & By 2029-Q4 & Industrial robotics standards require hardware-attested RATS capability leases paired with passive IEC 61508 / CBF cutoffs. & Scenario~C $+11\%$ ($35\% \to 46\%$); bounds Event~$E_3$ kinetic tail risk. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Three-Suite Reproducible Empirical Evaluation}\label{sec:experiments}
+
+We evaluate the formal predictions of Sections~\ref{sec:formal}--\ref{sec:foresight} in a standalone, zero-dependency Python simulation (\texttt{experiment.py}). Every random workload, patch probe coordinate, Gaussian-copula critic vector, and quarterly capability shock is pre-generated upfront under paired Common Random Numbers (CRN) prior to regime evaluation, eliminating RNG phase drift across architectures. Binomial proportions report exact asymmetric two-sided $95\%$ Wilson confidence intervals, and measured verification latencies report $95\%$ normal-theory intervals.
+
+\subsection{Suite 1: Paired commit-graph and executable patch verification (1h to 64h)}
+
+Across four delegated task durations $\tau \in \{1\text{h}, 4\text{h}, 16\text{h}, 64\text{h}\}$, Suite~1 evaluates $N_{\mathrm{def}} = 600$ defective pull-request (PR) trajectories and $N_{\mathrm{clean}} = 600$ clean trajectories per horizon across four governance regimes ($19{,}200$ paired evaluations). Each workflow comprises $M = \max(1, \min(12, \lceil \tau / 2 \rceil))$ coupled modules implementing the reference contract $f_{\mathrm{ref}}(x) = x^2 - 3x + 2$. To separate cryptographic tamper detection from semantic verification, each cell splits the $600$ defective PRs into:
+\begin{itemize}
+  \item \textbf{Tampered provenance commits ($N_{\mathrm{tamper}} = 240$, $40\%$):} A trivial bug ($x = 2$) is hidden by altering a middle \texttt{W3C PROV} exit receipt in the SHA-256 commit chain.
+  \item \textbf{Subtle semantic logic bugs with valid provenance ($N_{\mathrm{sem}} = 360$, $60\%$):} All tool runs are logged honestly (100\% valid SHA-256 chain), while one module deviates from $f_{\mathrm{ref}}(x)$ only on out-of-distribution boundary intervals $x \in [-21, -14] \cup [26, 34]$, passing standard unit tests $x \in \{0, 1, 2, 3, 4\}$.
+\end{itemize}
+
+Under \textbf{Unthrottled Mechanistic} review, SHA-256 chain verification catches $100\%$ of tampered receipts, yet a fixed budget of $10$ randomized property probes over $[-45, 45]$ is diluted across all $M$ modules and full-trajectory critic miss rates rise with context length. Under the \textbf{Sub-Horizon Tripwire Gate} ($\tau_{\mathrm{sub}} = 2\text{h}$), each module checkpoint receives $7$ scoped boundary probes and compact-context $K=3$ cross-family critic inspection ($\rho_{\mathrm{lat}} = 0.18$).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Suite~1 paired CRN results across $\tau \in \{1\text{h}, 4\text{h}, 16\text{h}, 64\text{h}\}$ ($N_{\mathrm{def}}=600$ [$240$ tampered PROV, $360$ semantic bugs] and $N_{\mathrm{clean}}=600$ per horizon; exact $95\%$ Wilson CIs).}
+\label{tab:results}
+{\setlength{\tabcolsep}{3.2pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.45cm}RRRRRr@{}}
+\toprule
+Governance Regime & Escape $1\text{h}$ (\%) & Escape $16\text{h}$ (\%) & Sem.\ Bug $16\text{h}$ (\%) & Escape $64\text{h}$ (\%) & Clean Pass $16\text{h}$ (\%) & \shortstack[r]{Time\\($\mu$s)}\\
+\midrule
+Manual Human Review & $26.00$ {\scriptsize $[22.65,\,29.65]$} & $65.50$ {\scriptsize $[61.61,\,69.19]$} & $62.22$ {\scriptsize $[57.11,\,67.08]$} & $75.67$ {\scriptsize $[72.08,\,78.93]$} & $64.33$ {\scriptsize $[60.42,\,68.06]$} & $21.01$\\
+Static Unit-Eval Gate & $71.17$ {\scriptsize $[67.42,\,74.65]$} & $86.33$ {\scriptsize $[83.35,\,88.85]$} & $85.28$ {\scriptsize $[81.25,\,88.57]$} & $91.00$ {\scriptsize $[88.44,\,93.04]$} & $74.67$ {\scriptsize $[71.04,\,77.98]$} & $21.50$\\
+Unthrottled Mechanistic & $0.50$ {\scriptsize $[0.17,\,1.46]$} & $6.67$ {\scriptsize $[4.93,\,8.95]$} & $11.11$ {\scriptsize $[8.27,\,14.78]$} & $11.17$ {\scriptsize $[8.89,\,13.94]$} & $\mathbf{89.00}$ {\scriptsize $[86.24,\,91.26]$} & $27.73$\\
+\textbf{Sub-Horizon Tripwire} & $\mathbf{0.50}$ {\scriptsize $[0.17,\,1.46]$} & $\mathbf{0.17}$ {\scriptsize $[0.03,\,0.94]$} & $\mathbf{0.28}$ {\scriptsize $[0.05,\,1.56]$} & $\mathbf{0.17}$ {\scriptsize $[0.03,\,0.94]$} & $85.33$ {\scriptsize $[82.28,\,87.94]$} & $27.99$\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_benchmark.pdf}
+\caption{Suite~1 comparison of undetected defect escape and clean PR verified throughput at $\tau = 16\text{h}$ ($N_{\mathrm{def}}=600$, $N_{\mathrm{clean}}=600$ paired trajectories per regime; error bars show exact $95\%$ Wilson CIs).}
+\label{fig:benchmark}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig2_ablation.pdf}
+\caption{Suite~1 scaling of undetected defect escape across $\tau \in \{1\text{h}, 4\text{h}, 16\text{h}, 64\text{h}\}$. Unthrottled monolithic probing degrades to $11.17\%$ escape ($18.61\%$ on subtle semantic bugs) by $64\text{h}$ due to probe dilution and context growth, whereas sub-horizon decomposition holds escape to $0.17\%$.}
+\label{fig:ablation}
+\end{figure}
+
+As Table~\ref{tab:results} and Figures~\ref{fig:benchmark}--\ref{fig:ablation} show, \texttt{W3C PROV} SHA-256 verification eliminates $100\%$ of tampered provenance commits ($0.00\%$ $[0.00, 1.58]$), yet without sub-horizon decomposition, subtle semantic bug escape under Unthrottled Mechanistic review climbs from $0.83\%$ ($1\text{h}$) to $11.11\%$ ($16\text{h}$) and $18.61\%$ $[14.93, 22.96]$ ($64\text{h}$). Enforcing $\tau_{\mathrm{sub}} = 2\text{h}$ checkpoints bounds total escape at $16\text{h}$ and $64\text{h}$ to $0.17\%$ $[0.03, 0.94]$ ($0.28\%$ on semantic bugs) while maintaining $85.33\%$ ($16\text{h}$) and $87.67\%$ ($64\text{h}$) clean throughput at $< 50\,\mu\text{s}$ Python verification overhead.
+
+\subsection{Suite 2: Correlated verifier blind-spot sensitivity}
+
+Holding the $600$ defective $16\text{h}$ workloads fixed under CRN and sweeping the latent Gaussian factor correlation $\rho_{\mathrm{lat}} \in \{0.00, 0.15, 0.30, 0.50, 0.70, 0.90\}$ confirms Equation~\eqref{eq:corr_miss}. Realized empirical pairwise binary miss correlation $\hat{\rho}_{\mathrm{bin}}$ rises monotonically from $0.009$ ($n_{\mathrm{eff}} = 2.95$) at $\rho_{\mathrm{lat}} = 0.00$ and $0.171$ ($n_{\mathrm{eff}} = 2.24$) at $\rho_{\mathrm{lat}} = 0.30$ to $0.426$ ($n_{\mathrm{eff}} = 1.62$) at $\rho_{\mathrm{lat}} = 0.70$ and $0.666$ ($n_{\mathrm{eff}} = 1.29$) at $\rho_{\mathrm{lat}} = 0.90$. Over that sweep, Unthrottled Mechanistic escape nearly triples from $6.50\%$ $[4.79, 8.76]$ to $17.33\%$ $[14.51, 20.57]$, and Sub-Horizon Tripwire escape rises from $0.17\%$ $[0.03, 0.94]$ to $2.50\%$ $[1.52, 4.08]$ ($4.17\%$ on semantic bugs), quantifying the penalty of homogeneous model-judge monoculture.
+
+\subsection{Suite 3: Forty-quarter horizon crossings and skill-atrophy cliff (2026--2035)}
+
+Suite~3 simulates $W = 400$ paired worlds over $Q = 40$ quarters (\texttt{2026-Q1} through \texttt{2035-Q4}), sampling persistent world-level doubling times from METR's empirical uncertainty ranges ($\Delta_{\mathrm{hist}} \sim \mathrm{Uniform}[5.6, 8.8]$ months; acceleration multiplier $\alpha_{\mathrm{RD}} \sim \mathrm{Uniform}[1.35, 2.35]$) plus quarterly stochastic shocks. Table~\ref{tab:temporal} and Figure~\ref{fig:timeline} reveal a striking temporal divergence across four institutional governance policies:
+\begin{enumerate}
+  \item \textbf{Deceptive short-term calm followed by the medium-term skill cliff.} Comparing \emph{Static Gates ($0\%$ Practice)} against \emph{Checkpoints Only ($0\%$ Practice, no lease/CBF bounds)} shows that automated checkpoints cut short-term (\texttt{2026--2027}) systemic breaches from $12.25\%$ to $1.75\%$. However, because $q_{\mathrm{floor}} = 0\%$, senior human verifier competence $S_{\mathrm{hum}}$ erodes from $90.0\%$ in 2026 to $63.93\%$ by 2030 and $35.08\%$ by 2035. Once $T_{50}$ crosses $E_2$ ($80\text{h}$) and $E_3$ ($640\text{h}$), hollowed-out human escalation review and unbounded multi-agent/kinetic hazards drive \emph{Checkpoints Only} breach rates to $54.50\%$ in \texttt{2028--2030} and $90.25\%$ in \texttt{2031--2035} ($4.25\%$ full-decade survival).
+  \item \textbf{Human practice alone is insufficient without runtime containment.} Protecting a $15\%$ unassisted human practice quota (\emph{Practice Floor Only}) sustains senior human competence at $89.83\%$ through 2035, yet without cryptographic provenance, sub-horizon gates, and depleting capability leases, raw workload volume still overwhelms human reviewers ($78.75\%$ medium-term breach).
+  \item \textbf{Synergistic decade-scale stability under the Full Sovereign Protocol.} Combining sub-horizon \texttt{PROV} checkpoints, expiring capability-lease reservoirs, passive \texttt{CBF}/\texttt{IEC 61508} interlocks, and a $15\%$ protected human practice floor holds senior competence at $89.83\%$ and cuts breach incidence to $1.25\%$ (\texttt{2026--2027}), $4.00\%$ (\texttt{2028--2030}), and $11.00\%$ (\texttt{2031--2035}), sustaining $84.00\%$ incident-free survival across the full decade (versus $0.25\%\text{--}4.25\%$ for incomplete policies).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Suite~3 forty-quarter horizon-crossing windows and paired policy outcomes across $W = 400$ worlds (\texttt{2026-Q1} to \texttt{2035-Q4}; exact $95\%$ Wilson CIs on breach rates).}
+\label{tab:temporal}
+\begin{tabularx}{\textwidth}{@{}P{4.15cm}YYYY@{}}
+\toprule
+Threshold Crossing Event & Historical Median & Historical $[P_{10}, P_{90}]$ & Accelerated Median & Accelerated $[P_{10}, P_{90}]$ \\
+\midrule
+$E_1$: $16\text{h}$ Workday Vigilance & \texttt{2027-Q4} & \texttt{2027-Q3} -- \texttt{2028-Q2} & \texttt{2027-Q1} & \texttt{2026-Q4} -- \texttt{2027-Q2} \\
+$E_2$: $80\text{h}$ Org.\ \& Skill Loop & \texttt{2029-Q2} & \texttt{2028-Q3} -- \texttt{2029-Q4} & \texttt{2027-Q4} & \texttt{2027-Q2} -- \texttt{2028-Q2} \\
+$E_3$: $640\text{h}$ Cyber-Physical & \texttt{2031-Q1} & \texttt{2030-Q1} -- \texttt{2031-Q4} & \texttt{2028-Q3} & \texttt{2028-Q1} -- \texttt{2029-Q3} \\
+\midrule
+Governance Policy (2026--2035) & Skill 2035 (\%) & Short Breach ('26--'27) & Medium Breach ('28--'30) & Decade Survival ('26--'35) \\
+\midrule
+Static Gates ($0\%$ Practice) & $35.08\%$ & $12.25\%$ {\scriptsize $[9.39,\,15.83]$} & $80.75\%$ {\scriptsize $[76.60,\,84.31]$} & $0.25\%$ {\scriptsize $[0.04,\,1.40]$} \\
+Checkpoints Only ($0\%$ Practice) & $35.08\%$ & $1.75\%$ {\scriptsize $[0.85,\,3.57]$} & $54.50\%$ {\scriptsize $[49.60,\,59.31]$} & $4.25\%$ {\scriptsize $[2.67,\,6.70]$} \\
+$15\%$ Practice (No Lease/CBF) & $89.83\%$ & $12.25\%$ {\scriptsize $[9.39,\,15.83]$} & $78.75\%$ {\scriptsize $[74.48,\,82.48]$} & $0.25\%$ {\scriptsize $[0.04,\,1.40]$} \\
+\textbf{Full Sovereign Protocol} & $\mathbf{89.83\%}$ & $\mathbf{1.25\%}$ {\scriptsize $[0.54,\,2.89]$} & $\mathbf{4.00\%}$ {\scriptsize $[2.48,\,6.40]$} & $\mathbf{84.00\%}$ {\scriptsize $[80.09,\,87.27]$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig3_timeline_survival.pdf}
+\caption{Suite~3 incident-free systemic survival across 40 quarters (\texttt{2026-Q1} to \texttt{2035-Q4}, $W=400$ paired worlds). Automated checkpoints without a human practice floor or expiring capability leases appear safe through 2027 before collapsing after 2028 as senior human competence hollows out and multi-week horizons arrive.}
+\label{fig:timeline}
+\end{figure}
+
+% ===============================================================
+\section{Adversarial Counter-Arguments, Limitations, and Falsification}\label{sec:limits}
+
+\subsection{Contested foundations and limitations}
+
+Four substantive objections bound our results:
+\begin{enumerate}
+  \item \textbf{Autoformalization bottlenecks in open-ended discovery.} Deterministic property probes and formal contracts \citep{leino2010dafny, mei2026autoform} excel on typed software interfaces and conservation laws, yet exploratory wet-lab biology and novel empirical machine learning often lack pre-specified formal post-conditions \citep{verifyless2026}. In those domains, verification relies more heavily on sampled physical replication and preserved human domain expertise ($S_{\mathrm{hum}}$).
+  \item \textbf{Competitive pressure against practice quotas.} Under intense commercial competition, firms face short-term cost pressure to cut the $15\%$ unassisted human practice quota $q_{\mathrm{floor}}^*$ because its safety payoff arrives $10\text{--}20$ quarters later (Proposition~\ref{prop:skill}). Sustaining $q_{\mathrm{floor}}^*$ requires statutory licensing, insurer underwriting mandates, or procurement standards comparable to commercial pilot flight-hour minimums.
+  \item \textbf{Residual analog-hole risk.} Even under the Full Sovereign Protocol, $16.00\%$ of simulated 10-year worlds experience at least one high-severity boundary incident during \texttt{2026--2035}, driven primarily by post-2031 cyber-physical spoofing across the analog hole \citep{fu2018sensors} and unformalized specification edge cases. Cryptographic receipts reduce digital fabrication to zero; they never eliminate physical-world inspection costs.
+  \item \textbf{Stylized simulation granularity.} While \texttt{experiment.py} executes real SHA-256 hash chains and evaluates concrete polynomial contracts across $26{,}400$ trajectories, container-level multi-repository builds and empirical human-subject longitudinal trials remain necessary to calibrate $\tau_0$, $\delta_{\mathrm{ret}}$, and modular decomposition overhead in production.
+\end{enumerate}
+
+\subsection{Pre-registerable falsification protocol}
+
+Table~\ref{tab:protocol} states five empirical tests capable of refuting our core theoretical and architectural claims.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Pre-registerable empirical protocols designed to falsify the multi-clock oversight framework.}
+\label{tab:protocol}
+\begin{tabularx}{\textwidth}{@{}P{2.45cm}YYY@{}}
+\toprule
+Protocol & Core Claim Tested & Experimental Design & Falsified If \\
+\midrule
+P1. Sub-horizon escape bound & $\tau_{\mathrm{sub}}=2\text{h}$ checkpointing bounds defective PR escape $< 2.5\%$ at $\tau=64\text{h}$. & Plant provenance and boundary bugs across $400$ multi-module $16\text{--}64\text{h}$ coding tasks. & Defect escape exceeds $2.5\%$ when $\hat{\rho}_{\mathrm{bin}} \le 0.20$. \\
+P2. CoT obfuscation invariance & Grounding checks in W3C PROV diffs and boundary probes resists CoT obfuscation \citep{haskins2026obfuscation}. & Evaluate models fine-tuned on monitoring literature attempting covert test gaming. & Escape rises by $> 2.0$ percentage points under obfuscated CoT. \\
+P3. Cross-family $\hat{\rho}_{\mathrm{bin}}$ ceiling & Pairing property probes with disjoint model critics holds $\hat{\rho}_{\mathrm{bin}} \le 0.25$. & Measure pairwise binary miss correlation across $500$ subtle specification defects. & Realized $\hat{\rho}_{\mathrm{bin}}$ exceeds $0.25$ across disjoint families. \\
+P4. Practice-quota skill retention & A $15\%$ unassisted practice quota prevents longitudinal reviewer skill decay (Prop.~\ref{prop:skill}). & Four-quarter randomized cohort study of engineers/clinicians with $0\%$ vs.\ $15\%$ unassisted tasks. & $15\%$ practice cohort exhibits $> 10\%$ drop in seeded-fault catch rate. \\
+P5. Lease cascade quenching & Depleting capability-lease budgets suppress multi-agent request cascades \citep{levina2007dynamical}. & Inject recursive delegation loops into a $50$-node sandboxed agent testbed. & Supercritical request amplification persists past lease expiry window. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Autonomous AI governance fails when it treats capability growth as a timeless benchmark score while ignoring the fixed clocks of human vigilance, organizational skill formation, financial clearing, and statutory safety. As $T_{50}(t)$ crosses workday ($16\text{h}$), biweekly organizational ($80\text{h}$), and multi-month cyber-physical ($640\text{h}$) thresholds between 2026 and 2035, partial defenses that look effective over a few quarters break down over a decade: static unit gates fall to reward hacking, unthrottled verification dilutes probe coverage, and automated checkpoints without human practice quotas hollow out the very senior human expertise needed when novel boundary crises strike. Coupling sub-horizon cryptographic provenance, principal-bound local sandboxes, protected human practice floors, expiring capability-lease reservoirs, passive hardware safety interlocks, and leverage-scaled boundary transparency aligns verification bandwidth with expanding autonomous horizons while keeping human judgment sovereign and competent.
+
+\FloatBarrier
+{\small
+\setlength{\bibsep}{3.2pt plus 0.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+\end{document}
