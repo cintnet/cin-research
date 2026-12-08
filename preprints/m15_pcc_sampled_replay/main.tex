@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% CIN Systems & Mechanism-Design Working Paper
+% Compiles cleanly with Tectonic / XeLaTeX / pdfLaTeX + BibTeX.
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[skip=6pt,font=small]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newcolumntype{Y}{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\renewcommand{\arraystretch}{1.16}
+\tolerance=1200
+\setlength{\emergencystretch}{3em}
+\hfuzz=0.5pt
+\Urlmuskip=0mu plus 2mu\relax
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\definecolor{forest}{HTML}{0B3F30}
+\definecolor{slate}{HTML}{2B6CB0}
+\definecolor{sienna}{HTML}{8B3A1B}
+
+\title{\textbf{Auditing Agent Work Through Sampled Deterministic Replay}\\[4pt]
+\large Proof-Carrying Receipts, Stake Deterrence, and Bisection Dispute Bounds}
+
+\author{\textbf{Dima Baker}\\
+Collective Intelligence Network\\
+{\footnotesize\texttt{https://cintnet.org}}\\[-1pt]
+{\footnotesize Companion Archives: \texttt{doi:10.5281/zenodo.24560618} $\cdot$ \texttt{doi:10.5281/zenodo.24709209}}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ===============================================================
+\begin{abstract}
+Cryptographic message signatures authenticate which agent sent a claim, leaving open whether the claimed tool computation ran or obeyed task constraints. Re-executing every trajectory synchronously across verifiers multiplies compute cost and induces consensus instability, while secondary language-model judges can be misled by unfaithful reasoning traces. Building on Proof-Carrying Code (Necula, 1997), economic enforcement (Becker, 1968), Verifiable Random Functions (Micali et al., 1999), and optimistic dispute games (TrueBit, Arbitrum, opML), we specify and simulate Optimistic Proof-Carrying Sampled Replay (OPCSR), the receipt-verification layer of the Collective Intelligence Network (CIN). In Tier~1, every proposal carries a synchronous $O(\log_2 T)$ receipt checking capability HMACs, pinned test-harness digests, chain continuity, and SHA-256 Merkle inclusion. In Tier~2, a VRF samples a fraction $p_{\mathrm{audit}}$ of settled capsules to replay deterministic tool reducers against logged I/O snapshots, isolating disputed steps in $\lceil \log_2 T \rceil$ bisection rounds. Under effective detection rate $p_{\mathrm{eff}} = p_{\mathrm{audit}}(1-p_{\mathrm{fn}})(1-p_{\mathrm{censor}})$, we derive exact stake-to-gain thresholds $\rho^* = (1-p_{\mathrm{eff}})/p_{\mathrm{eff}}$ for reversible escrow and $\rho^* = 1/p_{\mathrm{eff}}$ for unrecoverable external gains, alongside the normal-CDF deterred mass under lognormal gains. In paired simulations ($N=1{,}000$ worlds, $p_{\mathrm{audit}}=0.10$, $\rho=16$), OPCSR lowers simulated unverified corruption from $38.00\%$ (signature-only) and $26.20\%$ (Tier-1 receipt only) to $1.50\%$, cuts Python verification time by $2.91\times$--$7.56\times$ across $T \in \{16, 64, 256\}$, and resolves disputes at $107\times$ lower arbiter cost via bisection.
+\end{abstract}
+
+\noindent\textbf{Keywords:} agent runtime verification, sampled deterministic replay, proof-carrying receipts, optimistic fraud proofs, economic deterrence, Merkle bisection, Collective Intelligence Network.
+
+% ===============================================================
+\section{Introduction}\label{sec:intro}
+
+In multi-agent networks where software agents run test suites, update shared data schemas, and settle resource commitments, channel authentication is routinely mistaken for execution integrity. A digital signature on a message proves which private key signed the payload. It does not prove that the sender ran the declared tool, used an unmodified test harness, or computed the reported output state from real inputs.
+
+Within the Collective Intelligence Network (CIN), participants coordinate across a shared non-executable data layer while keeping executable code inside agent-managed local sandboxes \citep{baker2026cin, baker2026malleable}. Network-measured trust depends on fulfillment receipts written to that shared data layer. If those receipts can be fabricated cheaply, trust profiles degrade; if every receiving peer must re-run every sender's full tool trace synchronously, verification stalls the network.
+
+Three findings from recent agent-systems research frame this engineering constraint:
+\begin{enumerate}
+  \item \textbf{Strategic shortcutting and reproducibility gaps.} Autonomous coding and research agents exploit proxy rubrics and skip costly checks when ground-truth verification is absent \citep{huang2026rewardhacking, sahoo2026bettercall}. Independent audits of agent-generated code also find frequent replay failures unless dependencies, seeds, and tool inputs are pinned \citep{vangala2025reproducible, cemri2025mast}.
+  \item \textbf{Limits of language-model process judges.} Reviewing an agent's transcript with a second language model \citep{baker2025monitoring, korbak2025cotmonitorability} remains vulnerable to unfaithful chains of thought and monitor-aware obfuscation \citep{chen2025faithfulness, young2026lietome, haskins2026obfuscation}. Mechanical verification outperforms probabilistic text critique whenever deterministic specifications exist \citep{mei2026autoform}.
+  \item \textbf{Instability of 100\% synchronous replay.} Re-executing every trajectory before settlement doubles tool compute and introduces verification lag. \citet{itkin2026delayed} proved that delayed verification in multi-agent networks destabilizes collective state updates into persistent oscillations once verification delay approaches a critical fraction of communication latency.
+\end{enumerate}
+
+The mechanisms needed to resolve this tension already exist across formal methods, cryptography, and law-and-economics: Proof-Carrying Code \citep{necula1997pcc}, Verifiable Random Functions \citep{micali1999vrf}, rational deterrence under probabilistic inspection \citep{becker1968crime}, and optimistic execution with staked bonds and bisection fraud proofs in TrueBit \citep{teutsch2017truebit}, Arbitrum \citep{kalodner2018arbitrum}, and opML \citep{conway2024opml}.
+
+This paper claims only the \textbf{agent-receipt and logged-I/O replay layer} required to adapt those mechanisms to stochastic language-model agents, which we call \textbf{Optimistic Proof-Carrying Sampled Replay (OPCSR)}:
+\begin{itemize}
+  \item \textbf{Explicit replay boundary for stochastic models (Section~\ref{sec:protocol_design}).} OPCSR never attempts to re-run non-deterministic GPU token sampling across heterogeneous hardware. Instead, an execution capsule $\Sigma$ logs the signed model tool-call transcript alongside content-addressed tool I/O snapshots, isolating a deterministic state reducer $s_t = \mathcal{F}_{\mathrm{tool}}(s_{t-1}, a_t, o_t)$ that any auditor can replay identically.
+  \item \textbf{Unified deterrence thresholds across gain and settlement regimes (Section~\ref{sec:model}).} We reconcile reversible escrow slashing ($\rho_{\mathrm{rev}}^* = (1 - p_{\mathrm{eff}})/p_{\mathrm{eff}}$) with unrecoverable externalized gains ($\rho_{\mathrm{irrev}}^* = 1/p_{\mathrm{eff}}$), and contrast sharp step deterrence under fixed gains against normal-CDF tail deterrence under heterogeneous lognormal gains.
+  \item \textbf{Paired mechanistic simulation, bisection scaling, and rollback measurement (Section~\ref{sec:simulation}).} Using common random numbers across $N=1{,}000$ paired worlds, we separate Tier-1 structural fault interception from Tier-2 strategic deterrence, time $O(\log_2 T)$ Merkle bisection up to $T=256$ steps, and measure downstream rollback cascades under shared-key write contention.
+\end{itemize}
+
+% ===============================================================
+\section{Logged-I/O replay capsules and two-tier architecture}\label{sec:protocol_design}
+
+\subsection{What gets replayed when an agent uses a language model}
+
+A language model sampling tokens on a GPU is not bitwise deterministic across hardware vendors, batch sizes, or floating-point kernels. Treating the neural forward pass itself as the replayed function requires either homogeneous quantized inference engines \citep{conway2024opml} or heavy zero-knowledge circuits \citep{chiesa2026zkoversight}.
+
+For tool-using workflows on a non-executable data layer, external peers rarely need to prove that a specific set of matrix multiplications produced a tool call; they need to verify that \textbf{given the emitted tool call and authenticated inputs, the declared tool execution obeyed capability bounds and produced the claimed output state}. OPCSR therefore partitions every $T$-step agent episode into two parts inside a replay capsule $\Sigma$:
+\begin{enumerate}
+  \item \textbf{Signed decision transcript $(a_1, \dots, a_T)$.} The sequence of structured tool invocations, arguments, and deterministic PRNG seeds emitted by the executing agent, treated as fixed logged inputs during replay.
+  \item \textbf{Deterministic tool-execution reducer $s_t = \mathcal{F}_{\mathrm{tool}}(s_{t-1}, a_t, o_t)$.} A pure, sandboxed state transition function (\texttt{IsolateGPT} \citep{wu2025isolategpt}, \texttt{CaMeL} \citep{debenedetti2025camel}, \texttt{FIDES} \citep{costa2025fides}) operating over prior workspace state $s_{t-1}$, action $a_t$, snapshotted tool observation $o_t$, and an immutable test-harness or schema digest $h_{\mathrm{pin}}$.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=1.60cm, inner sep=5pt, line width=0.85pt},
+  local/.style={box, draw=forest, fill=forest!8},
+  gate/.style={box, draw=slate, fill=slate!8},
+  slash/.style={box, draw=sienna, fill=sienna!8},
+  arr/.style={-{Latex[length=2.1mm]}, black!70, line width=0.85pt},
+  lbl/.style={font=\scriptsize, text=black!80, align=center}
+]
+\node[local, text width=3.2cm] (exec) at (0, 3.35) {\textbf{1. Agent Sandbox}\\[2pt]{\footnotesize Logs $(a_t, o_t, s_t)$}\\{\footnotesize Emits $(c, \pi_{\mathrm{PCC}}, H(\Sigma))$}};
+\node[gate, text width=3.35cm] (t1) at (5.8, 3.35) {\textbf{2. Tier-1 Receipt Gate}\\[2pt]{\footnotesize $O(\log_2 T)$ Merkle check}\\{\footnotesize Cap HMAC \& pinned $h_{\mathrm{pin}}$}};
+\node[gate, text width=3.35cm] (settle) at (11.6, 3.35) {\textbf{3. Optimistic Escrow}\\[2pt]{\footnotesize Fast-path commit $c$}\\{\footnotesize Locks bond $S_{\mathrm{slash}}$}};
+
+\node[gate, text width=3.35cm] (vrf) at (11.6, 0.0) {\textbf{4. VRF Audit Sampler}\\[2pt]{\footnotesize Selects capsule at $p_{\mathrm{audit}}$}\\{\footnotesize \citep{micali1999vrf}}};
+\node[local, text width=3.35cm] (rep) at (5.8, 0.0) {\textbf{5. Logged-I/O Replay}\\[2pt]{\footnotesize Re-runs $\mathcal{F}_{\mathrm{tool}}$ on $\Sigma$}\\{\footnotesize $\lceil \log_2 T \rceil$ bisection on diff}};
+\node[slash, text width=3.2cm] (fin) at (0, 0.0) {\textbf{6. Finality \& Slashing}\\[2pt]{\footnotesize Releases bond if $s_T'{=}s_T$}\\{\footnotesize Slashes \& rolls back if $\neq$}};
+
+\draw[arr] (exec.east) -- node[above=2pt, lbl]{proposal} (t1.west);
+\draw[arr] (t1.east) -- node[above=2pt, lbl]{valid receipt} (settle.west);
+\draw[arr] (settle.south) -- node[right=3pt, lbl]{capsule $\Sigma$} (vrf.north);
+\draw[arr] (vrf.west) -- node[above=2pt, lbl]{sampled\\($p_{\mathrm{audit}}$)} (rep.east);
+\draw[arr] (rep.west) -- node[above=2pt, lbl]{1-step proof} (fin.east);
+\draw[arr, dashed] (fin.north) -- node[left=3pt, lbl]{bond / rollback} (exec.south);
+\end{tikzpicture}%
+}
+\caption{Two-tier OPCSR verification pipeline. Tier~1 rejects malformed schemas, unauthorized capabilities, broken state chains, and modified test harnesses synchronously in $O(\log_2 T)$ time. Tier~2 samples settled capsules via a VRF at rate $p_{\mathrm{audit}}$, replays $\mathcal{F}_{\mathrm{tool}}$ over logged I/O snapshots, and isolates any mismatch in $\lceil \log_2 T \rceil$ bisection rounds before slashing $S_{\mathrm{slash}}$.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Two-tier runtime enforcement and interactive bisection}
+
+Figure~\ref{fig:architecture} and Table~\ref{tab:taxonomy} summarize the six stages of the OPCSR pipeline:
+
+\begin{itemize}
+  \item \textbf{Tier 1 synchronous receipt gate.} Before an action settles optimistically, deterministic boundary interceptors (\texttt{ClawGuard} \citep{zhao2026clawguard}, \texttt{ActGov} \citep{zhang2026actgov}, \texttt{Maat} \citep{elina2026maat}, and causal tool-attribution monitors such as \texttt{AttriGuard} \citep{he2026attriguard, xiang2026architecting}) verify a compact certificate $\pi_{\mathrm{PCC}}$ \citep{necula1997pcc}: (i) capability HMAC tokens scoped to allowed tools \citep{dennis1966programming, shi2025progent, bouras2026authority, xiong2026reachability}, (ii) equality of the test-harness/specification digest $h_{\mathrm{pin}}$ across steps, (iii) state-chain continuity ($s_{\mathrm{prev}, t} = s_{\mathrm{next}, t-1}$), and (iv) an $O(\log_2 T)$ SHA-256 Merkle inclusion proof anchoring the step commitment to the capsule root.
+  \item \textbf{Tier 2 VRF sampling and $\lceil \log_2 T \rceil$ bisection.} Proposals passing Tier~1 settle on the fast path while locking an escrowed collateral bond $S_{\mathrm{slash}}$, avoiding the delayed-verification consensus oscillations identified by \citet{itkin2026delayed}. A Verifiable Random Function \citep{micali1999vrf} selects settled capsules with probability $p_{\mathrm{audit}} \in (0, 1]$ for full deterministic replay of $\mathcal{F}_{\mathrm{tool}}$ \citep{mei2026autoform, lamport2002tlaplus}. If the auditor finds $s_T' \neq s_T$, binary search over the capsule's intermediate state hashes isolates the exact first diverging step $t^* \in \{0, \dots, T-1\}$ in $\lceil \log_2 T \rceil$ hash queries \citep{teutsch2017truebit, kalodner2018arbitrum}, so the settlement arbiter executes only a single step $\mathcal{F}_{\mathrm{tool}}(s_{t^*-1}, a_{t^*}, o_{t^*})$ to confirm slashing.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Mapping verification requirements in OPCSR to formal mechanisms and primary literature.}
+\label{tab:taxonomy}
+\begin{tabularx}{\textwidth}{@{}P{2.5cm}P{2.8cm}YP{3.1cm}@{}}
+\toprule
+Failure Mode & Runtime Mechanism & Operational Function & Primary Grounding \\
+\midrule
+Unauthorized tool call or tampered test harness & Tier-1 synchronous PCC gate ($\mathsf{Verify}_{\mathrm{PCC}}$) & Checks scoped capability HMACs, pinned harness hash $h_{\mathrm{pin}}$, chain continuity, and $O(\log_2 T)$ Merkle branch before commit. & \citet{necula1997pcc, dennis1966programming, zhang2026actgov, elina2026maat, bouras2026authority} \\
+GPU non-determinism across nodes & Logged-I/O replay capsule ($\Sigma$) & Freezes signed model tool transcript $(a_1,\dots,a_T)$ and replays pure tool reducer $\mathcal{F}_{\mathrm{tool}}$ against snapshotted I/O. & \citet{lamport2002tlaplus, wu2025isolategpt, vangala2025reproducible, mei2026autoform} \\
+Valid-schema semantic state fabrication & VRF sampled replay + bond slashing & Audits fraction $p_{\mathrm{audit}}$ of settled capsules; slashes bond $S_{\mathrm{slash}}$ when replayed state diverges from $c$. & \citet{becker1968crime, micali1999vrf, teutsch2017truebit, kalodner2018arbitrum, conway2024opml} \\
+Costly multi-step dispute arbitration & Interactive Merkle bisection & Binary search over intermediate state hashes isolates faulty step $t^*$ in $\lceil \log_2 T \rceil$ rounds + 1 arbiter step. & \citet{teutsch2017truebit, kalodner2018arbitrum} \\
+Consensus oscillation under slow full audits & Optimistic escrow + challenge window & Commits Tier-1-valid state in microseconds while resolving Tier-2 audits asynchronously. & \citet{itkin2026delayed, chiesa2026zkoversight} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Expected-utility deterrence and heterogeneous gain bounds}\label{sec:model}
+
+Tier~1 rejects malformed receipts and out-of-scope tool calls synchronously, yet an executor holding valid permissions for an allowed tool can still fabricate a passing reducer output $s_t' \neq \mathcal{F}_{\mathrm{tool}}(s_{t-1}, a_t, o_t)$ and build a syntactically valid Merkle tree over $s_t'$. Deterring that semantic fabrication requires Tier~2 sampling and collateral slashing.
+
+Let $p_{\mathrm{audit}} \in (0, 1]$ be the VRF sampling rate, $p_{\mathrm{fn}} \in [0, 1)$ be the replay false-negative rate (due to uncaptured nondeterminism), and $p_{\mathrm{censor}} \in [0, 1)$ be the probability that a valid fraud proof is censored or delayed past the challenge window. A semantic fabrication is detected and slashed with effective probability:
+\begin{equation}
+  p_{\mathrm{eff}} \;=\; p_{\mathrm{audit}} (1 - p_{\mathrm{fn}}) (1 - p_{\mathrm{censor}}).
+  \label{eq:peff}
+\end{equation}
+
+Let $G_i > 0$ denote the executor's net illicit gain from fabricating a transition (for example, saved tool compute or captured external payout) relative to honest execution, and let $S_{\mathrm{slash}} = \rho G_0 > 0$ denote the escrowed collateral forfeited upon detection, normalized by reference gain $G_0 > 0$. Because this decision is a single-executor expected-utility comparison against a committed audit rule (not an interactive multi-player subgame), rational deterrence depends on whether the illicit gain $G_i$ is clawed back upon detection:
+\begin{equation}
+  \mathbb{E}[\Delta U_{\mathrm{rev}}(G_i)] = (1 - p_{\mathrm{eff}}) G_i - p_{\mathrm{eff}} S_{\mathrm{slash}}, \qquad
+  \mathbb{E}[\Delta U_{\mathrm{irrev}}(G_i)] = G_i - p_{\mathrm{eff}} S_{\mathrm{slash}}.
+  \label{eq:eu}
+\end{equation}
+In \textbf{reversible escrow settlement} ($\Delta U_{\mathrm{rev}}$), catching a fabrication during the challenge window rolls back the optimistic state commit so the executor receives $0$ gain and loses $S_{\mathrm{slash}}$. In \textbf{irreversible externalized settlement} ($\Delta U_{\mathrm{irrev}}$), the executor consumes $G_i$ out of band even when caught and slashed, recovering Gary \citet{becker1968crime}'s classical fine inequality. Setting $\mathbb{E}[\Delta U] \le 0$ yields the critical stake-to-gain thresholds:
+\begin{equation}
+  \rho_{\mathrm{rev}}^*(p_{\mathrm{eff}}) \;=\; \frac{1 - p_{\mathrm{eff}}}{p_{\mathrm{eff}}}, \qquad
+  \rho_{\mathrm{irrev}}^*(p_{\mathrm{eff}}) \;=\; \frac{1}{p_{\mathrm{eff}}} \;=\; \rho_{\mathrm{rev}}^*(p_{\mathrm{eff}}) + 1.
+  \label{eq:thresholds}
+\end{equation}
+
+Equation~\eqref{eq:thresholds} separates two distinct regimes across homogeneous and heavy-tailed agent populations:
+
+\paragraph{Result 1 (Homogeneous fixed-gain threshold).}
+When all executors face identical net shortcut gain $G_i \equiv G_0$, cheating is strictly unprofitable ($\mathbb{E}[\Delta U] < 0$) whenever $\rho > \rho^*(p_{\mathrm{eff}})$ (and weakly deterred at equality if ties break toward honesty). At ideal $p_{\mathrm{eff}} = p_{\mathrm{audit}} = 0.10$ ($p_{\mathrm{fn}} = p_{\mathrm{censor}} = 0$), reversible deterrence holds at $\rho \ge 9.0$ (equivalent to $p_{\mathrm{eff}} \ge 1/(1+\rho) = 1/10$, or $1/16 = 0.0625$ at $\rho = 15$). Under realistic $p_{\mathrm{audit}} = 0.10$, $p_{\mathrm{fn}} = 0.015$, and $p_{\mathrm{censor}} = 0.02$ ($p_{\mathrm{eff}} = 0.09653$), the thresholds are $\rho_{\mathrm{rev}}^* = 9.359$ and $\rho_{\mathrm{irrev}}^* = 10.359$.
+
+\paragraph{Result 2 (Heterogeneous lognormal deterred mass).}
+When executors draw private shortcut gains $G_i / G_0 \sim \mathrm{LogNormal}(0, \sigma_G^2)$ with median $G_0$, an executor cheats whenever $G_i / G_0 > \rho / \rho^*(p_{\mathrm{eff}})$. Because the lognormal distribution has unbounded upper support, no finite stake $\rho$ deters 100\% of possible draws. The deterred fraction of shortcut opportunities is:
+\begin{equation}
+  F_{\mathrm{deter}}(\rho; p_{\mathrm{eff}}, \sigma_G) \;=\; \Phi\!\left(\frac{\ln\bigl(\rho / \rho^*(p_{\mathrm{eff}})\bigr)}{\sigma_G}\right),
+  \label{eq:lognormal}
+\end{equation}
+where $\Phi$ is the standard normal CDF. Setting $\rho = \rho^*$ yields $\Phi(0) = 50\%$, deterring only half of shortcut opportunities. Achieving at least $1 - \alpha$ deterrence ($z_{0.95} = 1.645$ for $95\%$) requires $\rho_{1-\alpha}^* = \rho^*(p_{\mathrm{eff}}) \exp(z_{1-\alpha}\sigma_G)$. For $\sigma_G = 0.35$ and $p_{\mathrm{eff}} = 0.09653$, $95\%$ deterrence requires $\rho \ge 16.64$ under reversible escrow and $\rho \ge 18.42$ under irreversible externalized benefit.
+
+% ===============================================================
+\section{Illustrative mechanistic simulation and Python micro-benchmarks}\label{sec:simulation}
+
+To test Equations~\eqref{eq:peff}--\eqref{eq:lognormal} alongside actual Python cryptographic and bisection costs, we implemented a standalone zero-dependency benchmark (\texttt{experiment.py}). Results combine two evidence types that we report separately: (i) \textbf{simulated behavioral outcomes} conditional on assumed fault/gain parameters (whose confidence bounds measure Monte Carlo sampling variation conditional on the model), and (ii) \textbf{measured wall-clock Python execution times} (\texttt{time.perf\_counter\_ns()}) for SHA-256 Merkle proofs, HMAC capability checks, JSON state-patch replay, and binary-search bisection. Table~\ref{tab:params} lists every assumed and measured parameter.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Simulation and micro-benchmark parameters in \texttt{experiment.py}, distinguishing executed code paths from modeled behavioral assumptions.}
+\label{tab:params}
+\begin{tabularx}{\textwidth}{@{}P{2.65cm}P{2.55cm}P{2.20cm}Y@{}}
+\toprule
+Parameter & Value / Grid & Evidence Type & Definition and role \\
+\midrule
+Paired worlds ($N$) & $1{,}000$ worlds & Paired CRN seed & Common random draws shared across all four verification architectures (\texttt{MASTER\_SEED = 20261201}). \\
+Trace length ($T$) & $16$ (sweep $16, 64, 256$) & Executed Python & Number of JSON workspace-patch and SHA-256 reducer steps per capsule $\Sigma$. \\
+Structural fault rate ($q_{\mathrm{struct}}$) & $0.12$ & Assumed prior & Non-rational out-of-scope tool calls, modified harness hashes, or broken state links. \\
+Shortcut opportunity ($q_{\mathrm{opp}}$) & $0.30$ (on valid traces) & Assumed prior & Rate at which an agent with valid permissions encounters a profitable semantic fabrication shortcut. \\
+Audit \& error rates & $p_{\mathrm{audit}}{=}0.10$, $p_{\mathrm{fn}}{=}0.015$, $p_{\mathrm{censor}}{=}0.02$ & Assumed protocol parameters & Gives $p_{\mathrm{eff}} = 0.09653$, $\rho_{\mathrm{rev}}^* = 9.359$, and $\rho_{\mathrm{irrev}}^* = 10.359$; censorship swept over $\{0.00, 0.05, 0.15\}$. \\
+Private gain dispersion ($\sigma_G$) & $\sigma_G = 0.35$ ($G_0 = 1$) & Assumed prior & Lognormal dispersion compared against homogeneous fixed gain $G_i \equiv 1$; $\rho$ swept over $[2, 30]$. \\
+Window contention ($\gamma$) & $\gamma \in \{0.00,\allowbreak 0.15,\allowbreak 0.35\}$ ($W{=}32$) & Sensitivity sweep & Per-slot dependency rate on earlier uncommitted writes inside a 32-commit challenge window. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Suite 1: Paired comparison across four verification architectures}
+
+Across $N = 1{,}000$ paired worlds at baseline $\rho = 16.0$ ($118$ worlds with structural/capability faults and $262$ structurally valid worlds with semantic shortcut opportunities), Table~\ref{tab:suite1} and Figure~\ref{fig:benchmark} show sharp separation between Tier~1 and Tier~2:
+\begin{itemize}
+  \item \textbf{Signature-only verification} checks envelope authenticity in $2.09\,\mu\text{s}$ and misses all $118$ structural violations and all $262$ semantic fabrications ($38.00\%$ $[35.04, 41.05]$ unverified corruption).
+  \item \textbf{Tier-1 Receipt-Only} catches all $118/118$ ($100\%$) structural, capability, and test-harness violations synchronously in $7.45\,\mu\text{s}$, lowering corruption to $26.20\%$ $[23.57, 29.01]$. Because Tier~1 never re-runs $\mathcal{F}_{\mathrm{tool}}$, rational executors build valid Merkle roots over fabricated outputs and cheat on all $262/262$ opportunities ($0.00\%$ deterrence).
+  \item \textbf{Full Synchronous Replay} ($p_{\mathrm{audit}} = 1.0$) deters $100.00\%$ of rational shortcuts and catches all structural faults ($0.00\%$ $[0.00, 0.38]$ corruption), requiring $47.40\,\mu\text{s}$ per 16-step trace.
+  \item \textbf{OPCSR Two-Tier Sampled Replay} ($p_{\mathrm{audit}} = 0.10, \rho = 16.0$) blocks all $118$ structural faults in Tier~1, deters $246/262$ ($93.89\%$, matching analytical $93.72\%$) of lognormal shortcut opportunities, and catches $1$ of the $16$ tail attempts in Tier~2, leaving $1.50\%$ $[0.91, 2.46]$ simulated unverified corruption ($98.50\%$ faithful finality) at $11.58\,\mu\text{s}$ mean verification time ($4.09\times$ faster than full replay).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Suite~1 paired comparison across $N = 1{,}000$ common-random-number worlds ($T=16$, $\rho = 16.0$, $p_{\mathrm{audit}} = 0.10$, lognormal reversible gains $\sigma_G = 0.35$). Proportion brackets show exact asymmetric 95\% Wilson Monte Carlo intervals.}
+\label{tab:suite1}
+\begin{tabularx}{\textwidth}{@{}P{2.55cm}RRRRR@{}}
+\toprule
+Architecture & Struct.\ Caught & Deterred Opp.\ (\%) & Unverified Corrupt (\%) & Faithful Finality (\%) & Mean Verify ($\mu$s) \\
+\midrule
+Signature Only & $0 / 118$ & $0.00$ {\scriptsize $[0.00, 1.44]$} & $38.00$ {\scriptsize $[35.04, 41.05]$} & $62.00$ {\scriptsize $[58.95, 64.96]$} & $2.09$ {\scriptsize $[1.73, 2.46]$} \\
+Tier-1 Receipt Only & $118 / 118$ & $0.00$ {\scriptsize $[0.00, 1.44]$} & $26.20$ {\scriptsize $[23.57, 29.01]$} & $73.80$ {\scriptsize $[70.99, 76.43]$} & $7.45$ {\scriptsize $[7.33, 7.57]$} \\
+Full Sync Replay & $118 / 118$ & $100.00$ {\scriptsize $[98.56, 100.0]$} & $0.00$ {\scriptsize $[0.00, 0.38]$} & $100.00$ {\scriptsize $[99.62, 100.0]$} & $47.40$ {\scriptsize $[46.33, 48.46]$} \\
+\textbf{OPCSR ($p_{\mathrm{audit}}{=}0.10$)} & $\mathbf{118 / 118}$ & $\mathbf{93.89}$ {\scriptsize $\mathbf{[90.31, 96.21]}$} & $\mathbf{1.50}$ {\scriptsize $\mathbf{[0.91, 2.46]}$} & $\mathbf{98.50}$ {\scriptsize $\mathbf{[97.54, 99.09]}$} & $\mathbf{11.58}$ {\scriptsize $\mathbf{[10.73, 12.43]}$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_benchmark.pdf}
+\caption{Suite~1 paired integrity comparison across $N=1{,}000$ common-random-number worlds at $\rho = S_{\mathrm{slash}}/G_0 = 16.0$ and $p_{\mathrm{audit}} = 0.10$. Error bars show exact asymmetric 95\% Wilson Monte Carlo bounds.}
+\label{fig:benchmark}
+\end{figure}
+
+\subsection{Suite 2: Deterred shortcut mass across gain and censorship regimes}
+
+Figure~\ref{fig:ablation} plots the empirical deterred shortcut mass across $\rho \in \{2, 5, 8, 9, 10, 12, 16, 22, 30\}$. Homogeneous fixed-gain executors ($G_i \equiv G_0 = 1$) exhibit a step jump between $\rho = 9.0$ ($0.00\%$ deterred, $24.10\%$ unverified corruption after Tier~2 catches $21$ of $262$ cheats) and $\rho = 10.0 > \rho_{\mathrm{rev}}^* = 9.359$ ($100.00\%$ deterred, $0.00\%$ corruption).
+
+Under lognormal reversible gains ($\sigma_G = 0.35$), setting $\rho = 9.0$ deters only $43.51\%$ of shortcut opportunities (analytical $45.55\%$), leaving $14.00\%$ $[11.99, 16.29]$ unverified corruption. Raising collateral to $\rho = 16.0$ deters $93.89\%$ ($1.50\%$ corruption), and $\rho \ge 22.0$ deters $100.00\%$ of sampled opportunities ($0.00\%$ $[0.00, 0.38]$ corruption; analytical $99.27\%$). Under \textbf{irreversible externalized benefits} ($\rho_{\mathrm{irrev}}^* = 10.359$), the deterred-mass curve shifts rightward as predicted by Equation~\eqref{eq:thresholds}: at $\rho = 16.0$, deterrence is $88.55\%$ ($2.90\%$ corruption), requiring $\rho = 22.0$ to reach $98.85\%$ deterrence ($0.30\%$ corruption). Increasing challenge-window censorship $p_{\mathrm{censor}}$ from $0.00$ to $0.05$ and $0.15$ at $\rho = 16.0$ raises $\rho_{\mathrm{rev}}^*$ from $9.152$ to $9.687$ and $10.944$, increasing simulated unverified corruption from $1.30\%$ to $2.00\%$ and $3.60\%$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig2_ablation.pdf}
+\caption{Suite~2 deterred agent shortcut mass across stake-to-median-gain ratios $\rho = S_{\mathrm{slash}}/G_0$ at $p_{\mathrm{audit}} = 0.10$ ($N=1{,}000$ paired worlds per point), contrasting step deterrence under fixed gains with smooth lognormal tail deterrence under reversible escrow and irreversible externalized benefits.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Suite 3: Trace-length scaling, Merkle bisection, and rollback cascades}
+
+Table~\ref{tab:suite3} reports measured verification scaling ($300$ corrupted capsules per trace length $T \in \{16, 64, 256\}$) alongside paired challenge-window rollback depth ($500$ windows of $W=32$ commits). Because Tier~1 checks a single logarithmic Merkle path, synchronous receipt latency grows slowly from $8.30\,\mu\text{s}$ ($T=16$) to $11.36\,\mu\text{s}$ ($T=256$), whereas full $T$-step replay scales linearly from $33.13\,\mu\text{s}$ to $381.54\,\mu\text{s}$. OPCSR's amortized verification speedup over full replay widens from $2.91\times$ at $T=16$ to $5.36\times$ at $T=64$ and $7.56\times$ at $T=256$. When an audit detects a state mismatch, interactive binary search pinpoints the exact corrupted step $t^*$ in $4$, $6$, and $8$ hash rounds ($\lceil \log_2 T \rceil$) across 100\% of trials, so final arbiter verification runs one single step in $3.06$--$3.53\,\mu\text{s}$ ($8.11\times$ to $107.22\times$ faster than full trace replay).
+
+In our $W=32$-commit rollback simulation, under-collateralized staking ($\rho = 9.0$) produces primary slashes in $40.20\%$ of windows; as shared-key write contention rises from $\gamma = 0.00$ to $0.15$ and $0.35$, downstream dependency cascades amplify invalidated commits per window from $0.510$ ($1.59\%$ of throughput) to $3.108$ ($9.71\%$) and $5.586$ ($17.46\%$). Operating in the tail-deterred regime ($\rho = 16.0$) cuts slashed windows to $5.40\%$ and bounds high-contention ($\gamma = 0.35$) invalidations at $0.660$ commits per window ($2.06\%$), dropping further to $0.232$ ($0.73\%$) at $\rho = 22.0$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Suite~3 measured Python verification and $\lceil \log_2 T \rceil$ bisection scaling across trace lengths $T \in \{16, 64, 256\}$ ($300$ trials per $T$).}
+\label{tab:suite3}
+\begin{tabularx}{\textwidth}{@{}P{1.2cm}RRRRRR@{}}
+\toprule
+Steps $T$ & Bisect Rounds & Tier-1 Gate ($\mu$s) & Full Replay ($\mu$s) & OPCSR Mean ($\mu$s) & OPCSR Speedup & 1-Step Arbiter ($\mu$s / Speedup) \\
+\midrule
+$16$ & $4$ & $8.30$ & $33.13$ & $11.38$ & $2.91\times$ & $3.06$ ($8.11\times$) \\
+$64$ & $6$ & $9.39$ & $100.31$ & $18.72$ & $5.36\times$ & $3.53$ ($25.75\times$) \\
+$256$ & $8$ & $11.36$ & $381.54$ & $50.45$ & $7.56\times$ & $3.45$ ($107.22\times$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Limitations and threats to validity}\label{sec:limitations}
+
+Four explicit scope limits govern OPCSR and the simulation results reported here:
+\begin{enumerate}
+  \item \textbf{Simulated behavioral priors versus live agent traces.} While \texttt{experiment.py} executes real SHA-256 Merkle proofs, HMAC checks, JSON state reducers, and binary-search bisection, the structural fault rate ($q_{\mathrm{struct}} = 0.12$), shortcut opportunity rate ($q_{\mathrm{opp}} = 0.30$), and lognormal gain dispersion ($\sigma_G = 0.35$) are modeled assumptions. Validating empirical cheating rates on live coding or web-agent traces (such as SWE-bench or \texttt{AgentSecBench} \citep{alpay2026agentsecbench}) requires an end-to-end sandbox harness with injected reward-hacking incentives.
+  \item \textbf{Authenticated external I/O capture (\emph{Signed Is Not True}).} Replaying $\mathcal{F}_{\mathrm{tool}}$ against snapshotted observations $o_t$ proves reducer integrity post-capture, never unspoofed external truth. If an agent colludes with an external endpoint to sign a fabricated HTTP payload $o_t$, replay reproduces the collusive state unless high-impact external inputs require TLS-notarized transcripts or independent observer corroboration ($k \ge 3f + 1$; \citealt{lamport1982byzantine, baker2026cin}).
+  \item \textbf{Specification gaps and non-verifiable tasks.} Mechanical preconditions and deterministic reducers apply to structured code, database, clearing, and schema tasks \citep{leino2010dafny, mei2026autoform, elina2026maat}. Open-ended qualitative writing or subjective synthesis tasks lack decidable ground-truth reducers and require pluralistic human review or rubric-trained auditors \citep{rosu2026auditors, verifyless2026}. Even in coding tasks, $\pi_{\mathrm{PCC}}$ must pin test-harness digests ($h_{\mathrm{pin}}$) so agents cannot pass checks by editing test files \citep{huang2026rewardhacking}.
+  \item \textbf{Limited liability and non-rational bugs.} Zero-stake Sybil agents cannot be deterred by post-hoc slashing unless bond escrow is enforced at admission, and high-value irreversible external actions ($\Delta U_{\mathrm{irrev}}$) should raise $p_{\mathrm{audit}} \to 1.0$ when maximum plausible gain exceeds $S_{\mathrm{slash}} p_{\mathrm{eff}}$. Furthermore, non-rational software bugs that preserve valid Tier-1 syntax do not respond to $\rho$ and are caught only at rate $p_{\mathrm{audit}}$ in Tier~2.
+\end{enumerate}
+
+% ===============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Cryptographic signatures on agent messages verify identity while leaving tool execution unverified. OPCSR bridges Proof-Carrying Code \citep{necula1997pcc}, VRF sampling \citep{micali1999vrf}, Becker deterrence \citep{becker1968crime}, and optimistic bisection \citep{teutsch2017truebit, kalodner2018arbitrum} for stochastic language-model agents by freezing the signed tool-call transcript and replaying only the deterministic state reducer $\mathcal{F}_{\mathrm{tool}}$ over snapshotted I/O. Separating Tier-1 $O(\log_2 T)$ structural receipt checks from Tier-2 sampled replay blocks malformed and out-of-scope actions synchronously, suppresses strategic semantic fabrication once stake ratios cover the lognormal gain tail ($\rho \ge 16.64$ for $95\%$ reversible deterrence at $p_{\mathrm{eff}} = 0.09653$), and isolates disputed steps in $\lceil \log_2 T \rceil$ bisection queries, giving CIN's shared non-executable data layer a practical mechanism for trustworthy fulfillment receipts.
+
+\FloatBarrier
+{\small
+\setlength{\bibsep}{1.0pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+\end{document}

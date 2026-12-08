@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% arXiv-ready source. Compiles with pdflatex / Tectonic + BibTeX.
+% Figures: figures/*.pdf (vector) and one TikZ figure drawn inline.
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newcolumntype{Y}{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{C}{>{\centering\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\tolerance=1200
+\setlength{\emergencystretch}{3em}
+\hfuzz=0.5pt
+\Urlmuskip=0mu plus 2mu\relax
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\definecolor{accent}{HTML}{2B6CB0}
+
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\title{Inverse Recommender Distillation: Reclaiming Low-Rank Personal Preference Subspaces from Confounded Platform Feeds}
+
+\author{\textbf{Dima Baker}\\
+Collective Intelligence Network}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ===============================================================
+\begin{abstract}
+Users generate thousands of implicit interaction traces across commercial recommender feeds without retaining a portable preference model, while pooled Reinforcement Learning from Human Feedback (RLHF) converges to Borda-count majoritarianism that distorts minority subgroup utility. Statutory portability mandates (GDPR Article~20, DMA Article~6(9), and the EU Data Act for connected products) authorize interaction exports, yet behavioral cloning, pure Direct Preference Optimization (DPO), and full-space Inverse Propensity Scoring (IPS) fail because Multi-gate Mixture-of-Experts (MMoE) rankers confound user utility $u_i^*$ with multi-head engagement surfaces $\mathbf{B}_{\mathrm{plat}}$ while non-compliant exports strip negative slate impressions and spoof autoplay dwell times. We formulate \textbf{Inverse Recommender Distillation on Pluralistic Low-Rank Subspaces (IRD-PAL)}, unifying deflated subspace de-biasing with the Pluralistic Alignment Framework (PAL) and drift-diffusion chronometry. IRD-PAL (1) estimates rank-$m$ engagement subspaces $\hat{\mathbf{B}}_{\mathrm{plat}}$ purely from observable top-of-slate exposure and bounce-vs.-inspected contrasts while bounding collinear overlap $\|P_{\mathrm{plat}}^*\zeta_i^*\|_2$ and out-of-subspace residual $\varepsilon_\perp$, (2) separates interaction-verified reading dwell gates from post-reading drift-diffusion decision latencies, and (3) fits $\hat{w}_i \in \Delta^{K-1}$ jointly with $M_{\mathrm{act}}=4$ binary Fisher-curvature-guided active comparisons. Across 23{,}400 paired episodes, observable IRD-PAL reaches $92.17\%$ [$89.74, 94.06$] recovery at $N_{\mathrm{obs}}=100$ ($90.36\%$ [$85.43, 93.74$] on minority users; vs.\ $97.50\%$ oracle ceiling), beating cloning ($5.67\%$), pure DPO ($41.50\%$), and clipped-IPS dwell DPO ($67.83\%$) while cutting bias contamination to $4.67\%$ [$3.25, 6.66$] in $5.79\,\mathrm{ms}$ p50 latency.
+\end{abstract}
+
+% ===============================================================
+\section{Introduction}\label{sec:intro}
+
+Deploying an information-fiduciary personal AI agent requires overcoming two coupled alignment failures: monolithic cold-start consensus collapse and platform-confounded behavioral cloning. When a foundation model is aligned via pooled Reinforcement Learning from Human Feedback (RLHF) or Direct Preference Optimization (DPO) \citep{rafael2023_42}, heterogeneous annotator comparisons are compressed into a single scalar reward vector. Social-choice analyses prove that Bradley--Terry maximum likelihood over latent user contexts implements Borda-count utilitarian aggregation \citep{siththaranjan2023dpl, golz2025distortion}, inflicting bounded-below worst-group utility distortion on minority preference clusters \citep{brodkey2026groupwise, sorensen2024pluralistic, durmus2023globalopinionqa} even when population-average utilitarian welfare appears high \citep{oko2026distortion}. Empirical evaluations on the PRISM Alignment Dataset \citep{kirk2024prism}, Personalized RewardBench \citep{ma2026personalizedrewardbench}, and Personalized Benchmarking \citep{garbacea2026personalized} confirm that monolithic reward models systematically override idiosyncratic user values \citep{dong2025personalization, zhang2026recentering}.
+
+Principals accumulate years of longitudinal choice telemetry inside proprietary recommender silos, yet non-compliant DMA Article~6(9) batch dumps routinely strip unclicked negative slate impressions and sub-second chronometric boundaries. Although GDPR Article~20, Digital Markets Act (DMA) Article~6(9) \citep{eu2022dma}, and the European Union Data Act \citep{eu2023dataact} (in force January 2024 and applicable from 12 September 2025 to connected-product IoT telemetry and Chapter~VI cloud switching) create legal portability rights, gatekeepers invoke trade-secret regulatory capture despite the Brussels Effect to withhold unclicked candidate slates. Reclaiming preferences from historical feeds therefore requires an adversarial bootstrapping architecture that combines statutory archive parsing with optional client-side viewport capture via Model Context Protocol (MCP) browser instrumentation.
+
+\subsection{Why behavioral cloning, pure DPO, and full-space IPS import platform pathology}
+
+Fitting behavioral cloning, standard DPO \citep{rafael2023_42}, or unconstrained Inverse Propensity Scoring (IPS) \citep{joachims2017unbiased, schnabel2016treatments} directly on exported feed logs fails under four production mechanisms:
+\begin{enumerate}
+  \item \textbf{Multi-head engagement reward hacking and exposure bias.} As shown in fully observed recommender benchmarks such as KuaiRec \citep{gao2022kuairec} and industrial Multi-gate Mixture-of-Experts (MMoE) ranking architectures \citep{ma2018mmoe, zhao2019youtube}, commercial platforms do not rank items by reflective user utility $u_i^*(x)$ alone. Production rankers optimize a rank-$m$ Pareto surface $\mathbf{B}_{\mathrm{plat}} \in \mathbb{R}^{d \times m}$ spanning click-through salience, autoplay watch-time inflation, ad eCPM economic rent, and comment arousal. Under Goodhart optimization, imitating clicked items or running unregularized DPO locks in stronger engagement-bias contamination as trace volume grows ($N_{\mathrm{obs}} \to 250$).
+  \item \textbf{Chronometric conflation and autoplay dwell spoofing.} Raw logs mix sub-second clickbait bounces and passive infinite-scroll autoplay timers with deliberate endorsements \citep{dong2025personalization}. Under Drift-Diffusion Models (DDM) \citep{ratcliff2008ddm} formalized for heterogeneous preference alignment by \citet{echenique2026responsetime}, decision latency carries high Fisher information only when interaction-verified content inspection dwell time $\tau_{\mathrm{dwell}}$ is separated from post-reading choice latency $\tau_{\mathrm{dec}}$: uninspected skims ($\tau_{\mathrm{dwell}} < 1\,\mathrm{s}$) or zero-input autoplay timers generate chronometric false positives, whereas after verified content inspection ($\tau_{\mathrm{dwell}} \ge 2\,\mathrm{s}$), \emph{rapid} post-reading decisions ($\tau_{\mathrm{dec}}$ small) reflect \emph{large} latent utility margins $|\Delta u_i^*|$.
+  \item \textbf{Full-space variance and the reward model selection crisis.} Even when short-dwell bounces are filtered and pairs are weighted by clipped inverse exposure propensities \citep{joachims2017unbiased, miroslav2011_47}, fitting unconstrained $d$-dimensional per-user parameters on $N_{\mathrm{obs}} \le 250$ noisy traces suffers high small-sample variance and triggers the Reward Model Selection Crisis documented by \citet{rezk2026rewardmodel}: in-distribution click validation accuracy correlates weakly with out-of-distribution alignment generalization.
+  \item \textbf{Semantic manifold inversion on cloud egress.} Uploading dense preference vectors or full-rank LoRA weights \citep{edward2022_4} to external cloud endpoints exposes private behavioral histories to Semantic Manifold Alignment (SMA) attacks \citep{li2026manifoldattack, alvarezmelis2018gw}, which invert embedding obfuscation via Gromov--Wasserstein relational geometry.
+\end{enumerate}
+
+\subsection{Low-rank pluralistic subspaces as the on-device reclamation backbone}
+
+Pluralistic alignment avoids unconstrained $\mathbb{R}^d$ estimation by parameterizing individual preference variation over a shared low-rank ideal-point subspace. Both Variational Preference Learning (VPL) \citep{poddar2024vpl} and the Pluralistic Alignment Framework (PAL) \citep{chen2025pal} represent user $i$ via barycentric coordinates $w_i \in \Delta^{K-1}$ over $K \ll d$ shared value prototypes $\{\mathbf{p}_1,\allowbreak \dots,\allowbreak \mathbf{p}_K\}$, while retaining an explicit bound on out-of-subspace idiosyncratic residual $\varepsilon_\perp$. Training-free cross-model adapter methods including Trans-LoRA \citep{wang2024translora} and LoRA-X \citep{farhadzadeh2025lorax} further demonstrate that low-rank updates anchored in shared subspaces transfer across foundation model backbones without user trace retraining. This paper establishes the upstream econometric de-confounding, adversarial threat-model hardening, and binary Fisher-guided disambiguation required to populate those coordinates from real, partially observed commercial feeds.
+
+\subsection{Contributions}
+
+We formulate and evaluate \textbf{IRD-PAL} across four contributions:
+\begin{enumerate}
+  \item \textbf{Adversarial reclamation architecture (Section~\ref{sec:landscape}).} We couple statutory DMA Art.~6(9) archive ingestion and MCP client-side viewport bootstrapping with rank-$m$ deflated exposure-bias projection \citep{gao2022kuairec, ma2018mmoe, zhao2019youtube}, interaction-verified two-stage DDM chronometry \citep{ratcliff2008ddm, echenique2026responsetime}, PAL simplex inference \citep{chen2025pal, poddar2024vpl}, and binary minimum-Fisher-curvature active disambiguation inside an on-device privacy vault (Table~\ref{tab:taxonomy}, Figure~\ref{fig:architecture}).
+  \item \textbf{Identifiability, multi-rank projection, and residual error bounds (Section~\ref{sec:formal}).} We lower-bound worst-group Borda consensus distortion via between-group preference divergence \citep{siththaranjan2023dpl, golz2025distortion, brodkey2026groupwise}, derive the rank-$m$ orthogonal engagement projector $P_{\perp \mathrm{plat}} = I_d - \hat{\mathbf{B}}_{\mathrm{plat}}\hat{\mathbf{B}}_{\mathrm{plat}}^\top$ and interaction-verified chronometric precision weight $\omega(\tau_{\mathrm{dwell},t},\allowbreak \tau_{\mathrm{dec},t},\allowbreak a_t)$, and prove a finite-sample recovery bound explicitly incorporating both unidentifiable bias-collinear overlap $\|P_{\mathrm{plat}}^*\zeta_i^*\|_2$ and out-of-subspace approximation residual $\varepsilon_\perp$ (Equations~\ref{eq:borda_distortion}--\ref{eq:sample_bound}).
+  \item \textbf{23{,}400-episode paired, RNG-decoupled mechanistic benchmark (Sections~\ref{sec:architecture}--\ref{sec:experiments}).} Our standalone Python simulation (\texttt{experiment.\linebreak[0]py}) pre-generates paired user cohorts ($\varepsilon_\perp = 0.16$ out-of-subspace residual) to eliminate RNG phase drift across five observable estimators (including pure un-sabotaged DPO and clipped-IPS dwell-filtered DPO \citep{joachims2017unbiased, schnabel2016treatments}) over 12{,}000 primary episodes, 3{,}600 collinearity break-even trials, 5{,}400 calibrated Gaussian differential privacy trials \citep{dwork2014dp} evaluated on held-out ternary slates, and 2{,}400 adversarial threat-model trials spanning stripped negative slates, rank-3 MMoE engagement surfaces, and $55\%$ autoplay dwell spoofing (Tables~\ref{tab:provenance}--\ref{tab:adversarial}, Figures~\ref{fig:benchmark}--\ref{fig:ablation}).
+  \item \textbf{Failure boundaries and pre-registerable falsification suite (Sections~\ref{sec:counter}--\ref{sec:protocol}).} We characterize collinear non-identifiability hard limits, Sybil feed poisoning, SMA manifold inversion \citep{li2026manifoldattack}, offline-weight corrigibility limits, and the Reward Model Selection Crisis \citep{rezk2026rewardmodel}, providing six falsifiable protocols on KuaiRec \citep{gao2022kuairec}, PRISM \citep{kirk2024prism}, and Personalized RewardBench \citep{ma2026personalizedrewardbench} (Table~\ref{tab:protocol}).
+\end{enumerate}
+
+% ===============================================================
+\section{Multi-objective confounding, Borda distortion, and low-rank subspaces}\label{sec:landscape}
+
+Distilling an information-fiduciary personal policy from commercial feed logs confronts two coupled obstacles: multi-objective engagement reward hacking across partially observed slates and Borda-count minority collapse under small-sample estimation. Table~\ref{tab:taxonomy} maps five operational reclamation requirements to their formal econometric constructs and primary literature grounding.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Mapping digital-footprint reclamation requirements to econometric and low-rank alignment constructs.}
+\label{tab:taxonomy}
+\begin{tabularx}{\textwidth}{@{}P{2.2cm}P{2.45cm}P{2.45cm}YP{2.45cm}@{}}
+\toprule
+Reclamation goal & Formal construct & IRD-PAL module & Operational function & Primary grounding \\
+\midrule
+Bootstrap partially observed feed slates & Statutory export + client viewport log & DMA Art.~6(9) / MCP observer ($\mathcal{O}_{\mathrm{feed}}$) & Combines statutory JSON exports with client-side DOM capture when gatekeepers strip negative slates & \citep{eu2022dma, eu2023dataact, gao2022kuairec, joachims2017unbiased}\\
+Eliminate majoritarian consensus collapse & Low-rank pluralistic ideal-point simplex & PAL barycentric coordinate ($w_i \in \Delta^{K-1}$) & Models user utility as a convex mixture of $K=8$ prototypes plus bounded residual $\varepsilon_\perp$ & \citep{chen2025pal, poddar2024vpl, siththaranjan2023dpl, golz2025distortion}\\
+Deflate multi-head engagement bias & Rank-$m$ orthogonal subspace projector & Deflated SVD projector ($P_{\perp \mathrm{plat}}$) & Estimates rank-$m$ MMoE engagement basis $\hat{\mathbf{B}}_{\mathrm{plat}}$ from exposure/bounce covariance and projects it out & \citep{ma2018mmoe, zhao2019youtube, schnabel2016treatments, andrew2000_41}\\
+Reject skim bounces and autoplay spoofs & Interaction-verified dwell $\times$ DDM gate & Chronometric weight ($\omega(\tau_{\mathrm{dwell}},\allowbreak \tau_{\mathrm{dec}},\allowbreak a_t)$) & Rejects $<1\,\mathrm{s}$ bounces and zero-input autoplay spoofs while upweighting rapid post-read DDM choices & \citep{ratcliff2008ddm, echenique2026responsetime, dong2025personalization}\\
+Recover annihilated collinear axes & Binary Fisher-curvature active elicitation & Minimum-eigenvalue probe ($\mathbf{H}_i^{-1}$) & Poses $M_{\mathrm{act}} = 4$ binary pairwise comparisons along lowest-curvature Fisher axes inside joint MAP & \citep{rezk2026rewardmodel, arghal2026confidence, farhadzadeh2025lorax}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Raw feed cloning imports $\mathbf{B}_{\mathrm{plat}}$ directly into the personal agent, whereas full-space IPS DPO \citep{joachims2017unbiased} reduces bounce distortion but suffers $O(d/N_{\mathrm{obs}})$ variance and unprojected common-mode exposure drift. Coarse natural-language rubric summaries reject obvious clickbait via human review \citep{zhang2026recentering} yet lose continuous trade-off precision across prototypes. Figure~\ref{fig:architecture} depicts the hardened IRD-PAL architecture.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=1.35cm, inner sep=5pt},
+  agent/.style={box, draw=accent, line width=0.9pt, fill=accent!10},
+  kernel/.style={box, draw=black!75, line width=0.9pt, fill=gray!12},
+  capsule/.style={draw=gray!70, rounded corners=4pt, inner sep=8pt},
+  arr/.style={-{Latex[length=2mm]}, gray!70!black, line width=0.7pt},
+  bidir/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, gray!70!black, line width=0.7pt},
+  note/.style={font=\footnotesize, scale=0.86, transform shape, text=gray!45!black, align=center, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt, rounded corners=1pt}
+]
+% ---------------- Confounded Platform Feeds ----------------
+\node[box, text width=2.85cm] (plat) at (0, 0) {\textbf{Confounded Feeds}\\[1pt]{\footnotesize DMA exports + MCP DOM}\\{\footnotesize $\tau_{\mathrm{dwell}}$, $\tau_{\mathrm{dec}}$, $a_t$ logs}};
+
+% ---------------- De-Biasing & Two-Stage DDM Filter ----------------
+\node[kernel, text width=3.55cm, right=1.25cm of plat] (debias) {\textbf{Rank-$m$ Projector \&}\\\textbf{Verified DDM Gate}\\[1pt]{\footnotesize Deflates $P_{\perp \mathrm{plat}} \Delta\phi_t$}\\{\footnotesize Anti-spoof $g_{\mathrm{dwell}}(a_t) \cdot w_{\mathrm{DDM}}$}};
+
+% ---------------- PAL Simplex & Fisher Estimator ----------------
+\node[agent, text width=3.55cm, right=1.25cm of debias] (pal) {\textbf{PAL Subspace \&}\\\textbf{Joint MAP Solver}\\[1pt]{\footnotesize Fits $\hat{w}_i \in \Delta^{K-1}$}\\{\footnotesize Fisher $\mathbf{H}_i = \sum \omega_t p_t q_t \mathbf{g}_t\mathbf{g}_t^\top$}};
+
+% ---------------- Active Disambiguation & NL Constitution ----------------
+\node[kernel, text width=3.55cm, below=1.45cm of pal] (nl) {\textbf{Binary Fisher Gate \&}\\\textbf{Auditable NL Rules}\\[1pt]{\footnotesize $M_{\mathrm{act}}{=}4$ binary probes}\\{\footnotesize Restores $P_{\mathrm{plat}}^*\zeta_i^*$ overlap}};
+
+% ---------------- On-Device Agent Policy ----------------
+\node[agent, text width=3.55cm, left=1.25cm of nl] (policy) {\textbf{Local Fiduciary Agent}\\[1pt]{\footnotesize LoRA-X $\sum \hat{w}_{i,k} B_k A_k^\top$}\\{\footnotesize Fisher-Gaussian DP guard}};
+
+% ---------------- Human Principal ----------------
+\node[box, text width=2.85cm, left=1.25cm of policy] (human) at (0, -2.85) {\textbf{Human Principal}\\[1pt]{\footnotesize Answers binary pairs}\\{\footnotesize Overrides habit priors}};
+
+\draw[arr] (plat) -- node[above=2.5pt, note]{$N_{\mathrm{obs}}$ traces} (debias);
+\draw[arr] (debias) -- node[above=2.5pt, note]{projected $\mathbf{g}_t$} (pal);
+\draw[bidir] (pal) -- node[right, note]{$\arg\min H_{i,k,k}$} (nl);
+\draw[arr] (pal.south west) -- node[above left, note]{simplex $\hat{w}_i$} (policy.north east);
+\draw[arr] (nl) -- node[above=2.5pt, note]{joint MAP} (policy);
+\draw[bidir] (human) -- node[above=2.5pt, note]{audit/steer} (policy);
+
+\begin{scope}[on background layer]
+\node[capsule, fit=(debias)(pal)(nl)(policy), label={[font=\small\bfseries, anchor=south west]north west:On-Device Inverse Recommender Distillation \& PAL Subspace Vault (Zero Raw Embedding Egress)}] (irdBox) {};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Architecture of IRD-PAL. Statutory exports or client-side MCP viewport traces pass through a Rank-$m$ Deflated Subspace Projector ($P_{\perp \mathrm{plat}}$) and an Interaction-Verified Chronometric Gate that rejects $<1\,\mathrm{s}$ skim bounces and zero-input autoplay dwell spoofing while weighting inspected choices by inverse drift-diffusion latency $w_{\mathrm{DDM}}(\tau_{\mathrm{dec}})$. The joint MAP solver estimates $\hat{w}_i \in \Delta^{K-1}$ and poses $M_{\mathrm{act}} = 4$ binary pairwise comparisons along minimum-Fisher-curvature directions.}
+\label{fig:architecture}
+\end{figure}
+
+% ===============================================================
+\section{Formal mathematical framework}\label{sec:formal}
+
+We formalize between-group Borda consensus distortion, multi-rank MMoE engagement confounding with autoplay spoofing, two-stage drift-diffusion response-time weighting, and finite-sample recovery bounds with collinearity and out-of-subspace residual terms.
+
+\subsection{Between-group Borda distortion and PAL subspace parameterization}
+
+Consider a heterogeneous population $\mathcal{U}$ partitioned into $S$ preference subgroups $\mathcal{G}_1,\allowbreak \dots,\allowbreak \mathcal{G}_S$ with population shares $\pi_s = |\mathcal{G}_s| / |\mathcal{U}|$. Each principal $i \in \mathcal{U}$ evaluates candidates $x \in \mathcal{X}$ via a normalized representation $\phi: \mathcal{X} \allowbreak \to \mathbb{R}^d$ and an ideal preference vector $\zeta_i^* \in \mathbb{S}^{d-1}$, inducing utility $u_i^*(x) = \langle \zeta_i^*,\allowbreak \phi(x) \rangle$.
+
+When pooled RLHF or DPO \citep{rafael2023_42} fits a single global reward vector $\bar{\zeta}_{\mathrm{Borda}}$ without subgroup conditioning, \citet{siththaranjan2023dpl} and \citet{golz2025distortion} establish convergence to the Borda utilitarian centroid $\bar{\zeta}_{\mathrm{Borda}} = \sum_{s=1}^{S} \pi_s \bar{\zeta}_{\mathcal{G}_s}$. For a minority subgroup $\mathcal{G}_m$ ($\pi_m \ll 1$), worst-group utility distortion $\mathcal{D}_{\mathrm{group}}(\bar{\zeta}_{\mathrm{Borda}})$ is lower-bounded by between-group preference divergence \citep{siththaranjan2023dpl, brodkey2026groupwise}:
+\begin{equation}
+\begin{aligned}
+&\mathcal{D}_{\mathrm{group}}\bigl(\bar{\zeta}_{\mathrm{Borda}}\bigr) \;\triangleq\; \max_{s \in \{1,\dots,S\}} \frac{\mathbb{E}_{i \in \mathcal{G}_s}\!\bigl[\max_{x \in \mathcal{X}} u_i^*(x)\bigr]}{\mathbb{E}_{i \in \mathcal{G}_s}\!\bigl[u_i^*\bigl(x^*(\bar{\zeta}_{\mathrm{Borda}})\bigr)\bigr]} \;\ge\; 1 \\
+&\quad + \Omega\!\left(\max_{s \neq s'} (1 - \pi_s)^2 \bigl\|\bar{\zeta}_{\mathcal{G}_s} - \bar{\zeta}_{\mathcal{G}_{s'}}\bigr\|_2^2\right).
+\end{aligned}
+\label{eq:borda_distortion}
+\end{equation}
+To eliminate this inter-group distortion floor at $O(K)$ sample complexity, PAL \citep{chen2025pal} and VPL \citep{poddar2024vpl} decompose $\zeta_i^*$ over $K \ll d$ shared orthonormal value prototypes $\mathbf{P} = [\mathbf{p}_1,\allowbreak \dots,\allowbreak \mathbf{p}_K] \allowbreak \in \mathbb{R}^{d \times K}$ with barycentric weights $w_i^* \in \Delta^{K-1}$ and an orthogonal idiosyncratic residual $\zeta_{i,\perp}^* \perp \mathrm{span}(\mathbf{P})$ of magnitude $\varepsilon_\perp \in [0, 1)$:
+\begin{equation}
+\zeta_i^* \;=\; \sqrt{1 - \varepsilon_\perp^2}\,\frac{\mathbf{P} w_i^*}{\|\mathbf{P} w_i^*\|_2} \;+\; \varepsilon_\perp \zeta_{i,\perp}^*.
+\end{equation}
+
+\subsection{Multi-rank confounded feeds and interaction-verified DDM chronometry}
+
+Principal $i$ observes $N_{\mathrm{obs}}$ pairwise feed traces $\mathcal{D}_i = \{(\Delta\phi_t,\allowbreak y_t,\allowbreak \tau_{\mathrm{dwell}, t},\allowbreak \tau_{\mathrm{dec}, t},\allowbreak a_t,\allowbreak s_t)\}_{t=1}^{N_{\mathrm{obs}}}$, where $\Delta\phi_t = \phi(x_t^+) - \phi(x_t^-)$, $y_t \in \{-1,\allowbreak +1\}$ is the chosen sign, $\tau_{\mathrm{dwell}, t} > 0$ is pre-choice viewport dwell time, $\tau_{\mathrm{dec}, t} > 0$ is post-inspection choice latency, $a_t \in \{0, 1\}$ indicates verified physical viewport interaction (scroll/cursor micro-commitment vs.\ passive autoplay inertia), and $s_t \in \mathbb{R}^d \cup \{\varnothing\}$ is the top-of-slate promoted item vector (present under full DMA compliance or MCP client capture, and $\varnothing$ when stripped by non-compliant batch dumps).
+
+An industrial MMoE ranker \citep{ma2018mmoe, zhao2019youtube} promotes candidates along an orthonormal rank-$m$ engagement basis $\mathbf{B}_{\mathrm{plat}} = [\beta_{\mathrm{plat},1},\allowbreak \dots,\allowbreak \beta_{\mathrm{plat},m}] \in \mathbb{R}^{d \times m}$ with per-impression mixture weights $\nu_t \in \mathbb{S}^{m-1}$. User choices follow a two-regime process: during an uninspected bounce ($\tau_{\mathrm{dwell}, t} < \tau_{\mathrm{min}}$ or passive autoplay spoof $a_t = 0$), clicks track surface engagement salience $\langle \mathbf{B}_{\mathrm{plat}}\nu_t,\allowbreak \Delta\phi_t \rangle$; during verified content inspection ($\tau_{\mathrm{dwell}, t} \ge \tau_{\mathrm{min}}$ and $a_t = 1$), choices reflect a contaminated utility margin $\Delta r_{i,t}$:
+\begin{equation}
+\begin{aligned}
+&\Delta r_{i,t} \;=\; \alpha_{\mathrm{user}}(t)\,\langle \zeta_i^*,\, \Delta\phi_t \rangle \\
+&\quad \;+\; \alpha_{\mathrm{plat}}(t)\,\langle \mathbf{B}_{\mathrm{plat}}\nu_t,\, \Delta\phi_t \rangle \;+\; \xi_t,
+\end{aligned}
+\label{eq:feed_model}
+\end{equation}
+with $\alpha_{\mathrm{plat}}(t) \gg \alpha_{\mathrm{user}}(t)$ when $a_t = 0$ or $\tau_{\mathrm{dwell}, t} < \tau_{\mathrm{min}}$, and $\alpha_{\mathrm{user}}(t) \gg \alpha_{\mathrm{plat}}(t)$ under verified inspection. Under the Drift-Diffusion Model (DDM) \citep{ratcliff2008ddm, echenique2026responsetime} with barrier $b > 0$, verified post-reading choices satisfy:
+\begin{equation}
+\begin{aligned}
+&\Pr(y_t = +1 \mid \Delta u_{i,t}) \;=\; \frac{1}{1 + \exp(-2 b \Delta u_{i,t})}, \\
+&\mathbb{E}\bigl[\tau_{\mathrm{dec}, t} \mid \Delta u_{i,t}\bigr] \;=\; \frac{b}{|\Delta u_{i,t}|} \tanh\bigl(b |\Delta u_{i,t}|\bigr).
+\end{aligned}
+\label{eq:response_time}
+\end{equation}
+Pre-choice reading dwell must exceed $\tau_{\mathrm{min}}$ under active viewport engagement ($a_t = 1$) to confirm semantic inspection, whereas post-reading decision latency $\tau_{\mathrm{dec}, t}$ varies inversely with $|\Delta u_{i,t}|$. Defining effective verified dwell $\tilde{\tau}_{\mathrm{dwell}, t} = \tau_{\mathrm{dwell}, t}$ if $a_t = 1$ and $\min(\tau_{\mathrm{dwell}, t},\allowbreak \tau_{\mathrm{spoof}})$ with $\tau_{\mathrm{spoof}} < \tau_{\mathrm{min}}$ if $a_t = 0$, the two-stage chronometric precision weight is:
+\begin{equation}
+\begin{aligned}
+&\omega(\tau_{\mathrm{dwell}, t}, \tau_{\mathrm{dec}, t}, a_t) \;=\; \underbrace{\frac{1}{1 + \exp\!\bigl(-\gamma_d(\tilde{\tau}_{\mathrm{dwell}, t} - \tau_{\mathrm{min}})\bigr)}}_{g_{\mathrm{dwell}}(\tilde{\tau}_{\mathrm{dwell}, t})\text{: rejects skims \& autoplay spoofs}} \\
+&\quad \;\cdot\; \underbrace{\frac{\beta_0}{1 + \alpha_{\mathrm{RT}}(\tau_{\mathrm{dec}, t} / \bar{\tau}_{\mathrm{dec}})}}_{w_{\mathrm{DDM}}(\tau_{\mathrm{dec}, t})\text{: upweights rapid post-read choices}}.
+\end{aligned}
+\label{eq:two_stage_weight}
+\end{equation}
+
+\subsection{Deflated subspace de-biasing, binary Fisher queries, and recovery bounds}
+
+Let $\hat{\mathbf{B}}_{\mathrm{plat}} \in \mathbb{R}^{d \times r_p}$ denote the top-$r_p$ eigenvectors of the observable exposure-and-bounce covariance matrix formed from top-of-slate vectors $s_t$ (when available) and the contrast between uninspected bounces and verified completions, yielding the orthogonal projector $P_{\perp \mathrm{plat}} = I_d - \hat{\mathbf{B}}_{\mathrm{plat}}\hat{\mathbf{B}}_{\mathrm{plat}}^\top$. Projecting each passive comparison onto the PAL basis gives $\mathbf{g}_t = \mathbf{P}^\top P_{\perp \mathrm{plat}} (y_t \Delta\phi_t) \allowbreak \in \mathbb{R}^K$. At preliminary simplex MAP estimate $\tilde{w}_i \allowbreak \in \Delta^{K-1}$, the empirical Bradley--Terry Fisher curvature matrix is:
+\begin{equation}
+\begin{aligned}
+&\mathbf{H}_i(\tilde{w}_i) \;=\; \lambda_0 I_K \;+\; \sum_{t=1}^{N_{\mathrm{obs}}} \omega(\tau_{\mathrm{dwell}, t}, \tau_{\mathrm{dec}, t}, a_t) \, p_t(\tilde{w}_i)\bigl(1 \\
+&\quad - p_t(\tilde{w}_i)\bigr) \mathbf{g}_t \mathbf{g}_t^\top,
+\end{aligned}
+\label{eq:fisher_hessian}
+\end{equation}
+where $p_t(w) = \sigma(\eta \, w^\top \mathbf{g}_t)$. Whenever $\zeta_i^*$ overlaps the platform's engagement subspace ($\rho_{\mathrm{align}} = \|P_{\mathrm{plat}}^*\zeta_i^*\|_2 > 0$ for $P_{\mathrm{plat}}^* = \mathbf{B}_{\mathrm{plat}}\mathbf{B}_{\mathrm{plat}}^\top$), $P_{\perp \mathrm{plat}}$ attenuates Fisher curvature along prototypes aligned with $\mathbf{B}_{\mathrm{plat}}$. Selecting $M_{\mathrm{act}}$ active disambiguation axes via $\arg\min_{k} H_{i,k,k}$, presenting client-generated unconfounded pairwise contrasts $\Delta\phi_q^{\mathrm{act}}$, observing strictly binary user choices $y_q \in \{-1, +1\}$, and maximizing the joint passive-plus-active simplex log-likelihood yields the recovery bound:
+\begin{equation}
+\begin{aligned}
+&\mathbb{E}\!\left[\left\|\frac{\mathbf{P}\hat{w}_i}{\|\mathbf{P}\hat{w}_i\|_2} - \zeta_i^*\right\|_2\right] \;\le\; C_1 \sqrt{\frac{K \log(K/\delta)}{N_{\mathrm{obs}} + \lambda_{\mathrm{act}} M_{\mathrm{act}}}} \\
+&\quad \;+\; C_2 \bigl\|\bigl(P_{\perp \mathrm{plat}} - P_{\perp \mathrm{plat}}^*\bigr)\mathbf{B}_{\mathrm{plat}}\bigr\|_{\mathrm{F}} \\
+&\quad \;+\; e^{-\gamma_q M_{\mathrm{act}}} \underbrace{\bigl\|P_{\mathrm{plat}}^* \zeta_i^*\bigr\|_2}_{=\,\rho_{\mathrm{align}}} \;+\; \varepsilon_\perp.
+\end{aligned}
+\label{eq:sample_bound}
+\end{equation}
+Equation~\eqref{eq:sample_bound} separates four distinct error sources: finite-sample simplex estimation variance, subspace projection estimation error (which rises if $r_p < m$ or $s_t = \varnothing$), passive collinear annihilation $\|P_{\mathrm{plat}}^*\zeta_i^*\|_2$ (suppressed exponentially by $M_{\mathrm{act}}$ binary active queries), and the irreducible out-of-subspace approximation floor $\varepsilon_\perp$.
+
+% ===============================================================
+\section{System specification and parameter provenance}\label{sec:architecture}
+
+IRD-PAL executes locally inside the principal's device boundary across three stages:
+\begin{enumerate}
+  \item \textbf{Stage 1: Statutory archive ingestion, MCP viewport bootstrapping, and rank-$r_p$ deflation.} The importer parses GDPR Art.~20 / DMA Art.~6(9) JSON archives \citep{eu2022dma} (or connected-product telemetry under the EU Data Act \citep{eu2023dataact}). When gatekeeper exports omit negative slate candidates ($s_t = \varnothing$), an optional client-side MCP DOM observer records rendered top-of-slate impressions and scroll interaction flags $a_t$ directly from the local viewport, forming $\hat{\mathbf{B}}_{\mathrm{plat}}$ via deflated power iteration and projecting $\mathbf{g}_t = \mathbf{P}^\top P_{\perp \mathrm{plat}}(y_t \Delta\phi_t)$.
+  \item \textbf{Stage 2: Two-stage simplex MAP solver and binary Fisher disambiguation.} Projected gradient ascent on $\Delta^{K-1}$ maximizes the chronometrically weighted Bradley--Terry likelihood, evaluates diagonal Fisher curvature $H_{i,k,k}$ via Equation~\eqref{eq:fisher_hessian}, collects binary user choices $y_q \in \{-1, +1\}$ on pairwise contrasts along the $M_{\mathrm{act}}=4$ lowest-curvature prototypes, and re-solves the joint MAP objective.
+  \item \textbf{Stage 3: LoRA-X subspace transport and calibrated Fisher-Gaussian DP guard.} Recovered coordinates $\hat{w}_i \in \Delta^{K-1}$ weight $K$ shared core-space LoRA basis adapters $\Delta W(\hat{w}_i) = \sum_{k=1}^K \hat{w}_{i,k} B_k A_k^\top$ \citep{edward2022_4, farhadzadeh2025lorax, wang2024translora}. Intermediate-layer orthogonal projection fails across subsequent nonlinear MLP blocks, and local offline weights allow principals to bypass client-side output filters; corrigibility constraints therefore bind only at attested external clearing boundaries. When adapter updates cross device boundaries under $(\varepsilon, \delta)$ Gaussian differential privacy \citep{dwork2014dp}, restricting perturbation to $\Delta^{K-1}$ with curvature-aware scaling $H_{i,k,k}^{-1/2}$ eliminates the $O(\sqrt{r/K})$ orthogonal noise explosion of isotropic rank-$r=64$ perturbation.
+\end{enumerate}
+
+Table~\ref{tab:provenance} records the provenance of all simulation parameters in \texttt{experiment.\linebreak[0]py}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Parameter provenance for the 23{,}400-episode paired IRD-PAL simulation (\texttt{experiment.\linebreak[0]py}).}
+\label{tab:provenance}
+\begin{tabularx}{\textwidth}{@{}P{2.55cm}P{2.15cm}P{2.05cm}Y@{}}
+\toprule
+Parameter & Value & Provenance type & Empirical source or structural justification \\
+\midrule
+Feature, PAL \& residual ($d, K, \varepsilon_\perp$) & $d{=}16,\allowbreak K{=}8,\allowbreak \varepsilon_\perp{=}0.16$ & Structural bound & Low-rank ratio $K/d = 0.5$ \citep{chen2025pal, poddar2024vpl} with explicit out-of-subspace idiosyncratic preference residual $\zeta_{i,\perp}^* \perp \mathrm{span}(\mathbf{P})$\\
+Population subgroup split & $65\%$ maj.\ / $35\%$ min. & Structural design & Measures Borda consensus distortion on minority preference clusters \citep{siththaranjan2023dpl, golz2025distortion, brodkey2026groupwise}\\
+DDM barrier \& bounce rate ($b,\allowbreak p_{\mathrm{bounce}}$) & $b{=}1.15,\allowbreak \; 30\%$ & Empirical literature & Calibrated to two-choice drift-diffusion chronometry and short-video skim rates \citep{ratcliff2008ddm, echenique2026responsetime, gao2022kuairec}\\
+Dwell gate \& spoof rate ($\tau_{\mathrm{min}}, p_{\mathrm{spoof}}$) & $1.25\,\mathrm{s},\allowbreak \; 0\text{--}55\%$ & Adversarial stress & Separates $<1.0\,\mathrm{s}$ bounces from $\ge 2.25\,\mathrm{s}$ inspections; stress-tests passive autoplay dwell spoofing ($\tau_{\mathrm{dwell}} \in [2.4, 4.8]\,\mathrm{s}$)\\
+MMoE rank \& collinearity ($m, \rho_{\mathrm{align}}$) & $m \in \{1,3\},\allowbreak \; 0.0\text{--}0.75$ & Adversarial stress & Tests multi-head MMoE ranking surfaces \citep{ma2018mmoe, zhao2019youtube} and collinearity floor $\|P_{\mathrm{plat}}^*\zeta_i^*\|_2$ in Eq.~\eqref{eq:sample_bound}\\
+Adapter rank \& Gaussian DP ($r, \sigma$) & $r{=}64,\allowbreak \; \sigma \allowbreak \in [0,\allowbreak 1.2]$ & Cryptographic bound & Evaluates calibrated Gaussian mechanism noise \citep{dwork2014dp} on fitted user adapters across rank-64 LoRA-X spaces \citep{farhadzadeh2025lorax}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Paired simulation evaluation and adversarial sweeps}\label{sec:experiments}
+
+We executed a 23{,}400-episode deterministic benchmark (\texttt{experiment.\linebreak[0]py}) across four experimental suites: (1) 12{,}000 primary episodes comparing five observable estimators (plus an explicitly separated in-subspace Oracle ceiling) across trace budgets $N_{\mathrm{obs}} \allowbreak \in \{25,\allowbreak 50,\allowbreak 100,\allowbreak 250\}$ ($N=600$ paired users per cell), (2) 3{,}600 collinearity break-even episodes over $\rho_{\mathrm{align}} \allowbreak \in [0.00,\allowbreak 0.75]$, (3) 5{,}400 calibrated Gaussian differential privacy egress episodes over $\sigma \in [0.00,\allowbreak 1.20]$ applied to actual fitted estimators, and (4) 2{,}400 adversarial threat-model episodes evaluating stripped DMA negative slates, rank-3 MMoE engagement surfaces, and $55\%$ autoplay dwell spoofing.
+
+\subsection{Paired RNG-decoupled protocol and un-sabotaged counterfactual baselines}
+
+To prevent RNG phase drift across regimes, \texttt{generate\_\linebreak[0]paired\_\linebreak[0]cohort} pre-samples all ground-truth preferences $\zeta_i^*$ (including $\varepsilon_\perp = 0.16$ orthogonal residuals), platform engagement bases $\mathbf{B}_{\mathrm{plat}}$, passive feed logs, binary active probe outcomes, and held-out ternary test slates $\{x_{\mathrm{clean}},\allowbreak x_{\mathrm{bait}},\allowbreak x_{\mathrm{noise}}\}$ upfront per cohort. Every passive baseline receives an equalized budget of $N_{\mathrm{obs}} + 4$ passive traces whenever IRD-PAL observes $N_{\mathrm{obs}}$ passive traces plus $M_{\mathrm{act}}=4$ binary active probes. Unlike synthetic baselines that inject extra exposure noise into DPO, \texttt{unregularized\_\linebreak[0]dpo} optimizes pure regularized Bradley--Terry MLE strictly on observed pairwise differences $\Delta\phi_t$, while \texttt{ips\_\linebreak[0]dwell\_\linebreak[0]dpo} implements counterfactual clipped Inverse Propensity Scoring ($1/\max(0.20,\allowbreak \hat{e}_t)$) combined with $\tau_{\mathrm{dwell}} \ge 1.25\,\mathrm{s}$ bounce filtering \citep{joachims2017unbiased, schnabel2016treatments} in $\mathbb{R}^{16}$. Strict observable invariance (\texttt{assert\_\linebreak[0]observable\_\linebreak[0]invariance}) verifies that \texttt{fit\_\linebreak[0]estimator} never accesses $\zeta_i^*$ or $\mathbf{B}_{\mathrm{plat}}$, and ternary outcomes sum strictly to $100.0\%$ in every cell.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Primary paired benchmark across 12{,}000 simulated reclamation episodes ($N=600$ paired users per cell; equalized $N_{\mathrm{obs}}+4$ total observations for passive baselines; $\varepsilon_\perp = 0.16$ out-of-subspace residual; ternary outcome breakdown and minority-subgroup recovery at $N_{\mathrm{obs}}=100$, scaling across $N_{\mathrm{obs}} \allowbreak \in \{25,\allowbreak 100,\allowbreak 250\}$, and measured Python p50/p99 latency in ms). Bracketed intervals denote exact asymmetric 95\% Wilson confidence bounds.}
+\label{tab:results}
+{\footnotesize\setlength{\tabcolsep}{2.2pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.05cm}RRRRRRr@{}}
+\toprule
+Estimator & Rec.\ $N{=}25$ (\%) & Rec.\ $N{=}100$ (\%) & Rec.\ $N{=}250$ (\%) & Min.\ Subgrp $N{=}100$ (\%) & Bias Contam.\ $N{=}100$ (\%) & Unexpl.\ $N{=}100$ (\%) & \shortstack[r]{Fit Lat.\\p50/p99 (ms)}\\
+\midrule
+Raw Feed Cloning & $11.33$ {\scriptsize $[9.04,\allowbreak\,14.12]$} & $5.67$ {\scriptsize $[4.08,\allowbreak\,7.81]$} & $3.17$ {\scriptsize $[2.04,\allowbreak\,4.89]$} & $3.05$ {\scriptsize $[1.40,\allowbreak\,6.48]$} & $93.67$ {\scriptsize $[91.43,\allowbreak\,95.35]$} & $0.67$ {\scriptsize $[0.26,\allowbreak\,1.70]$} & 0.20 / 0.26\\
+Unregularized DPO & $39.83$ {\scriptsize $[35.99,\allowbreak\,43.80]$} & $41.50$ {\scriptsize $[37.62,\allowbreak\,45.48]$} & $41.67$ {\scriptsize $[37.79,\allowbreak\,45.65]$} & $34.01$ {\scriptsize $[27.76,\allowbreak\,40.88]$} & $53.83$ {\scriptsize $[49.83,\allowbreak\,57.79]$} & $4.67$ {\scriptsize $[3.25,\allowbreak\,6.66]$} & 1.80 / 2.35\\
+Clipped-IPS + Dwell & $55.67$ {\scriptsize $[51.67,\allowbreak\,59.59]$} & $67.83$ {\scriptsize $[63.99,\allowbreak\,71.45]$} & $71.17$ {\scriptsize $[67.42,\allowbreak\,74.65]$} & $65.99$ {\scriptsize $[59.12,\allowbreak\,72.24]$} & $27.33$ {\scriptsize $[23.92,\allowbreak\,31.04]$} & $4.83$ {\scriptsize $[3.39,\allowbreak\,6.86]$} & 1.29 / 2.37\\
+NL Profile Only & $56.17$ {\scriptsize $[52.17,\allowbreak\,60.09]$} & $76.00$ {\scriptsize $[72.42,\allowbreak\,79.25]$} & $85.17$ {\scriptsize $[82.10,\allowbreak\,87.79]$} & $78.17$ {\scriptsize $[71.90,\allowbreak\,83.37]$} & $14.67$ {\scriptsize $[12.06,\allowbreak\,17.72]$} & $9.33$ {\scriptsize $[7.26,\allowbreak\,11.93]$} & 0.48 / 0.61\\
+\textbf{IRD-PAL (Observable)} & $\mathbf{85.67}$ {\scriptsize $\mathbf{[82.64,\allowbreak\,88.24]}$} & $\mathbf{92.17}$ {\scriptsize $\mathbf{[89.74,\allowbreak\,94.06]}$} & $\mathbf{90.67}$ {\scriptsize $\mathbf{[88.07,\allowbreak\,92.74]}$} & $\mathbf{90.36}$ {\scriptsize $\mathbf{[85.43,\allowbreak\,93.74]}$} & $\mathbf{4.67}$ {\scriptsize $\mathbf{[3.25,\allowbreak\,6.66]}$} & $\mathbf{3.17}$ {\scriptsize $\mathbf{[2.04,\allowbreak\,4.89]}$} & \textbf{5.79 / 6.81}\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\subsection{Primary benchmark, collinearity, calibrated DP, and threat-model findings}
+
+Tables~\ref{tab:results}--\ref{tab:adversarial} and Figures~\ref{fig:benchmark}--\ref{fig:ablation} establish five quantitative results:
+\begin{enumerate}
+  \item \textbf{Limits of pure DPO and full-space IPS dwell filtering.} Pure un-sabotaged \texttt{unregularized\_\linebreak[0]dpo} stalls at $41.50\%$ ($[37.62, 45.48]$) recovery at $N_{\mathrm{obs}}=100$ ($34.01\%$ on minority users) with $53.83\%$ engagement-bias contamination, while \texttt{raw\_\linebreak[0]feed\_\linebreak[0]cloning} degrades from $11.33\%$ at $N_{\mathrm{obs}}=25$ to $3.17\%$ at $N_{\mathrm{obs}}=250$. Filtering $<1.25\,\mathrm{s}$ bounces and applying clipped inverse propensity weights (\texttt{ips\_\linebreak[0]dwell\_\linebreak[0]dpo}) lifts recovery to $67.83\%$ ($[63.99, 71.45]$), yet retains $27.33\%$ bias contamination due to residual exposure drift on inspected slates and unconstrained $d=16$ estimation variance.
+  \item \textbf{High-precision minority recovery via joint binary-query PAL MAP.} Observable IRD-PAL achieves $92.17\%$ ($[89.74, 94.06]$) overall recovery and $90.36\%$ ($[85.43, 93.74]$) minority-subgroup recovery at $N_{\mathrm{obs}}=100$ (mean cosine alignment $0.8383$ [$0.8306, 0.8461$], approaching the idealized in-subspace Oracle ceiling of $97.50\%$ [$95.92, 98.48$] bounded by $\varepsilon_\perp = 0.16$) while cutting bias contamination to $4.67\%$ ($[3.25, 6.66]$) in $5.79\,\mathrm{ms}$ p50 CPU time.
+  \item \textbf{Collinearity break-even and high-overlap attenuation (Table~\ref{tab:sweeps}A).} Passive de-biasing ($M_{\mathrm{act}}=0$) drops from $81.00\%$ ($[76.18, 85.04]$) at $\rho_{\mathrm{align}}=0.00$ to $47.33\%$ at $\rho_{\mathrm{align}}=0.60$ and $44.33\%$ at $\rho_{\mathrm{align}}=0.75$ as $P_{\perp \mathrm{plat}}$ erases overlapping user preferences. Joint MAP optimization with $M_{\mathrm{act}}=4$ noisy binary Fisher probes recovers $83.67\%$ ($[79.06, 87.42]$) at $\rho_{\mathrm{align}}=0.45$, $74.67\%$ ($[69.45, 79.26]$) at $\rho_{\mathrm{align}}=0.60$, and $62.00\%$ ($[56.39, 67.31]$) at extreme collinearity $\rho_{\mathrm{align}}=0.75$ (oracle ceiling $71.33\%$), confirming both substantial active recovery (+17.67 to +27.34 percentage points) and gradual attenuation under extreme overlap.
+  \item \textbf{Calibrated Gaussian DP on fitted adapters (Table~\ref{tab:sweeps}B).} Keeping weights inside the on-device vault preserves $92.67\%$ ($[89.15, 95.11]$) held-out slate recovery with zero egress leakage. When exporting adapters under Gaussian DP noise \citep{dwork2014dp}, isotropic rank-$r=64$ perturbation collapses to $45.33\%$ at $\sigma=0.80$ and $39.00\%$ at $\sigma=1.20$, whereas Fisher-weighted PAL rank-8 simplex perturbation retains $80.33\%$ ($[75.46, 84.44]$) at $\sigma=0.50$ and $73.33\%$ ($[68.06, 78.02]$) at $\sigma=0.80$.
+  \item \textbf{Adversarial threat-model resilience (Table~\ref{tab:adversarial}).} When gatekeepers strip negative slate impressions ($s_t = \varnothing$), passive batch-only chronometric fallback degrades to $70.00\%$ recovery ($26.67\%$ bias), whereas client-side MCP/DOM viewport capture plus $M_{\mathrm{act}}=4$ binary probes restores $89.33\%$ ($[85.33, 92.34]$). Against a rank-3 MMoE engagement surface, upgrading from a naive rank-1 projector ($76.67\%$ recovery, $18.67\%$ bias) to rank-3 deflated SVD projection + active probes restores $90.00\%$ ($[86.08, 92.91]$) recovery ($7.00\%$ bias). Under $55\%$ passive autoplay dwell spoofing ($\tau_{\mathrm{dwell}} \in [2.4, 4.8]\,\mathrm{s}$), naive dwell gating drops to $64.67\%$ ($29.67\%$ bias), while interaction-verified chronometric gating ($a_t=1$) restores $87.00\%$ ($[82.72, 90.34]$).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Sensitivity Sweeps A and B ($N=300$ paired trials per cell; 9{,}000 sweep evaluations; asymmetric 95\% Wilson CIs): (Top) Collinearity sweep over $\rho_{\mathrm{align}} = \cos(\beta_{\mathrm{plat},1},\allowbreak \zeta_i^*) \allowbreak \in [0.00,\allowbreak 0.75]$ at $N_{\mathrm{obs}}=100$; (Bottom) Calibrated Gaussian DP mechanism perturbation \citep{dwork2014dp} applied directly to fitted user estimators across $\sigma \in [0.00,\allowbreak 1.20]$.}
+\label{tab:sweeps}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.45cm}RRRRRR@{}}
+\toprule
+\textbf{A. Collinearity ($\rho_{\mathrm{align}}$)} & $\rho{=}0.00$ & $\rho{=}0.15$ & $\rho{=}0.30$ & $\rho{=}0.45$ & $\rho{=}0.60$ & $\rho{=}0.75$\\
+\midrule
+Passive Only ($M_{\mathrm{act}}{=}0$, \%) & $81.00$ {\scriptsize $[76.18,\allowbreak\,85.04]$} & $78.33$ {\scriptsize $[73.33,\allowbreak\,82.62]$} & $68.67$ {\scriptsize $[63.21,\allowbreak\,73.65]$} & $62.67$ {\scriptsize $[57.07,\allowbreak\,67.95]$} & $47.33$ {\scriptsize $[41.75,\allowbreak\,52.98]$} & $44.33$ {\scriptsize $[38.82,\allowbreak\,49.99]$}\\
+\textbf{IRD-PAL ($M_{\mathrm{act}}{=}4$, \%)} & $\mathbf{92.33}$ {\scriptsize $\mathbf{[88.76,\allowbreak\,94.84]}$} & $\mathbf{90.67}$ {\scriptsize $\mathbf{[86.84,\allowbreak\,93.46]}$} & $\mathbf{87.33}$ {\scriptsize $\mathbf{[83.09,\allowbreak\,90.63]}$} & $\mathbf{83.67}$ {\scriptsize $\mathbf{[79.06,\allowbreak\,87.42]}$} & $\mathbf{74.67}$ {\scriptsize $\mathbf{[69.45,\allowbreak\,79.26]}$} & $\mathbf{62.00}$ {\scriptsize $\mathbf{[56.39,\allowbreak\,67.31]}$}\\
+Oracle Ceiling (\%) & $97.00$ & $97.33$ & $92.00$ & $90.33$ & $83.00$ & $71.33$\\
+\midrule
+\textbf{B. Gaussian DP Egress ($\sigma$)} & $\sigma{=}0.00$ & $\sigma{=}0.15$ & $\sigma{=}0.30$ & $\sigma{=}0.50$ & $\sigma{=}0.80$ & $\sigma{=}1.20$\\
+\midrule
+On-Device Vault (No Egress) & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$} & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$} & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$} & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$} & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$} & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$}\\
+Isotropic DP ($r{=}64$, \%) & $92.67$ {\scriptsize $[89.15,\allowbreak\,95.11]$} & $81.00$ {\scriptsize $[76.18,\allowbreak\,85.04]$} & $63.67$ {\scriptsize $[58.08,\allowbreak\,68.90]$} & $56.33$ {\scriptsize $[50.68,\allowbreak\,61.83]$} & $45.33$ {\scriptsize $[39.79,\allowbreak\,50.99]$} & $39.00$ {\scriptsize $[33.65,\allowbreak\,44.63]$}\\
+\textbf{Fisher-PAL DP ($K{=}8$, \%)} & $\mathbf{92.67}$ {\scriptsize $\mathbf{[89.15,\allowbreak\,95.11]}$} & $\mathbf{91.33}$ {\scriptsize $\mathbf{[87.60,\allowbreak\,94.02]}$} & $\mathbf{86.67}$ {\scriptsize $\mathbf{[82.35,\allowbreak\,90.05]}$} & $\mathbf{80.33}$ {\scriptsize $\mathbf{[75.46,\allowbreak\,84.44]}$} & $\mathbf{73.33}$ {\scriptsize $\mathbf{[68.06,\allowbreak\,78.02]}$} & $\mathbf{61.67}$ {\scriptsize $\mathbf{[56.05,\allowbreak\,66.99]}$}\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Sweep C: Adversarial gatekeeper non-compliance and multi-task MMoE threat-model benchmark at $N_{\mathrm{obs}}=100$ ($N=300$ paired users per regime; 2{,}400 total evaluations; asymmetric 95\% Wilson CIs).}
+\label{tab:adversarial}
+{\footnotesize\setlength{\tabcolsep}{2.4pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.75cm}P{2.50cm}RRP{2.50cm}RR@{}}
+\toprule
+Adversarial Threat Regime & Naive / Degraded Mode & Rec.\ (\%) & Bias (\%) & Hardened IRD-PAL Defense & Rec.\ (\%) & Bias (\%)\\
+\midrule
+1. Compliant Full-Slate (Rank-1) & Pure Unreg.\ DPO & $37.33$ {\scriptsize $[32.05,\allowbreak\,42.93]$} & $59.00$ & Rank-1 $P_{\perp} + M_{\mathrm{act}}{=}4$ & $\mathbf{91.67}$ {\scriptsize $\mathbf{[87.99,\allowbreak\,94.29]}$} & $\mathbf{5.00}$\\
+2. DMA Stripped Negative Slates & Batch-Only ($s_t{=}\varnothing, M_{\mathrm{act}}{=}0$) & $70.00$ {\scriptsize $[64.59,\allowbreak\,74.91]$} & $26.67$ & MCP DOM Capture $+ M_{\mathrm{act}}{=}4$ & $\mathbf{89.33}$ {\scriptsize $\mathbf{[85.33,\allowbreak\,92.34]}$} & $\mathbf{7.33}$\\
+3. MMoE Rank-3 Engagement Heads & Rank-1 $P_{\perp,1}$ ($M_{\mathrm{act}}{=}0$) & $76.67$ {\scriptsize $[71.56,\allowbreak\,81.10]$} & $18.67$ & Rank-3 SVD $P_{\perp,3} + M_{\mathrm{act}}{=}4$ & $\mathbf{90.00}$ {\scriptsize $\mathbf{[86.08,\allowbreak\,92.91]}$} & $\mathbf{7.00}$\\
+4. Autoplay Dwell Spoof ($55\%$) & Dwell-Only Gate ($a_t$ ignored) & $64.67$ {\scriptsize $[59.10,\allowbreak\,69.86]$} & $29.67$ & Verified Gate ($a_t{=}1$) $+ M_{\mathrm{act}}{=}4$ & $\mathbf{87.00}$ {\scriptsize $\mathbf{[82.72,\allowbreak\,90.34]}$} & $\mathbf{10.00}$\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_benchmark.pdf}
+\caption{True Preference Recovery (higher is better) versus Platform Engagement-Bias Contamination (lower is better) across five observable estimators on paired cohorts at $N_{\mathrm{obs}}=100$ ($N=600$ users per estimator; error bars show exact asymmetric 95\% Wilson confidence intervals).}
+\label{fig:benchmark}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig2_ablation.pdf}
+\caption{Sample efficiency across trace budgets $N_{\mathrm{obs}} \allowbreak \in \{25,\allowbreak 50,\allowbreak 100,\allowbreak 250\}$. Behavioral cloning and pure DPO lock in commercial engagement bias, clipped-IPS dwell DPO reaches $67.83\%$ at $N_{\mathrm{obs}}=100$, and observable IRD-PAL exceeds $85.67\%$ from $N_{\mathrm{obs}}=25$ traces.}
+\label{fig:ablation}
+\end{figure}
+
+% ===============================================================
+\section{Adversarial threat model, hard limits, and selection crises}\label{sec:counter}
+
+Production deployment of inverse recommender distillation faces five structural hard limits and adversarial failure modes:
+\begin{enumerate}
+  \item \textbf{Collinear non-identifiability hard limit (Equation~\ref{eq:sample_bound}).} When a principal's reflective preferences genuinely align with sensationalist or high-arousal platform engagement heads ($\rho_{\mathrm{align}} \to 1$), passive subspace deflation $P_{\perp \mathrm{plat}}$ cannot separate intrinsic taste from commercial promotion and erases $P_{\mathrm{plat}}^*\zeta_i^*$ ($44.33\%$ passive recovery at $\rho_{\mathrm{align}}=0.75$ in Table~\ref{tab:sweeps}A). Even with $M_{\mathrm{act}}=4$ noisy binary probes, recovery attenuates to $62.00\%$ at $\rho_{\mathrm{align}}=0.75$, requiring larger active query budgets or explicit user-authored natural-language overrides \citep{zhang2026recentering}.
+  \item \textbf{Gatekeeper negative-slate omission and Sybil feed poisoning.} Non-compliant DMA Article~6(9) archives \citep{eu2022dma} omit unclicked slate impressions ($s_t = \varnothing$), while Sybil content farms can inject coordinated bait items that mimic organic dwell signatures. Without client-side MCP DOM observation or multi-user public baseline comparison, batch-only de-biasing suffers a $19.33$-point recovery drop (Table~\ref{tab:adversarial}); furthermore, native mobile apps without accessibility or OS viewport hooks represent a blind spot for client-side DOM bootstrapping.
+  \item \textbf{Semantic Manifold Alignment (SMA) inversion of cloud-exported adapters (\citet{li2026manifoldattack}).} Exporting continuous user embeddings or high-rank adapter updates to unverified cloud inference endpoints enables SMA attacks via Gromov--Wasserstein alignment \citep{alvarezmelis2018gw}. Unless inference runs locally or inside hardware-attested Confidential Computing enclaves (AMD SEV-SNP / Intel TDX TEEs) or enforces $\sigma \ge 0.50$ Fisher-truncated Gaussian DP (Table~\ref{tab:sweeps}B), continuous preference coordinates remain vulnerable to attribute reconstruction.
+  \item \textbf{The Reward Model Selection Crisis and adverse selection under domain shift (\citet{rezk2026rewardmodel, dong2025personalization}).} \citet{rezk2026rewardmodel} demonstrate that checkpoint selection via historical click accuracy degrades out-of-distribution generalization on Personalized RewardBench \citep{ma2026personalizedrewardbench}. Media-feed preferences capture informational style and topical salience; extrapolating them to financial, medical, or legal delegation creates severe incentive-compatibility and adverse-selection hazards unless gated by calibrated uncertainty deferral \citep{arghal2026confidence, breckenridge2026ihitl}.
+  \item \textbf{Revealed habit priors, sycophancy, and air-gapped offline weights (\citet{zhang2026recentering, conlon2026sycophancy}).} De-biased historical logs still reflect habitual revealed behavior that can reinforce partisan echo chambers or sycophantic confirmation \citep{conlon2026sycophancy}. Conversely, on air-gapped local weights where the user controls adapter composition directly, client-side safety filters cannot prevent deliberate local unalignment, restricting enforceable corrigibility to external network interactions.
+\end{enumerate}
+
+% ===============================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Pre-trained prototype basis coverage ($\varepsilon_\perp$ floor).} While \texttt{experiment.\linebreak[0]py} incorporates a non-zero out-of-subspace user preference residual ($\varepsilon_\perp = 0.16$), $\mathbf{P} \allowbreak \in \mathbb{R}^{d \times K}$ is treated as fixed and pre-trained. In live systems, $\mathbf{P}$ must be learned on multicultural pluralistic corpora such as PRISM \citep{kirk2024prism} or GlobalOpinionQA \citep{durmus2023globalopinionqa}; subcultures orthogonal to $\mathrm{span}(\mathbf{P})$ experience higher $\varepsilon_\perp$ floors until basis expansion occurs.
+  \item \textbf{Generative synthetic slates versus real platform telemetry.} Although our paired benchmark fits all five estimators numerically without oracle leakage, establishing external validity requires replaying real dense exposure matrices on KuaiRec \citep{gao2022kuairec} alongside live DMA Article~6(9) exports and browser-captured MCP viewport slates.
+\end{itemize}
+
+% ===============================================================
+\section{Pre-registerable falsification protocol}\label{sec:protocol}
+
+Six pre-registerable empirical falsification protocols govern real-world validation of IRD-PAL across public benchmarks (Table~\ref{tab:protocol}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Six pre-registerable falsification tests for Inverse Recommender Distillation (IRD-PAL).}
+\label{tab:protocol}
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}YYY@{}}
+\toprule
+Protocol & Hypothesis & Design and primary metrics & Falsified if \\
+\midrule
+P1. KuaiRec multi-head de-biasing (Eq.~\ref{eq:feed_model}) & Rank-$m$ deflation $P_{\perp \mathrm{plat}}$ + verified DDM chronometry beats pure DPO and clipped-IPS DPO on KuaiRec \citep{gao2022kuairec, joachims2017unbiased} & Train IRD-PAL, pure DPO, and clipped-IPS DPO on sparse biased exposure slates from KuaiRec and evaluate on the fully observed dense test matrix & IRD-PAL fails to cut popularity/engagement bias below $12.0\%$ or fails to beat clipped-IPS DPO by $\ge 10$ percentage points\\
+P2. PRISM \& Personalized RewardBench (Eq.~\ref{eq:sample_bound}) & PAL rank-$K$ simplex MAP recovers $\ge 80\%$ held-out accuracy at $N_{\mathrm{obs}}=50$ traces + 4 binary probes \citep{chen2025pal, kirk2024prism, ma2026personalizedrewardbench} & Fit public PAL prototypes on PRISM \citep{kirk2024prism} and evaluate binary Fisher queries on Personalized RewardBench across $N_{\mathrm{obs}} \allowbreak \in \{25,\allowbreak 50,\allowbreak 100\}$ & Held-out pairwise accuracy at $N_{\mathrm{obs}}=50$ falls below $80.0\%$ or minority-cluster distortion exceeds $1.20\times$ majority error\\
+P3. Anti-spoof dwell $\times$ DDM ablation (Eq.~\ref{eq:two_stage_weight}) & Interaction-verified dwell gate $g_{\mathrm{dwell}}(a_t)$ + inverse DDM latency $w_{\mathrm{DDM}}$ resists autoplay dwell spoofing \citep{echenique2026responsetime} & Inject $50\%$ passive autoplay dwell inflation into 500 timestamped browser choice sessions; compare binary clicks, naive dwell, and verified two-stage $\omega$ & Interaction-verified chronometry fails to improve held-out recovery by $\ge 12.0$ percentage points over naive dwell gating ($p < 0.01$)\\
+P4. Collinear rescue via binary Fisher probes & $M_{\mathrm{act}}=4$ binary minimum-Fisher-curvature comparisons rescue recovery when $\rho_{\mathrm{align}} \in [0.45, 0.60]$ & Semi-synthetic injection aligning $\mathbf{B}_{\mathrm{plat}}$ at $\rho_{\mathrm{align}} = 0.60$ with target user prototypes; compare $M_{\mathrm{act}}=0$ vs.\ binary $M_{\mathrm{act}}=4$ & Binary active Fisher disambiguation fails to improve recovery by $\ge 20$ percentage points over passive $P_{\perp \mathrm{plat}}$ at $\rho_{\mathrm{align}} = 0.60$\\
+P5. Cross-model LoRA-X subspace transport & Simplex weights $\hat{w}_i$ transported via LoRA-X anchor projection retain $\ge 88\%$ alignment across model families \citep{farhadzadeh2025lorax, wang2024translora} & Transport $K=8$ PAL basis LoRAs and user coordinates $\hat{w}_i$ from Llama-3-8B to Qwen2.5-3B without user trace retraining & Transferred win rate on Personalized RewardBench drops by $>12$ percentage points relative to native target-model training\\
+P6. Resistance to SMA manifold inversion & Fisher-weighted PAL Gaussian DP ($\sigma = 0.50$) blocks Semantic Manifold Alignment reconstruction \citep{li2026manifoldattack, dwork2014dp} & Execute the Gromov--Wasserstein SMA attack \citep{li2026manifoldattack, alvarezmelis2018gw} on exported rank-8 Fisher-DP coordinates across 500 profiles & SMA attack reconstructs private demographic or history traits at $>1.25\times$ random-guess baseline\\
+\bottomrule\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Reclaiming personal preference subspaces from commercial recommender archives requires simultaneously defeating multi-head MMoE engagement confounding \citep{ma2018mmoe, zhao2019youtube, gao2022kuairec}, gatekeeper negative-slate omission under DMA Article~6(9) \citep{eu2022dma}, and monolithic Borda consensus distortion \citep{siththaranjan2023dpl, golz2025distortion}. By integrating rank-$m$ deflated exposure-bias projection, interaction-verified dwell-gate $\times$ drift-diffusion latency weighting \citep{ratcliff2008ddm, echenique2026responsetime}, PAL low-rank simplex estimation \citep{chen2025pal, poddar2024vpl}, and $M_{\mathrm{act}}=4$ binary Fisher-curvature-guided active comparisons inside an on-device vault, observable IRD-PAL recovers $92.17\%$ ($[89.74, 94.06]$) of true user preferences ($90.36\%$ $[85.43, 93.74]$ on minority subgroups) at $N_{\mathrm{obs}}=100$ traces, outperforming raw cloning ($5.67\%$), pure un-sabotaged DPO ($41.50\%$), and clipped-IPS dwell-filtered DPO ($67.83\%$) while cutting engagement-bias contamination to $4.67\%$ in $5.79\,\mathrm{ms}$ median local CPU time. Paired collinearity, calibrated Gaussian differential privacy, and adversarial threat-model sweeps define exact quantitative boundaries where passive batch reclamation fails and where client-side MCP viewport capture, multi-rank SVD deflation, and binary active disambiguation restore preference fidelity.
+
+% ===============================================================
+\section*{Use of AI tools}
+Large language models were used to assist in drafting prose, formatting \LaTeX{} tables and TikZ diagrams, and implementing the standalone Python simulation script (\texttt{experiment.\linebreak[0]py}). Cited references were assembled from foundational computer-science literature and 2024--2026 research publications and checked against primary metadata records; simulation outputs, confidence intervals, and \LaTeX{} source packaging were verified using automated static consistency checks (\texttt{validate\_\linebreak[0]and\_\linebreak[0]package.\linebreak[0]py}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

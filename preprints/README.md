@@ -14,7 +14,9 @@ Every package passes `100/100` static arXiv moderation, statistical-interval (ex
 - **`CIN-Decentralized-Criticality` (`cin_decentralized_criticality`):** Jagged substrate survival, biological/scientific coordination isomorphisms, and Kinouchi-Copelli / Levina excitable-network criticality under expiring capability leases (`python preprints/cin_decentralized_criticality/experiment.py`, JSON outputs, vector PDF figures, and `cin_decentralized_criticality.pdf` — Zenodo DOI [`10.5281/zenodo.24718495`](https://doi.org/10.5281/zenodo.24718495)).
 - **`Oversight-Horizon-Tripwires` (`oversight_horizon_tripwires`):** Multi-clock oversight-gap tripwires, endogenous verifier skill-atrophy dynamics, five-layer custody, and 2026-2035 threshold-crossing windows (`main.tex`, `main.bbl`, `references.bib`, `python preprints/oversight_horizon_tripwires/experiment.py`, JSON outputs, vector PDF figures, and `oversight_horizon_tripwires.pdf` — Zenodo DOI [`10.5281/zenodo.24735162`](https://doi.org/10.5281/zenodo.24735162)).
 - **`M03` (`m03_uncertainty_inversion_gate`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m03_uncertainty_inversion_gate/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m03_uncertainty_inversion_gate.pdf`).
+- **`M05` (`m05_digital_footprint_reclamation`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m05_digital_footprint_reclamation/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m05_digital_footprint_reclamation.pdf`).
 - **`M10` (`m10_second_internet_quic_fabric`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m10_second_internet_quic_fabric/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m10_second_internet_quic_fabric.pdf`).
+- **`CIN-Sampled-Replay-Auditing` (`m15_pcc_sampled_replay`):** Proof-carrying receipts, VRF sampled deterministic replay, Becker stake thresholds, and $\lceil \log_2 T \rceil$ Merkle bisection (`main.tex`, `main.bbl`, `references.bib`, `python preprints/m15_pcc_sampled_replay/experiment.py`, JSON outputs, vector PDF figures, and compiled PDF `m15_pcc_sampled_replay.pdf` — Zenodo DOI [`10.5281/zenodo.24710287`](https://doi.org/10.5281/zenodo.24710287)).
 - **`M43` (`m43_fluid_division_of_labour`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m43_fluid_division_of_labour/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m43_fluid_division_of_labour.pdf`).
 
 ## Reproducing Results
@@ -28,6 +30,8 @@ python preprints/cin_sampled_replay_auditing/experiment.py
 python preprints/cin_decentralized_criticality/experiment.py
 python preprints/oversight_horizon_tripwires/experiment.py
 python preprints/m03_uncertainty_inversion_gate/experiment.py
+python preprints/m05_digital_footprint_reclamation/experiment.py
 python preprints/m10_second_internet_quic_fabric/experiment.py
+python preprints/m15_pcc_sampled_replay/experiment.py
 python preprints/m43_fluid_division_of_labour/experiment.py
 ```

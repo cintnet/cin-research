@@ -1,0 +1,272 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+
+\bibitem[Alvarez-Melis and Jaakkola(2018)]{alvarezmelis2018gw}
+David Alvarez-Melis and Tommi~S. Jaakkola.
+\newblock {Gromov-Wasserstein} alignment of word embedding spaces.
+\newblock Conference on Empirical Methods in Natural Language Processing
+  (EMNLP), pages 1881--1890, 2018.
+\newblock URL \url{https://aclanthology.org/D18-1214/}.
+
+\bibitem[Ng and Russell(2000)]{andrew2000_41}
+Andrew~Y. Ng and Stuart~J. Russell.
+\newblock Algorithms for inverse reinforcement learning.
+\newblock Proceedings of the 17th International Conference on Machine Learning
+  (ICML), pp. 663--670, 2000.
+\newblock URL \url{https://ai.stanford.edu/~ang/papers/icml00-irl.pdf}.
+
+\bibitem[Arghal et~al.(2026)Arghal, Sarkar, and
+  Bidokhti]{arghal2026confidence}
+Raghu Arghal, Saswati Sarkar, and Shirin~Saeedi Bidokhti.
+\newblock The confidence game: Strategic miscalibration in human-{AI}
+  delegation.
+\newblock arXiv preprint arXiv:2610.09371, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.09371}.
+
+\bibitem[Breckenridge et~al.(2026)Breckenridge, Vilardell, Wang,
+  Zhang, and Juels]{breckenridge2026ihitl}
+Samuel Breckenridge, Dani Vilardell, Wenhao Wang, Fan Zhang, and Ari Juels.
+\newblock {I-HITL}: Inalienable {Human-in-the-Loop}.
+\newblock arXiv preprint arXiv:2610.35835, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.35835}.
+
+\bibitem[Brodkey et~al.(2026)Brodkey, Tamez, and
+  Roth]{brodkey2026groupwise}
+Jacob Brodkey, Roberto Tamez, and Aaron Roth.
+\newblock Groupwise distortion guarantees for {Preference-Based} alignment,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2610.05450}.
+
+\bibitem[Chen et~al.(2025)Chen, Chen, Rege, Wang, and
+  Korlakai~Vinayak]{chen2025pal}
+Daiwei Chen, Yi~Chen, Aniket Rege, Zhi Wang, and Ramya Korlakai~Vinayak.
+\newblock {PAL}: {Sample-Efficient} personalized reward modeling for
+  pluralistic alignment.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2025/file/2858f8c8683aaa8c12d487354cf328dc-Paper-Conference.pdf}.
+
+\bibitem[Conlon and Schwardmann(2026)]{conlon2026sycophancy}
+John~J. Conlon and Peter Schwardmann.
+\newblock {AI} sycophancy and decisions, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.28133}.
+
+\bibitem[Dong et~al.(2025)Dong, Hu, Liu, {\"U}st{\"u}n, and
+  Collier]{dong2025personalization}
+Yijiang~River Dong, Tiancheng Hu, Yinhong Liu, Ahmet {\"U}st{\"u}n, and Nigel
+  Collier.
+\newblock When personalization meets reality: A {Multi-Faceted} analysis of
+  personalized preference learning, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.19158}.
+
+\bibitem[Durmus et~al.(2023)Durmus, Nguyen, Liao, Schiefer, Askell, Bakhtin,
+  Chen, Hatfield-Dodds, Hernandez, Joseph, Lovitt, McCandlish, Sikder, Tamkin,
+  Thamkul, Kaplan, Clark, and Ganguli]{durmus2023globalopinionqa}
+Esin Durmus, Karina Nguyen, Thomas~I. Liao, Nicholas Schiefer, Amanda Askell,
+  Anton Bakhtin, Carol Chen, Zac Hatfield-Dodds, Danny Hernandez, Nicholas
+  Joseph, Liane Lovitt, Sam McCandlish, Orowa Sikder, Alex Tamkin, Janel
+  Thamkul, Jared Kaplan, Jack Clark, and Deep Ganguli.
+\newblock Towards measuring the representation of subjective global opinions in
+  language models ({GlobalOpinionQA}).
+\newblock arXiv preprint arXiv:2306.16388, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.16388}.
+
+\bibitem[Dwork and Roth(2014)]{dwork2014dp}
+Cynthia Dwork and Aaron Roth.
+\newblock The algorithmic foundations of differential privacy.
+\newblock \emph{Foundations and Trends in Theoretical Computer Science}, 9(3--4):211--407, 2014.
+\newblock URL \url{https://doi.org/10.1561/0400000042}.
+
+\bibitem[Echenique et~al.(2026)Echenique, Fallah, Huang, and
+  Jordan]{echenique2026responsetime}
+Federico Echenique, Alireza Fallah, Baihe Huang, and Michael~I. Jordan.
+\newblock Response time enhances alignment with heterogeneous preferences,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2605.06987}.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{edward2022_4}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: {Low-Rank} adaptation of large language models.
+\newblock International Conference on Learning Representations (ICLR), 2022.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[{European Parliament and Council of the European Union}(2022)]{eu2022dma}
+{European Parliament and Council of the European Union}.
+\newblock Regulation ({EU}) 2022/1925 on contestable and fair markets in the digital sector ({Digital Markets Act}), {Article} 6(9).
+\newblock Official Journal of the European Union, L 265/1, 2022.
+\newblock URL \url{https://eur-lex.europa.eu/eli/reg/2022/1925/oj}.
+
+\bibitem[{European Parliament and Council of the European Union}(2023)]{eu2023dataact}
+{European Parliament and Council of the European Union}.
+\newblock Regulation ({EU}) 2023/2854 on harmonised rules on fair access to and use of data ({Data Act}).
+\newblock Official Journal of the European Union, L 2023/2854, 2023.
+\newblock URL \url{https://eur-lex.europa.eu/eli/reg/2023/2854/oj}.
+
+\bibitem[Farhadzadeh et~al.(2025)Farhadzadeh, Das, Borse, and Porikli]{farhadzadeh2025lorax}
+Farzad Farhadzadeh, Debasmit Das, Shubhankar Borse, and Fatih Porikli.
+\newblock {LoRA-X}: Bridging foundation models with {Training-Free} {Cross-Model} adaptation.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.16559}.
+
+\bibitem[Gao et~al.(2022)Gao, Li, Lei, Chen, Li, Jiang, He, Mao, and
+  Chua]{gao2022kuairec}
+Chongming Gao, Shijun Li, Wenqiang Lei, Jiawei Chen, Biao Li, Peng Jiang,
+  Xiangnan He, Jiaxin Mao, and Tat-Seng Chua.
+\newblock {KuaiRec}: A {Fully-Observed} dataset and insights for evaluating
+  recommender systems.
+\newblock ACM International Conference on Information and Knowledge Management
+  (CIKM), pages 540--550, 2022.
+\newblock URL \url{https://doi.org/10.1145/3511808.3557220}.
+
+\bibitem[Garbacea et~al.(2026)Garbacea, Wang, and
+  Tan]{garbacea2026personalized}
+Cristina Garbacea, Heran Wang, and Chenhao Tan.
+\newblock Personalized benchmarking: Evaluating {LLMs} by individual
+  preferences, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.18943}.
+
+\bibitem[G{\"o}lz et~al.(2025)G{\"o}lz, Haghtalab, and
+  Yang]{golz2025distortion}
+Paul G{\"o}lz, Nika Haghtalab, and Kunhe Yang.
+\newblock Distortion of {AI} alignment: Does preference optimization optimize
+  for preferences?
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~38, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.23749}.
+
+\bibitem[Joachims et~al.(2017)Joachims, Swaminathan, and Schnabel]{joachims2017unbiased}
+Thorsten Joachims, Adith Swaminathan, and Tobias Schnabel.
+\newblock Unbiased {Learning-to-Rank} with biased feedback.
+\newblock In \emph{Proceedings of the Tenth ACM International Conference on Web Search and Data Mining (WSDM)}, pages 781--789, 2017.
+\newblock URL \url{https://doi.org/10.1145/3018661.3018699}.
+
+\bibitem[Kirk et~al.(2024)Kirk, Whitefield, R{\"o}ttger, Bean, Margatina, Ciro, Mosquera, Bartolo, Williams, He, Vidgen, and Hale]{kirk2024prism}
+Hannah~Rose Kirk, Alexander Whitefield, Paul R{\"o}ttger, Andrew Bean, Katerina Margatina, Juan Ciro, Rafael Mosquera, Max Bartolo, Adina Williams, He~He, Bertie Vidgen, and Scott~A. Hale.
+\newblock The {PRISM} alignment dataset: What participatory, representative and individualised human feedback reveals about the subjective and multicultural alignment of large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.16019}.
+
+\bibitem[Li et~al.(2026)Li, Yao, Yang, Tu, Wu, Wang, Liu, Lin,
+  Fu, and Pan]{li2026manifoldattack}
+Sicong Li, Lingfeng Yao, Xingke Yang, Ke~Tu, Chenhao Wu, Hao Wang, Jiang Liu,
+  Phone Lin, Xin Fu, and Miao Pan.
+\newblock Semantic manifold alignment attack against embedding obfuscation.
+\newblock arXiv preprint arXiv:2609.06749, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.06749}.
+
+\bibitem[Ma et~al.(2018)Ma, Zhao, Yi, Chen, Hong, and Chi]{ma2018mmoe}
+Jiaqi Ma, Zhe Zhao, Xinyang Yi, Jilin Chen, Lichan Hong, and Ed~H. Chi.
+\newblock Modeling task relationships in {Multi-task} learning with {Multi-gate} {Mixture-of-Experts}.
+\newblock In \emph{Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD)}, pages 1930--1939, 2018.
+\newblock URL \url{https://doi.org/10.1145/3219819.3220007}.
+
+\bibitem[Ma et~al.(2026)Ma, Gao, Cai, Zhao, Zhou, Zhang,
+  et~al.]{ma2026personalizedrewardbench}
+Qiyao Ma, Dechen Gao, Rui Cai, Boqi Zhao, Hanchu Zhou, Junshan Zhang, et~al.
+\newblock Personalized {RewardBench}: Evaluating reward models with human
+  aligned personalization, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.07343}.
+
+\bibitem[Dud{\'{\i}}k et~al.(2011)Dud{\'{\i}}k, Langford, and
+  Li]{miroslav2011_47}
+Miroslav Dud{\'{\i}}k, John Langford, and Lihong Li.
+\newblock Doubly robust policy evaluation and learning ({Off-Policy} / shadow
+  evaluation).
+\newblock Proceedings of the 28th International Conference on Machine Learning
+  (ICML), 2011.
+\newblock URL \url{https://arxiv.org/abs/1103.4601}.
+
+\bibitem[Oko et~al.(2026)Oko, Ulichney, Haghtalab, and
+  Bao]{oko2026distortion}
+Kazusato Oko, Annie Ulichney, Nika Haghtalab, and Han Bao.
+\newblock Distortion of {AI} alignment revisited: {RLHF} is a decent
+  utilitarian aligner.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2609.12651}.
+
+\bibitem[Poddar et~al.(2024)Poddar, Wan, Ivison, Gupta, and
+  Jaques]{poddar2024vpl}
+Sriyash Poddar, Yanming Wan, Hamish Ivison, Abhishek Gupta, and Natasha Jaques.
+\newblock Personalizing reinforcement learning from human feedback with
+  variational preference learning ({VPL}).
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2024.
+\newblock URL \url{https://arxiv.org/abs/2408.10075}.
+
+\bibitem[Rafailov et~al.(2023)Rafailov, Sharma, Mitchell, Ermon, Manning, and
+  Finn]{rafael2023_42}
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher~D.
+  Manning, and Chelsea Finn.
+\newblock Direct preference optimization: Your language model is secretly a
+  reward model.
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.18290}.
+
+\bibitem[Ratcliff and McKoon(2008)]{ratcliff2008ddm}
+Roger Ratcliff and Gail McKoon.
+\newblock The diffusion decision model: Theory and data for {Two-Choice}
+  decision tasks.
+\newblock Neural Computation, 20(4):873--922, 2008.
+\newblock URL \url{https://doi.org/10.1162/neco.2008.12-06-420}.
+
+\bibitem[Rezk et~al.(2025)Rezk, Pan, Foo, Xu, Chen, Gouk, and
+  Hospedales]{rezk2026rewardmodel}
+Fady Rezk, Yuangang Pan, Chuan-Sheng Foo, Xun Xu, Nancy Chen, Henry Gouk, and
+  Timothy Hospedales.
+\newblock The reward model selection crisis in personalized alignment,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2512.23067}.
+
+\bibitem[Schnabel et~al.(2016)Schnabel, Swaminathan, Singh, Chandak, and Joachims]{schnabel2016treatments}
+Tobias Schnabel, Adith Swaminathan, Ashudeep Singh, Navin Chandak, and Thorsten Joachims.
+\newblock Recommendations as treatments: Debiasing learning and evaluation.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine Learning (ICML)}, pages 1670--1679, 2016.
+\newblock URL \url{https://arxiv.org/abs/1602.05352}.
+
+\bibitem[Siththaranjan et~al.(2023)Siththaranjan, Laidlaw, and
+  Hadfield-Menell]{siththaranjan2023dpl}
+Anand Siththaranjan, Cassidy Laidlaw, and Dylan Hadfield-Menell.
+\newblock Distributional preference learning: Understanding and accounting for
+  hidden context in {RLHF}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2312.08358}.
+
+\bibitem[Sorensen et~al.(2024)Sorensen, Moore, Fisher, Gordon,
+  Mireshghallah, Rytting, Ye, Jiang, Lu, Dziri, Althoff, and
+  Choi]{sorensen2024pluralistic}
+Taylor Sorensen, Jared Moore, Jillian Fisher, Mitchell Gordon, Niloofar
+  Mireshghallah, Christopher~Michael Rytting, Andre Ye, Liwei Jiang, Ximing Lu,
+  Nouha Dziri, Tim Althoff, and Yejin Choi.
+\newblock A roadmap to pluralistic alignment.
+\newblock International Conference on Machine Learning (ICML),
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2402.05070}.
+
+\bibitem[Wang et~al.(2024)Wang, Ghosh, Cox, Antognini, Oliva, Feris, and
+  Karlinsky]{wang2024translora}
+Runqian Wang, Soumya Ghosh, David Cox, Diego Antognini, Aude Oliva, Rogerio
+  Feris, and Leonid Karlinsky.
+\newblock {Trans-LoRA}: Towards {Data-Free} transferable parameter efficient
+  finetuning.
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.17258}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Liu, and
+  August]{zhang2026recentering}
+Lechen Zhang, Jiarui Liu, and Tal August.
+\newblock {Re-Centering} humans in {LLM} personalization, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.06614}.
+
+\bibitem[Zhao et~al.(2019)Zhao, Hong, Wei, Chen, Nath, Andrews, Kumthekar, Sathiamoorthy, Yi, and Chi]{zhao2019youtube}
+Zhe Zhao, Lichan Hong, Li~Wei, Jilin Chen, Aniruddh Nath, Shawn Andrews, Aditee Kumthekar, Maheswaran Sathiamoorthy, Xinyang Yi, and Ed~H. Chi.
+\newblock Recommending what video to watch next: A multitask ranking system.
+\newblock In \emph{Proceedings of the 13th ACM Conference on Recommender Systems (RecSys)}, pages 43--51, 2019.
+\newblock URL \url{https://doi.org/10.1145/3298689.3346997}.
+\end{thebibliography}
