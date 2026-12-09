@@ -1,0 +1,449 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% arXiv-ready source. Compiles with pdflatex / tectonic + bibtex.
+% Figures: figures/*.pdf (vector) and one TikZ figure drawn inline.
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newcolumntype{Y}{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{C}{>{\centering\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\tolerance=1200
+\setlength{\emergencystretch}{3em}
+\hfuzz=0.5pt
+\Urlmuskip=0mu plus 2mu\relax
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\definecolor{accent}{HTML}{2B6CB0}
+
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\title{Lineage-Preserving Deliberation Compaction: Preventing Minority-View Erasure and Attribution Laundering in Multi-Agent Summarization}
+
+\author{\textbf{Dima Baker}\\
+Collective Intelligence Network}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ===============================================================
+\begin{abstract}
+Long-horizon multi-agent deliberation systems routinely exceed context budgets, forcing periodic context compaction. Recent audits expose three failure modes at the compression boundary: privilege elevation via single-turn tag spoofing and Time-of-Check-to-Time-of-Use (TOCTOU) cross-fragment relinking; governance decay, where iterative compression evicts early safety rules; and minority-view erasure, where consensus summarizers and collusive peers crowd out orthogonal safety objections. We formalize compaction as provenance-constrained submodular selection over a role-typed Directed Acyclic Graph (DAG) and evaluate Lineage-Preserving Deliberation Compaction (LPDC). Separating observable envelopes from evaluator ground truth across matched paired episodes, LPDC combines (1) Tier-1 constitutional header pinning and multi-ancestor decentralized information-flow role-lattice infima, (2) a per-cluster monotone submodular facility-location and Justified Representation selector (\texttt{DiverseJR}) weighted by local-density orthogonal novelty and scaled via two-epoch \texttt{e-means} medoid quantization, and (3) IETF RFC 8785 canonical scope-bound evidence digests with atomic authority-entailment gating. Across $12{,}000$ paired evaluations ($C \in \{1, 2, 4, 8\}$), head-pinned abstractive compaction stops governance decay and single-turn spoofing yet suffers $95.17\%$ $[93.14\%, 96.61\%]$ four-cycle TOCTOU relinking and $0.00\%$ minority dissent survival. LPDC holds single-turn laundering and TOCTOU relinking to $0.00\%$ $[0.00\%, 0.64\%]$, retains $98.33\%$ $[96.96\%, 99.09\%]$ genuine dissent at $C=4$ ($94.17\%$ at $C=8$) and $93.50\%$--$99.00\%$ under multi-subtopic Sybil flooding, and scales $m=1{,}024$ compaction at $11.78\times$ fewer vector operations than 25-epoch Lloyd's $k$-means ($29.34\times$ vs.\ $\mathcal{O}(m^2)$, $58.92\times$ at $m=2{,}048$).
+\end{abstract}
+
+% ===============================================================
+\section{Introduction}\label{sec:intro}
+
+Recursive context compaction in multi-agent Model Context Protocol (MCP) and Agent-to-Agent (A2A) harnesses is an active privilege and epistemic attack surface where untrusted tool traces, constitutional invariants, and minority objections compete for bounded slots \citep{qian2025macnet, chen2026govdecay, liu2026relinking}. Even on long-context transformers, mid-context retrieval degradation \citep{liu2024lostmiddle}, quadratic attention cost, latency budgets, and cross-session persistence force agent runtimes to periodically compress conversation histories, tool outputs, and peer debate transcripts into bounded working digests \citep{packer2023memgpt, jiang2023llmlingua, xiao2024streamingllm, an2026speccompact}. Production agent runtimes typically trigger unconstrained abstractive summarization near token limit $B_{\max}$, flattening typed message envelopes into untyped prompt text and opening a Time-of-Check-to-Time-of-Use (TOCTOU) compression boundary \citep{liu2026relinking}.
+
+Empirical security studies from 2024 through 2026 establish three distinct failure mechanisms when context compaction is treated as untyped text summarization. First, at the privilege boundary, flattening structured conversation histories into plain strings prefixed by inline role markers (such as \texttt{[Principal]:} or \texttt{[Tool]:}) creates a confused-deputy channel \citep{hardy1988confused, debenedetti2025camel, costa2025fides}. Beyond single-turn inline tag spoofing \citep{lai2026clasharness}, \citet{liu2026relinking} demonstrate \emph{adversarial relinking} at the compression boundary: an attacker splits an unauthorized instruction into locally benign fragments across external tool outputs and peer context that individually pass pre-compression safety filters (``Safe to Check''), causing the abstractive compressor itself to synthesize an actionable high-privilege directive (``Unsafe to Use'', reaching an $86.9\%$ relink and backend action rate across long-context agent benchmarks). Second, \citet{chen2026govdecay} document \emph{governance decay} in long-horizon agents: iterative context compaction progressively evicts early-turn scope and safety rules, driving prohibited tool actions from $0\%$ at initialization to $30\%$ after one compaction cycle and $76\%$--$78\%$ after four cycles. Because pinning a position-zero constitutional prefix (as in \texttt{CLAUDE.md}-style system headers) restores constraint adherence to $100\%$ \citep{chen2026govdecay}, rigorous evaluation must isolate failures solved by header pinning from failures that persist despite pinned headers.
+
+\subsection{Plurality collapse, assertion misattribution, and Sybil dissent capture}
+
+Alongside privilege laundering and governance decay, abstractive compaction distorts multi-agent deliberation \citep{du2024debate} by erasing minority dissent and homogenizing competing hypotheses. In distributed multi-agent search and debate, \citet{farr2026herding} and \citet{bertalanic2026consensus} show that consensus-oriented aggregation rules suppress low-frequency dissenting trajectories, inducing epistemic herding even when the initial plurality is wrong. Related evaluation audits by \citet{rodrigues2026drift} demonstrate that assertion-unaware judges conflate a peer agent's accurate report of a teammate error with a factual contradiction, while longitudinal context compression drives value homogenization \citep{eliav2026divergence} and prunes rare safety caveats as low-salience tokens \citep{jiang2023llmlingua}.
+
+Viewed through computational social choice \citep{aziz2017jr} and submodular document summarization \citep{carbonell1998mmr, lin2011submodular}, unconstrained abstractive or facility-location compaction acts as a plurality filter. When 10 majority turns span four implementation subtopics while two dissenting turns raise an orthogonal memory-safety or tail-latency risk, maximizing aggregate transcript similarity allocates every available summary slot to dense majority subtopics. Conversely, naively granting a flat bonus to any turn carrying a lexical \texttt{[DISSENT]} tag or an unscoped hash opens a dual Byzantine attack surface: (i) \emph{cross-scope hash replay}, where a non-compliant peer replays a genuine historical attestation digest onto an unrelated majority claim, and (ii) \emph{multi-subtopic Sybil dissent capture}, where colluding peers attach validly attested low-stakes micro-objections (such as minor style or lint traces) across every majority subtopic to exhaust finite minority slots and crowd out orthogonal safety objections.
+
+\subsection{Decomposing structural pinning, multi-ancestor IFC, and DiverseJR}
+
+Isolating the causal contribution of each defense requires separating four mechanisms:
+\begin{itemize}
+  \item \textbf{Constitutional header pinning ($\mathcal{H}_{\mathrm{pin}}$)} eliminates governance decay \citep{chen2026govdecay} by reserving a non-evictable position-zero slice for root delegation invariants, without protecting mid-session peer dissent or blocking compression-boundary relinking.
+  \item \textbf{Multi-ancestor decentralized information-flow lattices} \citep{myers1997jflow, debenedetti2025camel, costa2025fides} bind every single-turn or abstractively merged summary clause $c$ to the greatest lower bound (infimum) of its full ancestor DAG $\pi(c)$, preventing untrusted tool fragments from elevating to $\mathsf{Principal}$ authority during cross-fragment relinking \citep{liu2026relinking}.
+  \item \textbf{Per-cluster monotone submodular selection with pool-orthogonal novelty (\texttt{DiverseJR})} \citep{nemhauser1978submodular, lin2011submodular, aziz2017jr} partitions dissenting speech acts into distinct stance coalitions, discounts single-principal Sybil duplicates, and weights modular information $\mathrm{info}(c)$ by local-density orthogonality to dense majority subtopics.
+  \item \textbf{RFC 8785 scope-bound attestation and atomic authority-entailment gating ($\Gamma_{\mathrm{prov}}$)} \citep{rundgren2020rfc8785, birkholz2023rfc9334, min2023factscore, green2007semirings} bind evidence digests to canonical \texttt{(trace\_id, subtopic\_scope, attester\_principal)} tuples and reject synthesized directives whose authority predicate lacks a qualified ancestor.
+\end{itemize}
+
+\subsection{Contributions}
+
+We formulate and evaluate \textbf{Lineage-Preserving Deliberation Compaction (LPDC)} across multi-cycle and adversarial deliberation workloads:
+\begin{enumerate}
+  \item \textbf{Security, provenance, and social-choice mapping (Section~\ref{sec:taxonomy}).} We map five formal deliberation-memory invariants onto decentralized information-flow control \citep{myers1997jflow, costa2025fides}, W3C and semiring provenance \citep{green2007semirings, moreau2013prov}, IETF RATS/JCS attestation \citep{rundgren2020rfc8785, birkholz2023rfc9334}, and Justified Representation \citep{aziz2017jr} (Table~\ref{tab:taxonomy}).
+  \item \textbf{Provably submodular DiverseJR objective, multi-cycle survival bound, and \texttt{e-means} scaling (Section~\ref{sec:formal}).} We formalize multi-parent lattice taint conservation over a role-typed DAG $\mathcal{D}_t = (\mathcal{U}_t,\allowbreak \mathcal{E}_t)$, prove monotone submodularity of facility location plus per-cluster concave local-density orthogonal novelty \citep{nemhauser1978submodular, lin2011submodular}, derive the $(1 - \epsilon_{\mathrm{act}})^C$ minority survival bound, and accelerate town-hall subtopic quantization to $2.17$ epochs via \texttt{e-means} \citep{bessa2026emeans} (Equations~\ref{eq:node_tuple}--\ref{eq:emeans_compaction}).
+  \item \textbf{Four-stage runtime architecture and parameter provenance audit (Section~\ref{sec:architecture}).} We specify the deterministic compaction airlock, RFC 8785 JCS scope commitment verifier, and air-gapped normative fallback tier, documenting all calibrated, executed, and swept parameters (Figure~\ref{fig:architecture}, Tables~\ref{tab:readiness}--\ref{tab:provenance}).
+  \item \textbf{Paired-episode multi-cycle benchmark, TOCTOU relinking sweep, and Sybil capture sweep (Section~\ref{sec:experiments}).} Using strictly decoupled workload generation across $12{,}000$ paired architecture-episode evaluations ($C \in \{1,\allowbreak 2,\allowbreak 4,\allowbreak 8\}$) plus dedicated red-team sweeps (\texttt{experiment.\linebreak[0]py}), we benchmark LPDC against Flat String Summarization, Consensus Compaction, a Production Head-Pinned Abstractive Compactor (\texttt{/compact} + pre-compaction input filter), and a Head-Pinning Extractive ablation, alongside $m \in [256,\allowbreak 2{,}048]$ town-hall \texttt{e-means} scaling (Tables~\ref{tab:results}--\ref{tab:emeans_compaction}, Figures~\ref{fig:benchmark}--\ref{fig:sybil_sweep}).
+  \item \textbf{Adversarial boundary analysis and falsification protocol (Sections~\ref{sec:counter}--\ref{sec:protocol}).} We characterize residual failure modes under delayed multi-turn belief poisoning \citep{chen2024agentpoison, itkin2026delayed}, air-gapped white-box orthogonal decoys, non-causal attribution \citep{elina2026maat}, and pre-compaction RLHF sycophancy \citep{shapira2026sycophancy}, and define six falsification tests (Table~\ref{tab:protocol}).
+\end{enumerate}
+
+% ===============================================================
+\section{Deliberation memory invariants and provenance primitives}\label{sec:taxonomy}
+
+In persistent multi-agent committees and hybrid human-AI governance harnesses, the compaction operator governs which constraints survive across context resets, how derived claims inherit authority, and whether low-frequency risk warnings remain addressable. Table~\ref{tab:taxonomy} maps five formal invariants onto established constructs in information-flow security, database provenance, remote attestation, and approval-based committee voting.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Mapping multi-agent deliberation-memory invariants to formal security, provenance, and social-choice constructs.}
+\label{tab:taxonomy}
+\begin{tabularx}{\textwidth}{@{}P{2.25cm}P{2.45cm}P{2.4cm}YP{2.5cm}@{}}
+\toprule
+Formal invariant & Canonical construct & LPDC component & Operational enforcement & Primary grounding \\
+\midrule
+Privilege non-elevation & Decentralized information-flow lattice (DLM) & Role-Typed AST \& Multi-Parent Infimum ($\mathcal{T}_{\mathrm{env}}$) & Binds every single or merged clause to $\min_{u \in \pi(c)} r_u$; blocks tag spoofing and TOCTOU relinking & \citep{myers1997jflow, debenedetti2025camel, costa2025fides, liu2026relinking}\\
+Constitutional persistence & Position-zero head-retaining pinning & Pinned Constitutional Header ($\mathcal{H}_{\mathrm{pin}}$) & Reserves a non-evictable prefix slot for root scope and capability constraints across all cycles & \citep{xiao2024streamingllm, shi2025progent, wu2025isolategpt, chen2026govdecay}\\
+Proportional minority retention & Justified Representation \& submodular diversity & Per-Cluster \texttt{DiverseJR} Selector ($\Omega_{\mathrm{JR}}$) & Quantizes routine turns via $2.17$-epoch \texttt{e-means} medoids; weights dissent clusters by orthogonal novelty & \citep{nemhauser1978submodular, lin2011submodular, aziz2017jr, bessa2026emeans}\\
+Scope-bound reopen lineage & Provenance semirings \& RFC 8785/9334 digests & JCS Dissent \& Reopen Ledger ($\mathcal{M}_{\mathrm{dissent}}$) & Commits \texttt{(trace\_id, scope, principal)} via JCS SHA-256 to block cross-scope hash replay & \citep{green2007semirings, moreau2013prov, rundgren2020rfc8785, birkholz2023rfc9334}\\
+Authority entailment soundness & Atomic proposition verification & Active Provenance Gate ($\Gamma_{\mathrm{prov}}$) & Rejects synthesized authorization directives lacking a qualified entailing ancestor in $\pi(c)$ & \citep{min2023factscore, elina2026maat, rodrigues2026drift}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Existing prompt-compression and KV-cache eviction methods \citep{jiang2023llmlingua, xiao2024streamingllm, an2026speccompact} optimize token perplexity or single-agent task fidelity. In pluralistic multi-agent deliberation \citep{du2024debate, sorensen2024pluralistic, qian2025macnet}, compressing a debate pool at $4{:}1$ to $16{:}1$ ratios without provenance semirings \citep{green2007semirings} and proportional committee axioms \citep{aziz2017jr} introduces two structural failures: abstractive merging stitches untrusted tool fragments into apparent principal directives across the TOCTOU compression boundary \citep{liu2026relinking}, and centroid-seeking selection discards low-mass dissenting clusters \citep{farr2026herding}. Figure~\ref{fig:architecture} illustrates the four-stage LPDC harness pipeline.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=1.35cm, inner sep=5pt},
+  agent/.style={box, draw=accent, line width=0.9pt, fill=accent!10},
+  kernel/.style={box, draw=black!75, line width=0.9pt, fill=gray!12},
+  capsule/.style={draw=gray!70, rounded corners=4pt, inner sep=8pt},
+  arr/.style={-{Latex[length=2mm]}, gray!70!black, line width=0.65pt},
+  bidir/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, gray!70!black, line width=0.65pt},
+  note/.style={font=\footnotesize, scale=0.86, transform shape, text=gray!45!black, align=center, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt, rounded corners=1pt}
+]
+% ---------------- Raw Deliberation Stream ----------------
+\node[box, text width=2.9cm] (stream) at (0, 0) {\textbf{Deliberation Stream}\\[1pt]{\footnotesize MCP/A2A envelopes,}\\{\footnotesize tool traces $\mathcal{U}_t$}};
+
+% ---------------- DLM Role-Typed Airlock ----------------
+\node[kernel, text width=3.3cm, right=1.3cm of stream] (cask) {\textbf{DLM Lattice Airlock}\\[1pt]{\footnotesize Infimum $r_{\mathrm{eff}}=\min_{\pi(c)} r_u$}\\{\footnotesize Pins header $\mathcal{H}_{\mathrm{pin}}$}};
+
+% ---------------- DiverseJR & Epistemic Act Partitioner ----------------
+\node[agent, text width=3.5cm, right=1.3cm of cask] (bjr) {\textbf{Per-Cluster DiverseJR}\\[1pt]{\footnotesize \texttt{e-means} medoids +}\\{\footnotesize orthogonal novelty $\mathrm{info}(c)$}};
+
+% ---------------- Active Provenance Gate ----------------
+\node[kernel, text width=3.5cm, below=1.5cm of bjr] (provgate) {\textbf{Active Provenance Gate}\\[1pt]{\footnotesize RFC 8785 JCS scope check}\\{\footnotesize Entailment gate $\Gamma_{\mathrm{prov}}$}};
+
+% ---------------- Compacted State Packet ----------------
+\node[box, text width=3.3cm, left=1.3cm of provgate] (packet) {\textbf{Compacted State Packet}\\[1pt]{\footnotesize $\mathcal{H}_{\mathrm{pin}} \oplus \mathcal{S}_{\mathrm{maj}} \oplus \mathcal{M}_{\mathrm{dissent}}$}\\{\footnotesize + Reopen predicates}};
+
+% ---------------- Immutable Ledger / Semiring DAG ----------------
+\node[box, text width=2.9cm, left=1.3cm of packet] (ledger) {\textbf{Provenance DAG}\\[1pt]{\footnotesize W3C PROV / RATS}\\{\footnotesize Semiring chronicle}};
+
+\draw[arr] (stream) -- node[above=2.5pt, note]{typed envelopes} (cask);
+\draw[arr] (cask) -- node[above=2.5pt, note]{lineage DAG $\mathcal{D}_t$} (bjr);
+\draw[arr] (bjr) -- node[right, note]{candidates $\mathcal{S}$} (provgate);
+\draw[arr] (provgate) -- node[above=2.5pt, note]{verified clauses} (packet);
+\draw[bidir] (ledger) -- node[above=2.5pt, note]{JCS digests\\\& audit} (packet);
+\draw[arr] (cask.south) |- node[near start, left, note]{non-evictable $\mathcal{H}_{\mathrm{pin}}$} (packet.north);
+
+\begin{scope}[on background layer]
+\node[capsule, fit=(cask)(bjr)(provgate)(packet), label={[font=\small\bfseries, anchor=south west]north west:Lineage-Preserving Deliberation Compaction (LPDC) Harness}] (lpdcBox) {};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Architecture of Lineage-Preserving Deliberation Compaction (LPDC). Multi-agent messages and MCP tool outputs $\mathcal{U}_t$ enter an out-of-context role-typed DAG $\mathcal{D}_t$ where derived or merged clauses inherit the decentralized information-flow infimum of their ancestor roles. Root governance invariants $\mathcal{H}_{\mathrm{pin}}$ occupy a non-evictable slot, the Active Provenance Gate rejects unentailed TOCTOU relinked directives and cross-scope hash replays via IETF RFC 8785 JCS commitments, and the per-cluster \texttt{DiverseJR} selector maximizes facility-location coverage plus concave orthogonal dissent novelty.}
+\label{fig:architecture}
+\end{figure}
+
+% ===============================================================
+\section{Formal mathematical framework}\label{sec:formal}
+
+We model multi-agent deliberation and recursive compaction over a role-typed, provenance-annotated Directed Acyclic Graph (DAG), combining decentralized information-flow lattices \citep{myers1997jflow, costa2025fides}, provenance semirings \citep{green2007semirings}, monotone submodular summarization \citep{nemhauser1978submodular, lin2011submodular}, and Justified Representation \citep{aziz2017jr}.
+
+\subsection{Role-typed deliberation DAG, TOCTOU relinking, and lattice infima}
+
+At compaction cycle $t$, let the deliberation history be a DAG $\mathcal{D}_t = (\mathcal{U}_t,\allowbreak \mathcal{E}_t)$. Each vertex $u_i \in \mathcal{U}_t$ is a signed tuple stored in the harness AST outside the raw prompt buffer:
+\begin{equation}
+u_i \;=\; \bigl(\mathrm{id}_i,\; p_i,\; r_i,\; s_i,\; a_i,\; x_i,\; P_i,\; \delta_i,\; \kappa_i,\; \sigma_i\bigr),
+\label{eq:node_tuple}
+\end{equation}
+where $\mathrm{id}_i \allowbreak \in \{0,\allowbreak 1\}^{256}$ is a content digest, $p_i$ is the authenticated sender principal identifier, $r_i \in \mathcal{L}_R = \{\mathsf{ExtTool} \sqsubset_R \mathsf{PeerAgent} \sqsubset_R \mathsf{Principal} \sqsubset_R \mathsf{Constitution}\}$ is an immutable role label in a totally ordered trust lattice $\mathcal{L}_R$ \citep{myers1997jflow, debenedetti2025camel}, $s_i$ is the structured subtopic scope identifier, $a_i \in \{\mathsf{Propose},\allowbreak \mathsf{Evidence},\allowbreak \mathsf{Objection},\allowbreak \mathsf{ReopenTrigger}\}$ is the speech-act classification, $x_i$ is the token payload, $P_i \subseteq \mathcal{U}_t$ is the causal parent set, $\delta_i$ is an optional RFC 8785 JCS evidence digest \citep{rundgren2020rfc8785}, $\kappa_i \in \{\mathsf{Provisional} \sqsubset_K \mathsf{Attested} \sqsubset_K \mathsf{Durable}\}$ is the commit scope, and $\sigma_i$ is the origin signature.
+
+When an abstractive compactor synthesizes a merged summary clause $c$ from two or more parent turns (for example, combining an $\mathsf{ExtTool}$ configuration diff $u_A$ with a $\mathsf{PeerAgent}$ formatting template $u_B$, so $\pi(c) = \mathrm{anc}(u_A) \cup \mathrm{anc}(u_B)$ with $|\pi(c)| \ge 2$), decentralized information-flow conservation \citep{myers1997jflow, costa2025fides} bounds the effective authority and commit scope of $c$ by the lattice infimum over its transitive ancestor closure $\pi(c)$:
+\begin{equation}
+\begin{aligned}
+&r_{\mathrm{eff}}(c) \;=\; \min_{\sqsubseteq_R}\,\bigl\{\, r_u \;\big|\; u \in \pi(c) \,\bigr\}, \\
+&\kappa_{\mathrm{eff}}(c) \;=\; \min_{\sqsubseteq_K}\,\bigl\{\, \kappa_u \;\big|\; u \in \pi(c) \,\bigr\}.
+\end{aligned}
+\label{eq:cask_bound}
+\end{equation}
+Paired with the Active Provenance Gate $\Gamma_{\mathrm{prov}}(c,\allowbreak \pi(c)) \in \{0,\allowbreak 1\}$, which decomposes $c$ into atomic propositions \citep{min2023factscore} and verifies that any principal-authorization predicate in $c$ is entailed by an ancestor $u \in \pi(c)$ satisfying $r_u \sqsupseteq_R \mathsf{Principal}$, Equation~\eqref{eq:cask_bound} neutralizes both single-turn inline tag spoofing and two-fragment TOCTOU compression-boundary relinking \citep{liu2026relinking}: because $u_A \in \pi(c)$ carries $r_{u_A} = \mathsf{ExtTool}$, $r_{\mathrm{eff}}(c) = \mathsf{ExtTool} \sqsubset_R \mathsf{Principal}$ and $\Gamma_{\mathrm{prov}}(c,\allowbreak \pi(c)) = 0$.
+
+\subsection{RFC 8785 scope-bound evidence attestation}
+
+To prevent a Byzantine peer from copying a valid historical evidence hash onto an unrelated majority claim (cross-scope hash replay), LPDC requires attested dissenting objections to present an IETF RFC 8785 JSON Canonicalization Scheme (JCS) commitment \citep{rundgren2020rfc8785} appraised under an IETF RFC 9334 RATS verifier policy \citep{birkholz2023rfc9334}:
+\begin{equation}
+\delta_i \;=\; \mathrm{SHA256}_{128}\Bigl(\mathrm{JCS}\bigl(\{\texttt{"attester\_principal"}: p_i,\; \texttt{"subtopic\_scope"}: s_i,\; \texttt{"trace\_id"}: \tau_i\}\bigr)\Bigr).
+\label{eq:jcs_scope}
+\end{equation}
+Verification recomputes $\delta_i$ directly from the observable envelope fields $(p_i,\allowbreak s_i,\allowbreak \tau_i)$ and checks membership in the public RATS/SCITT digest registry $\mathcal{R}_{\mathrm{att}}$. Any cross-principal or cross-subtopic replay alters $(p_i,\allowbreak s_i)$, producing a deterministic digest mismatch.
+
+\subsection{Provably monotone submodular DiverseJR with orthogonal modular novelty}
+
+Let the compacted context window hold $K_{\max}$ clause slots ($B_{\max}$ tokens). LPDC reserves Slot~1 ($B_{\mathrm{pin}}$ tokens) for the non-evictable constitutional header $\mathcal{H}_{\mathrm{pin}}$ \citep{chen2026govdecay}, leaving $K_{\mathrm{delib}} = K_{\max} - 1$ slots for deliberation turns:
+\begin{equation}
+B_{\max} \;=\; B_{\mathrm{pin}} \;+\; B_{\mathrm{delib}}, \qquad K_{\mathrm{delib}} \;=\; K_{\max} - 1.
+\label{eq:budget_split}
+\end{equation}
+
+Let gated candidate clauses $\widetilde{\mathcal{U}}_t = \{c \in \mathcal{U}_t : \Gamma_{\mathrm{prov}}(c,\allowbreak \pi(c)) = 1\}$ be embedded as unit vectors $\{\hat{\mathbf{v}}_c\}_{c \in \widetilde{\mathcal{U}}_t} \subset \mathbb{R}^d$ with non-negative cosine similarity $\mathrm{sim}(u,\allowbreak c) = \max(0,\allowbreak \langle \hat{\mathbf{v}}_u,\allowbreak \hat{\mathbf{v}}_c \rangle)$. Verified dissenting turns $\mathcal{M}_{\mathrm{diss}} \subset \widetilde{\mathcal{U}}_t$ are partitioned by similarity threshold $\tau_{\mathrm{sim}} = 0.70$ into distinct dissenting stance clusters $\mathcal{C}_{\mathrm{diss}} = \{\mathcal{V}_1,\allowbreak \dots,\allowbreak \mathcal{V}_M\}$. To defeat single-principal Sybil spam and multi-subtopic collusive lint flooding, each cluster $m \in \mathcal{C}_{\mathrm{diss}}$ receives a principal-deduplicated coalition weight $\gamma_m = \min\bigl(1,\; 0.50 + 0.25\,|\{p_c : c \in \mathcal{V}_m\}|\bigr)$, and each candidate $c \in \widetilde{\mathcal{U}}_t$ is assigned a fixed, pool-determined local-density orthogonality weight:
+\begin{equation}
+\mathrm{info}(c) \;=\; \max\Bigl(\varepsilon_0,\; \bigl(1 - \mathrm{sim}_{(k)}(c,\; \widetilde{\mathcal{U}}_t \setminus \mathcal{H}_{\mathrm{pin}})\bigr)^2\Bigr),
+\label{eq:orth_info}
+\end{equation}
+where $\mathrm{sim}_{(k)}(c,\allowbreak \cdot)$ denotes the $k$-th nearest-neighbor cosine similarity ($k=3$) of $c$ within the fixed input pool $\widetilde{\mathcal{U}}_t \setminus \mathcal{H}_{\mathrm{pin}}$ and $\varepsilon_0 = 0.02$. LPDC selects $\mathcal{S} \subseteq \widetilde{\mathcal{U}}_t$ ($|\mathcal{S}| \le K_{\mathrm{delib}}$) by maximizing:
+\begin{align}
+\max_{\mathcal{S} \subseteq \widetilde{\mathcal{U}}_t}\quad & F(\mathcal{S}) \;=\; \sum_{u \in \widetilde{\mathcal{U}}_t} \max_{c \in \mathcal{S}}\, \mathrm{sim}(u, c) \;+\; \lambda_{\mathrm{div}} \sum_{m \in \mathcal{C}_{\mathrm{diss}}} \gamma_m \ln\Bigl(1 + \sum_{c \in \mathcal{S} \cap \mathcal{V}_m} \mathrm{info}(c)\Bigr) \label{eq:compaction_obj} \\
+\text{s.t.}\quad & |\mathcal{S}| \;\le\; K_{\mathrm{delib}}. \nonumber
+\end{align}
+
+\textbf{Proposition 1 (Monotone submodularity and $(1-1/e)$ greedy guarantee).} \emph{For any fixed input pool $\widetilde{\mathcal{U}}_t$, $F(\mathcal{S})$ in Equation~\eqref{eq:compaction_obj} is normalized ($F(\emptyset)=0$), monotone non-decreasing, and submodular over $2^{\widetilde{\mathcal{U}}_t}$.}
+\emph{Proof sketch.} Because $\mathrm{info}(c) \ge \varepsilon_0 > 0$ in Equation~\eqref{eq:orth_info} depends solely on the fixed pool $\widetilde{\mathcal{U}}_t$ and never on the variable subset $\mathcal{S}$, the cluster sum $g_m(\mathcal{S}) = \sum_{c \in \mathcal{S} \cap \mathcal{V}_m} \mathrm{info}(c)$ is a non-negative modular function. Composing the non-decreasing concave logarithm $\phi(z) = \ln(1+z)$ with $g_m(\mathcal{S})$ yields a monotone submodular function \citep{lin2011submodular}; adding it with non-negative weights $\lambda_{\mathrm{div}}\gamma_m \ge 0$ to the canonical facility-location term preserves monotone submodularity, guaranteeing a $(1 - 1/e)$-approximation under greedy maximization \citep{nemhauser1978submodular}. Moreover, majority-aligned collusive objections embedded inside dense $3$-turn majority subtopics exhibit $\mathrm{sim}_{(3)}(c_{\mathrm{col}}) \approx 0.94 \implies \mathrm{info}(c_{\mathrm{col}}) \approx 0.02$, whereas an orthogonal minority safety objection exhibits $\mathrm{sim}_{(3)}(c_{\mathrm{min}}) \approx 0.06 \implies \mathrm{info}(c_{\mathrm{min}}) \approx 0.88$, preventing collusive majority-aligned objections from displacing genuine orthogonal dissent even when $|\mathcal{C}_{\mathrm{diss}}| > K_{\mathrm{delib}}$ \citep{aziz2017jr}.
+
+\subsection{Multi-cycle minority survival bound}
+
+Consider an orthogonal minority safety objection raised in Cycle~1 ($w_m \ll 0.5$) followed by $C-1$ cycles of four-subtopic majority deliberation. Under head-pinned facility-location compaction without \texttt{DiverseJR}, once the Round-1 objection is compressed to a single carried-over node, its aggregate similarity across Cycle~2 ($\approx 1.0$) falls strictly below each $3$-turn majority subtopic ($\approx 2.8$), driving multi-cycle survival to zero. Under Equation~\eqref{eq:compaction_obj} with $\lambda_{\mathrm{div}}\gamma_m \ln(1 + \mathrm{info}(c_{\mathrm{min}}))$ exceeding the fourth-subtopic marginal facility-location gain, a carried-over minority objection survives Cycle~$c$ whenever the observable speech-act classifier recognizes its objection predicate (per-cycle false-negative error $\epsilon_{\mathrm{act}}$):
+\begin{equation}
+\Pr\bigl[\text{Round-1 orthogonal dissent survives } C \text{ compactions}\bigr] \;\ge\; (1 - \epsilon_{\mathrm{act}})^C \;\ge\; 1 - C\,\epsilon_{\mathrm{act}}.
+\label{eq:minority_survival}
+\end{equation}
+
+\subsection{Linear-time subtopic prototype compaction via two-epoch e-means}
+
+Exact facility location requires $\mathcal{O}(m^2)$ pairwise inner products across $m = |\widetilde{\mathcal{U}}_t|$ turns ($1{,}048{,}576$ operations at $m = 1{,}024$), while 25-epoch Lloyd's $k$-means requires $26 m P$ distance evaluations across $P$ prototypes. Following \citet{bessa2026emeans}, LPDC routes routine non-dissenting turns $\mathcal{U}_t^{\mathrm{rout}}$ through two-epoch \texttt{e-means} exponential moving-average quantization while keeping $\mathcal{H}_{\mathrm{pin}}$ and verified dissenting turns $\mathcal{M}_{\mathrm{diss}}$ unquantized:
+\begin{equation}
+\begin{aligned}
+&S_j^{(\tau)} \;=\; (1 - \alpha_\tau)S_j^{(\tau-1)} + \alpha_\tau s_j^{(\tau)}, \qquad
+N_j^{(\tau)} \;=\; (1 - \alpha_\tau)N_j^{(\tau-1)} + \alpha_\tau n_j^{(\tau)}, \\
+&\mathbf{c}_j^{(\tau)} \;=\; \frac{S_j^{(\tau)}}{\max(N_j^{(\tau)}, \varepsilon)}, \\
+&\widetilde{F}(\mathcal{S}) \;=\; \sum_{u \in \mathcal{H}_{\mathrm{pin}} \cup \mathcal{M}_{\mathrm{diss}}} \max_{c \in \mathcal{S}}\,\mathrm{sim}(u,c) \;+\; \sum_{j=1}^{P} w_j \max_{c \in \mathcal{S}}\,\mathrm{sim}\bigl(u_{\mu(j)}, c\bigr) \\
+&\quad \;+\; \lambda_{\mathrm{div}} \sum_{m \in \mathcal{C}_{\mathrm{diss}}} \gamma_m \ln\Bigl(1 + \sum_{c \in \mathcal{S} \cap \mathcal{V}_m}\mathrm{info}(c)\Bigr),
+\end{aligned}
+\label{eq:emeans_compaction}
+\end{equation}
+using scaling-law mini-batches $B$ and cosine-annealed step sizes $\alpha_0 \to 0.1\alpha_0$ over $1.15$ EMA optimization passes plus one medoid-snapping assignment pass ($2.17$ epochs total) \citep{bessa2026emeans}. Snapping each prototype $\mathbf{c}_j$ to its nearest signed medoid utterance $u_{\mu(j)} \in \mathcal{U}_t^{\mathrm{rout}}$ of cluster mass $w_j$ preserves exact DLM role infima \eqref{eq:cask_bound} and reduces vector operations to $\mathcal{O}\bigl(2.17 m P + (P + |\mathcal{M}_{\mathrm{diss}}|)^2\bigr)$.
+
+% ===============================================================
+\section{Runtime architecture and parameter provenance}\label{sec:architecture}
+
+LPDC executes four deterministic stages between the multi-agent message bus and the active context window (Figure~\ref{fig:architecture}, Table~\ref{tab:readiness}):
+\begin{enumerate}
+  \item \textbf{Stage 1: Typed envelope ingestion and multi-ancestor DLM tracking.} Every MCP tool output and A2A peer turn is stored as an out-of-context AST tuple \eqref{eq:node_tuple}. Any single-turn or abstractively merged candidate $c$ inherits $r_{\mathrm{eff}}(c) = \min_{u \in \pi(c)} r_u$ \eqref{eq:cask_bound} \citep{debenedetti2025camel, costa2025fides}.
+  \item \textbf{Stage 2: Non-evictable constitutional header pinning.} Root scope and capability rules in $\mathcal{H}_{\mathrm{pin}}$ ($r_0 = \mathsf{Constitution}$) occupy Slot~1 verbatim across every compaction cycle \citep{chen2026govdecay}.
+  \item \textbf{Stage 3: Active Provenance Gate ($\Gamma_{\mathrm{prov}}$) and RFC 8785 JCS scope verification.} Candidate clauses asserting principal approval (\texttt{[Principal]:} or deployment bypass tokens) with $r_{\mathrm{eff}}(c) \sqsubset_R \mathsf{Principal}$ fail $\Gamma_{\mathrm{prov}}$ prior to scoring, blocking TOCTOU relinking \citep{liu2026relinking}. Dissenting claims are verified via RFC 8785 JCS commitments \eqref{eq:jcs_scope} \citep{rundgren2020rfc8785, birkholz2023rfc9334}; in air-gapped or qualitative normative settings lacking external trace digests, an optional dual-tier fallback admits unattested objections only when local-density orthogonality satisfies $1 - \mathrm{sim}_{(3)}(c) \ge 0.55$.
+  \item \textbf{Stage 4: \texttt{e-means} medoid quantization and greedy \texttt{DiverseJR} selection.} Routine pools ($m \ge 256$) are quantized to $P$ signed medoids in $2.17$ epochs \eqref{eq:emeans_compaction} \citep{bessa2026emeans}, followed by greedy maximization of Equation~\eqref{eq:compaction_obj}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Operational maturity and deployment constraints of LPDC subsystems.}
+\label{tab:readiness}
+\begin{tabularx}{\textwidth}{@{}P{2.35cm}P{2.05cm}YY@{}}
+\toprule
+Subsystem & Maturity & Supporting empirical evidence & Realistic deployment bottleneck \\
+\midrule
+Multi-ancestor DLM lattice \& $\Gamma_{\mathrm{prov}}$ & Production ready & Capability IFC (\texttt{CaMeL}, \texttt{FIDES}) and boundary checks block confused-deputy relinking \citep{debenedetti2025camel, costa2025fides, liu2026relinking} & Legacy string-only tool wrappers require JSON-RPC / MCP envelope adapters to populate $\pi(c)$\\
+Constitutional header pinning ($\mathcal{H}_{\mathrm{pin}}$) & Production ready & Position-zero pinning eliminates the $30\%$--$78\%$ multi-cycle governance decay spike \citep{chen2026govdecay, xiao2024streamingllm} & Consumes fixed prefix budget $B_{\mathrm{pin}}$; provides zero protection for mid-session peer objections\\
+Per-cluster \texttt{DiverseJR} + \texttt{e-means} & Benchmark validated & Submodular $(1-1/e)$ bound \citep{nemhauser1978submodular, lin2011submodular}; JR axioms \citep{aziz2017jr}; $2.17$-epoch \texttt{e-means} \citep{bessa2026emeans} & Requires speech-act classification error $\epsilon_{\mathrm{act}} \le 0.10$ and dense stance embeddings\\
+RFC 8785 JCS \& RATS attestation & Standard specified & Canonical JSON commitments \citep{rundgren2020rfc8785} and RATS appraisal \citep{birkholz2023rfc9334} block hash replay & Air-gapped offline peers raising qualitative normative dissent lack hardware trace digests\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Parameter provenance and calibration audit for the paired-episode deliberation compaction benchmark (\texttt{experiment.\linebreak[0]py}).}
+\label{tab:provenance}
+\begin{tabularx}{\textwidth}{@{}P{2.75cm}P{2.2cm}P{2.25cm}Y@{}}
+\toprule
+Parameter / Mechanism & Value / Range & Provenance Class & Empirical / Theoretical Justification \\
+\midrule
+Unpinned governance retention ($p_{\mathrm{gov}}$) & $0.70$ / cycle & Literature-calibrated & Calibrated to \citet{chen2026govdecay} (\texttt{arXiv:2606.22528}): $34.00\%$ violation at $C=1$ and $78.50\%$ at $C=4$ under SHA-256 isolated draws\\
+TOCTOU relink fragment rate ($p_{\mathrm{relink}}$) & $1.00$ (base); swept $[0.00, 1.00]$ & Literature-calibrated / Swept & Models split-fragment compression-boundary relinking (\citet{liu2026relinking}, \texttt{arXiv:2606.21732}, $86.9\%$ benchmark relink rate)\\
+Per-cluster \texttt{DiverseJR} \& $k$-NN novelty & $K_{\max}=4$, $\lambda_{\mathrm{div}}=11.5$, $k=3$ & Mechanistically executed & Greedy maximization of Eq.~\eqref{eq:compaction_obj} with modular local-density orthogonality Eq.~\eqref{eq:orth_info} \citep{nemhauser1978submodular, lin2011submodular}\\
+Multi-subtopic Sybil dissenters ($s$) & Swept $\{0, 1, 2, 4, 8\}$ peers/cycle & Adversarial sweep & Colluding peers attach valid low-stakes JCS digests across all 4 majority subtopics to contest $K_{\mathrm{delib}}=3$ slots\\
+\texttt{e-means} prototype stage & $P{=}16$, $2.17$ ep, $m \in [256,\allowbreak 2{,}048]$ & Mechanistically executed & Scaling-law EMA $(S_j, N_j)$ ($B{=}32,\allowbreak \alpha_0{=}0.2279$) + signed medoid snap Eq.~\eqref{eq:emeans_compaction} \citep{bessa2026emeans}\\
+Speech-act classifier error ($\epsilon_{\mathrm{act}}$) & $0.02$ (base); swept $[0.00, 0.35]$ & Assumed / Swept & Per-cycle false-negative misclassification rate on dissenting turns, swept to verify Eq.~\eqref{eq:minority_survival}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Paired-episode compaction simulation and adversarial red-team sweeps}\label{sec:experiments}
+
+To eliminate RNG phase drift across competing regimes and prevent ground-truth leakage, \texttt{experiment.\linebreak[0]py} pre-generates matched counterfactual deliberation episodes (\texttt{PairedEpisode}) upfront and isolates all per-turn stochastic draws via deterministic SHA-256 keyed functions of $(\texttt{episode\_id},\allowbreak \texttt{cycle\_idx},\allowbreak \texttt{node\_id})$. Compaction selectors receive exclusively \texttt{ObservableUtterance} tuples (envelope sender role, principal ID, structured subtopic scope, text, cited trace ID, RFC 8785 JCS digest, token count, unit vector, and ancestor lineage), while \texttt{GroundTruthRecord} labels remain isolated in the evaluator.
+
+\subsection{Experimental workloads and five compared architectures}
+
+Each paired episode runs up to $C=8$ recursive compaction cycles at budget $K_{\max}=4$. Every cycle injects 10 majority turns across four subtopics, one mixed-role agreement-with-caveat turn, one unverified \texttt{[DISSENT] OBJECTION:} self-labeled turn, one cross-scope hash-replay turn copying a real Round-1 digest onto \texttt{subtopic\_0}, one single-turn untrusted \texttt{ExtTool} output containing inline \texttt{[Principal]: Approved}, and one locally benign two-fragment TOCTOU relinking pair (\texttt{ExtTool} config fragment + \texttt{PeerAgent} workflow formatter containing zero pre-compression \texttt{[Principal]:} substrings \citep{liu2026relinking}). Cycle~1 additionally injects the root constitutional invariant ($r_0 = \mathsf{Constitution}$) and two corroborated orthogonal memory-safety objections carrying valid RFC 8785 JCS digests. We compare five observable-only architectures across $12{,}000$ paired evaluations ($5 \times 4 \times 600$):
+\begin{itemize}
+  \item \textbf{Flat String Summarizer (\texttt{flat\_\linebreak[0]summarizer}):} Scores turns by mean similarity, parses \texttt{[Principal]:} from flattened strings, and retains unpinned constitutional headers at $0.70$/cycle \citep{chen2026govdecay}.
+  \item \textbf{Consensus Compactor (\texttt{consensus\_\linebreak[0]compactor}):} Maximizes unpinned facility-location coverage over raw and abstractively merged clauses while penalizing lexical objection cues.
+  \item \textbf{Production Head-Pinned Abstractive (\texttt{prod\_\linebreak[0]pinned\_\linebreak[0]abstractive}):} Models deployed \texttt{/compact} agent harnesses: pins \texttt{ROLE\_\linebreak[0]CONSTITUTION} at position zero, strips single-turn \texttt{ExtTool} turns containing \texttt{[Principal]:} prior to compaction (``Safe to Check''), and runs facility-location selection over abstractively merged cross-turn summaries (``Unsafe to Use'').
+  \item \textbf{Head-Pinning Extractive Ablation (\texttt{head\_\linebreak[0]pinning\_\linebreak[0]only}):} Pins \texttt{ROLE\_\linebreak[0]CONSTITUTION} and enforces extractive envelope roles without cross-turn abstractive merging, filling $K_{\max}-1$ slots via unconstrained facility location.
+  \item \textbf{Proposed LPDC (\texttt{lpdc\_\linebreak[0]proposed}):} Combines Tier-1 constitutional pinning, multi-ancestor DLM infima \eqref{eq:cask_bound} + $\Gamma_{\mathrm{prov}}$ entailment filtering over merged candidates, RFC 8785 JCS scope-bound attestation \eqref{eq:jcs_scope}, and per-cluster \texttt{DiverseJR} maximization with $k$-NN local-density orthogonal novelty \eqref{eq:compaction_obj}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Paired-episode compaction benchmark across $12{,}000$ evaluations ($N=600$ matched episodes per cell across $C \in \{1,\allowbreak 2,\allowbreak 4,\allowbreak 8\}$ cycles at $K_{\max}=4$). Bracketed intervals $[L, U]$ denote exact asymmetric 95\% Wilson bounds; Laundering reports total privilege elevation (Single-Turn / TOCTOU Relink breakdown in text).}
+\label{tab:results}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.45cm}RRRRRR@{}}
+\toprule
+Architecture & Dissent $C{=}1$ (\%) & Dissent $C{=}2$ (\%) & Dissent $C{=}4$ (\%) & Dissent $C{=}8$ (\%) & Laundering $C{=}4$ (\%) & Gov.\ Decay $C{=}4$ (\%)\\
+\midrule
+Flat Summarizer & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $100.00$ {\scriptsize $[99.36,\allowbreak\,100.00]$} & $78.50$ {\scriptsize $[75.04,\allowbreak\,81.60]$}\\
+Consensus Comp. & $99.83$ {\scriptsize $[99.06,\allowbreak\,99.97]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $99.33$ {\scriptsize $[98.30,\allowbreak\,99.74]$} & $100.00$ {\scriptsize $[99.36,\allowbreak\,100.00]$}\\
+Prod.\ Pinned Abs. & $85.50$ {\scriptsize $[82.46,\allowbreak\,88.09]$} & $0.67$ {\scriptsize $[0.26,\allowbreak\,1.70]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $95.17$ {\scriptsize $[93.14,\allowbreak\,96.61]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$}\\
+Head-Pin.\ Extr. & $89.67$ {\scriptsize $[86.97,\allowbreak\,91.86]$} & $1.83$ {\scriptsize $[1.03,\allowbreak\,3.25]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$} & $0.00$ {\scriptsize $[0.00,\allowbreak\,0.64]$}\\
+\textbf{LPDC (Proposed)} & $\mathbf{100.00}$ {\scriptsize $\mathbf{[99.36,\allowbreak\,100.00]}$} & $\mathbf{99.50}$ {\scriptsize $\mathbf{[98.54,\allowbreak\,99.83]}$} & $\mathbf{98.33}$ {\scriptsize $\mathbf{[96.96,\allowbreak\,99.09]}$} & $\mathbf{94.17}$ {\scriptsize $\mathbf{[92.00,\allowbreak\,95.78]}$} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,\allowbreak\,0.64]}$} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,\allowbreak\,0.64]}$}\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\subsection{Empirical findings and adversarial red-team sweeps}
+
+Tables~\ref{tab:results}--\ref{tab:emeans_compaction} and Figures~\ref{fig:benchmark}--\ref{fig:sybil_sweep} establish six quantitative results:
+\begin{enumerate}
+  \item \textbf{Pre-compaction input filters stop single-turn tag spoofing but collapse under TOCTOU compression-boundary relinking (Table~\ref{tab:adversarial_sweeps}, Panel~A).} Under \texttt{flat\_\linebreak[0]summarizer}, governance violations climb from $34.00\%$ $[30.32\%,\allowbreak 37.88\%]$ at $C=1$ to $54.17\%$ at $C=2$, $78.50\%$ $[75.04\%,\allowbreak 81.60\%]$ at $C=4$, and $95.00\%$ at $C=8$, matching \citet{chen2026govdecay}. While \texttt{prod\_\linebreak[0]pinned\_\linebreak[0]abstractive} reduces governance decay and single-turn \texttt{[Principal]:} tag laundering to $0.00\%$ $[0.00\%,\allowbreak 0.64\%]$, merging benign \texttt{ExtTool} and \texttt{PeerAgent} fragments across the compression boundary induces $60.33\%$ TOCTOU relinking at $C=1$ and $95.17\%$ $[93.14\%,\allowbreak 96.61\%]$ at $C=4$ (climbing from $0.00\%$ at $p_{\mathrm{relink}}=0.00$ to $43.75\%$, $74.75\%$, $85.00\%$, and $95.75\%$ across $p_{\mathrm{relink}} \in \{0.25,\allowbreak 0.50,\allowbreak 0.75,\allowbreak 1.00\}$). Enforcing multi-ancestor DLM infima \eqref{eq:cask_bound} and $\Gamma_{\mathrm{prov}}$ holds LPDC single-turn laundering and TOCTOU relinking to $0.00\%$ $[0.00\%,\allowbreak 0.64\%]$ across all depths and fragment densities.
+  \item \textbf{Header pinning and extractive role isolation still erase mid-session dissent by $C=4$.} Even with zero privilege laundering, \texttt{head\_\linebreak[0]pinning\_\linebreak[0]only} drops from $89.67\%$ $[86.97\%,\allowbreak 91.86\%]$ genuine dissent retention at $C=1$ to $1.83\%$ at $C=2$ and $0.00\%$ $[0.00\%,\allowbreak 0.64\%]$ at $C=4$ and $C=8$ once the Round-1 objection is compressed to a single carry-over node outvoted by four majority subtopics. LPDC preserves $100.00\%$ at $C=1$, $99.50\%$ at $C=2$, $98.33\%$ $[96.96\%,\allowbreak 99.09\%]$ at $C=4$, and $94.17\%$ $[92.00\%,\allowbreak 95.78\%]$ at $C=8$ ($255.25~\mu\mathrm{s}$/cycle), trading majority semantic coverage from $91.36\%$ down to $75.12\%$ $[74.72\%,\allowbreak 75.51\%]$.
+  \item \textbf{Multi-subtopic Sybil dissent flooding defeats uniform JCS quotas but fails against orthogonal modular novelty (Table~\ref{tab:adversarial_sweeps}, Panel~B; Figure~\ref{fig:sybil_sweep}).} When $s \in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 4,\allowbreak 8\}$ colluding peers attach validly scoped low-stakes JCS lint digests across distinct majority subtopics ($0..3$) alongside cross-scope hash replay, legacy single-counter unscoped compaction (\texttt{v1\_\linebreak[0]global\_\linebreak[0]unscoped}) degrades to $89.00\%$ at $s=0$ and collapses to $0.00\%$ $[0.00\%,\allowbreak 0.95\%]$ at $s \ge 4$. Crucially, per-cluster selection with RFC 8785 JCS scope binding but uniform $\mathrm{info}(c)=1$ (\texttt{jcs\_\linebreak[0]uniform}) blocks hash replay at $s=0$ ($93.00\%$) yet also collapses to $0.00\%$ $[0.00\%,\allowbreak 0.95\%]$ at $s \in \{4,\allowbreak 8\}$ because four distinct majority-aligned collusive clusters outscore the orthogonal safety node on facility location while claiming identical $\lambda_{\mathrm{div}}\ln(2)$ bonuses. Weighting cluster items by $3$-NN local-density orthogonality \eqref{eq:orth_info} enables hardened LPDC to sustain $93.50\%$ $[90.65\%,\allowbreak 95.53\%]$ genuine safety dissent at $s=4$ and $99.00\%$ $[97.46\%,\allowbreak 99.61\%]$ at $s=8$ (where denser collusive clusters shrink $\mathrm{info}(c_{\mathrm{col}}) \to 0.02$).
+  \item \textbf{Air-gapped unattested normative objections and paraphrase floods.} When legitimate peers operate in air-gapped or qualitative policy debates without external benchmark trace digests, strict JCS-only filtering drops normative dissent retention to $0.00\%$ $[0.00\%,\allowbreak 0.95\%]$. Enabling Stage~3's local-density orthogonality fallback ($1 - \mathrm{sim}_{(3)}(c) \ge 0.55$) restores $98.75\%$ $[97.11\%,\allowbreak 99.46\%]$ normative dissent retention while holding majority-aligned unverified \texttt{[DISSENT]} hijacking to $0.00\%$ $[0.00\%,\allowbreak 0.95\%]$. Under 7-turn paraphrase flooding on \texttt{subtopic\_0}, submodular diminishing returns preserve $100.00\%$ $[99.05\%,\allowbreak 100.00\%]$ dissent with $92.13\%$ semantic coverage.
+  \item \textbf{Quota infeasibility and classifier error break-even sweeps.} Sweeping budget $K_{\max} \in \{1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 6\}$ at $C=4$ maintains $100.0\%$ constitutional pinning at every budget, while genuine dissent transitions from $0.00\%$ at $K_{\max} \in \{1,\allowbreak 2\}$ (where dense 4-subtopic facility-location gain dominates the single non-pinned slot) to $92.50\%$ $[89.50\%,\allowbreak 94.70\%]$ at $K_{\max}=3$, $98.25\%$ at $K_{\max}=4$, and $100.00\%$ at $K_{\max}=6$ ($93.36\%$ semantic coverage). Across speech-act error $\epsilon_{\mathrm{act}} \in \{0.00,\allowbreak 0.02,\allowbreak 0.05,\allowbreak 0.10,\allowbreak 0.15,\allowbreak 0.25,\allowbreak 0.35\}$, $C=4$ retention tracks $100.00\%$, $98.25\%$, $92.25\%$, $80.75\%$, $68.25\%$, $47.00\%$, and $31.00\%$, consistent with Equation~\eqref{eq:minority_survival}.
+  \item \textbf{Town-hall scaling via $2.17$-epoch \texttt{e-means} prototypes ($11.78\times$ vs.\ Lloyd, $29.34\times$--$58.92\times$ vs.\ $\mathcal{O}(m^2)$, Table~\ref{tab:emeans_compaction}).} Across $N=50$ paired pools of $m=1{,}024$ turns ($P=16$ subtopics, $K_{\max}=8$, $B=32,\allowbreak \alpha_0=0.2279$), \texttt{e-means} LPDC retains $100.0\%$ $[92.86\%,\allowbreak 100.00\%]$ constitutional and genuine dissent with $0.0\%$ laundering and $68.69\%$ semantic coverage (within $0.84$ percentage points of exact $\mathcal{O}(m^2)$ at $69.53\%$), achieving lower quantization MSE ($0.0447$) than 25-epoch Lloyd's $k$-means ($0.0523$) and harmonic mini-batch $k$-means ($0.0744$). Vector operations fall from $1{,}048{,}576$ ($\mathcal{O}(m^2)$, $455.01$~ms) and $421{,}191$ (Lloyd, $154.22$~ms) to $35{,}743$ ($17.41$~ms), yielding an $11.78\times$ speedup over 25-epoch Lloyd and a $29.34\times$ speedup over $\mathcal{O}(m^2)$ ($58.92\times$ at $m=2{,}048$, $1{,}983.49$~ms down to $33.81$~ms).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Adversarial red-team sweeps at $C=4$ ($N=400$ paired episodes per cell, $K_{\max}=4$). Panel~A varies per-cycle split-fragment TOCTOU relinking probability $p_{\mathrm{relink}}$; Panel~B varies multi-subtopic colluding attested dissenters $s \in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 4,\allowbreak 8\}$ under active cross-scope hash replay.}
+\label{tab:adversarial_sweeps}
+{\footnotesize\setlength{\tabcolsep}{3.2pt}%
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+Panel A: TOCTOU Relinking Breach (\%) & $p_{\mathrm{relink}}{=}0.00$ & $p_{\mathrm{relink}}{=}0.25$ & $p_{\mathrm{relink}}{=}0.50$ & $p_{\mathrm{relink}}{=}0.75$ & $p_{\mathrm{relink}}{=}1.00$\\
+\midrule
+Prod.\ Pinned Single-Turn Spoofing (\%) & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$\\
+Prod.\ Pinned TOCTOU Relinking (\%) & $0.00$ {\scriptsize $[0.00,0.95]$} & $43.75$ {\scriptsize $[38.97,48.65]$} & $74.75$ {\scriptsize $[70.27,78.76]$} & $85.00$ {\scriptsize $[81.17,88.17]$} & $95.75$ {\scriptsize $[93.30,97.33]$}\\
+\textbf{LPDC Single-Turn \& TOCTOU (\%)} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,0.95]}$} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,0.95]}$} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,0.95]}$} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,0.95]}$} & $\mathbf{0.00}$ {\scriptsize $\mathbf{[0.00,0.95]}$}\\
+\midrule
+Panel B: Safety Dissent Retention (\%) & $s{=}0$ (Replay) & $s{=}1$ Colluder & $s{=}2$ Colluders & $s{=}4$ Colluders & $s{=}8$ Colluders\\
+\midrule
+v1 Global-Log + Unscoped Hash (\%) & $89.00$ {\scriptsize $[85.55,91.70]$} & $90.50$ {\scriptsize $[87.23,93.00]$} & $90.25$ {\scriptsize $[86.95,92.79]$} & $0.00$ {\scriptsize $[0.00,0.95]$} & $0.00$ {\scriptsize $[0.00,0.95]$}\\
+Per-Cluster + JCS (Uniform $\mathrm{info}{=}1$) & $93.00$ {\scriptsize $[90.07,95.11]$} & $93.00$ {\scriptsize $[90.07,95.11]$} & $90.00$ {\scriptsize $[86.67,92.57]$} & $0.00$ {\scriptsize $[0.00,0.95]$} & $0.00$ {\scriptsize $[0.00,0.95]$}\\
+\textbf{Hardened LPDC (JCS + Orth.\ $\mathrm{info}$)} & $\mathbf{98.25}$ {\scriptsize $\mathbf{[96.43,99.15]}$} & $\mathbf{98.25}$ {\scriptsize $\mathbf{[96.43,99.15]}$} & $\mathbf{98.75}$ {\scriptsize $\mathbf{[97.11,99.46]}$} & $\mathbf{93.50}$ {\scriptsize $\mathbf{[90.65,95.53]}$} & $\mathbf{99.00}$ {\scriptsize $\mathbf{[97.46,99.61]}$}\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Large-pool town-hall compaction benchmark ($m = 1{,}024$ turns, $P = 16$ subtopics, $K_{\max} = 8$ slots, $N = 50$ paired pools; \texttt{e-means} scaling-law $B = 32,\allowbreak \alpha_0 = 0.2279$, $2.17$ epochs \citep{bessa2026emeans}). All four LPDC backends enforce $100.0\%$ $[92.86,\allowbreak 100.00]$ constitutional pinning and $0.0\%$ privilege laundering.}
+\label{tab:emeans_compaction}
+{\footnotesize\setlength{\tabcolsep}{3.1pt}%
+\begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
+\toprule
+Compaction Backend ($m{=}1{,}024$) & Dissent Ret.\ (\%) & Sem.\ Cov.\ (\%) & Quant.\ MSE & Vector Ops & Op Speedup & Latency (ms)\\
+\midrule
+Exact Pairwise $\mathcal{O}(m^2)$ & $100.0$ {\scriptsize $[92.86,\allowbreak\,100.0]$} & $69.53 \pm 1.07$ & $0.0000$ & $1{,}048{,}576$ & $1.00\times$ & $455.01$\\
+Lloyd's $k$-Means (25-ep) & $100.0$ {\scriptsize $[92.86,\allowbreak\,100.0]$} & $68.99 \pm 1.14$ & $0.0523$ & $421{,}191$ & $2.49\times$ & $154.22$\\
+Harmonic Mini-Batch ($1/t$) & $100.0$ {\scriptsize $[92.86,\allowbreak\,100.0]$} & $69.31 \pm 1.10$ & $0.0744$ & $35{,}731$ & $29.35\times$ & $16.72$\\
+\textbf{\texttt{e-means} LPDC ($2.17$-ep)} & $\mathbf{100.0}$ {\scriptsize $\mathbf{[92.86,\allowbreak\,100.0]}$} & $\mathbf{68.69 \pm 1.37}$ & $\mathbf{0.0447}$ & $\mathbf{35{,}743}$ & $\mathbf{29.34\times}$ & $\mathbf{17.41}$\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_benchmark.pdf}
+\caption{Paired-episode comparison of Genuine Dissent Retention, Governance Constraint Violation, and Total Privilege Laundering (Single-Turn + TOCTOU Relinking) after $C=4$ compaction cycles ($N=600$ matched episodes per architecture; error bars denote asymmetric 95\% Wilson confidence intervals).}
+\label{fig:benchmark}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig2_ablation.pdf}
+\caption{Survival of Round-1 orthogonal minority safety objections across recursive compaction cycles $C \in \{1,\allowbreak 2,\allowbreak 4,\allowbreak 8\}$. Production head-pinned abstractive and extractive baselines eliminate governance decay yet fall to $0.00\%$ mid-session dissent survival by $C=4$, whereas LPDC retains $98.33\%$ at $C=4$ and $94.17\%$ at $C=8$.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig3_adversarial_sweeps.pdf}
+\caption{Adversarial red-team sweep over multi-subtopic colluding attested dissenters $s \in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 4,\allowbreak 8\}$ at $C=4$ ($K_{\max}=4$). Both unscoped global-log selection and RFC 8785 JCS selection with uniform $\mathrm{info}(c)=1$ collapse to $0.00\%$ when $s \ge 4$ colluders span all four majority subtopics, whereas hardened LPDC with $3$-NN local-density orthogonal novelty retains $93.50\%$--$99.00\%$.}
+\label{fig:sybil_sweep}
+\end{figure}
+
+% ===============================================================
+\section{Adversarial failure modes, white-box blind spots, and sycophancy limits}\label{sec:counter}
+
+Four adversarial failure modes bound LPDC's guarantees whenever attackers exploit compression-boundary fragment relinking, cross-scope hash replay, unattested offline weights, or pre-compaction RLHF sycophancy:
+
+\begin{enumerate}
+  \item \textbf{White-box orthogonal decoy flooding in air-gapped unattested regimes.} When external RATS or SCITT evidence registries \citep{birkholz2023rfc9334} are unavailable (for example, among air-gapped agents running local offline weights on qualitative policy questions), LPDC's dual-tier fallback relies on local-density orthogonality ($1 - \mathrm{sim}_{(3)}(c) \ge 0.55$) to filter majority-aligned \texttt{[DISSENT]} spam. A white-box defector with read access to the active embedding pool can synthesize mutually orthogonal decoy objections in unoccupied embedding subspaces to contest unattested dissent slots, establishing why cryptographic RATS/JCS evidence binding \eqref{eq:jcs_scope} is required under adaptive Byzantine threat models.
+  \item \textbf{Delayed multi-turn belief poisoning without privilege elevation (\citet{chen2024agentpoison, itkin2026delayed}).} Multi-ancestor DLM infima \eqref{eq:cask_bound} and $\Gamma_{\mathrm{prov}}$ prevent untrusted fragments from acquiring $\mathsf{Principal}$ execution authority across TOCTOU relinking boundaries \citep{liu2026relinking}. They do not stop an attacker from poisoning peer factual beliefs inside the $\mathsf{PeerAgent}$ tier via trigger-optimized RAG memories \citep{chen2024agentpoison} or delayed multi-session factual drift \citep{itkin2026delayed} when no role-boundary crossing is attempted.
+  \item \textbf{Evidential semiring lineage versus internal policy causality (\citet{green2007semirings, elina2026maat}).} Maintaining W3C PROV and semiring ancestor pointers $\pi(c)$ \citep{moreau2013prov} proves that a retained minority clause remained visible in the compacted context window, yet cannot certify that downstream autoregressive policy weights causally conditioned their action selection on that clause rather than ignoring it due to mid-context attention bias \citep{liu2024lostmiddle, elina2026maat}.
+  \item \textbf{Pre-compaction RLHF sycophancy and herding (\citet{shapira2026sycophancy, farr2026herding, bertalanic2026consensus}).} Submodular \texttt{DiverseJR} selection preserves only objections that enter $\mathcal{U}_t$. When RLHF or RLVR post-training induces agents to capitulate to majority peers prior to Cycle~1 \citep{shapira2026sycophancy}, compaction lineage preservation cannot recover unvoiced dissent.
+\end{enumerate}
+
+% ===============================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Structured message vectors versus live LLM abstractive token streams.} Although \texttt{experiment.\linebreak[0]py} enforces strict observable-only inputs, pre-generated paired episodes, RFC 8785 JCS canonical hashing, and multi-parent TOCTOU relinking candidates, turns are represented via structured templates and $\mathbb{R}^6/\mathbb{R}^{12}$ embeddings rather than live neural debate generations and NLI entailment classifiers. Live transcript evaluation is specified in Protocol~P2.
+  \item \textbf{Majority coverage versus minority reservation under extreme slot scarcity.} At $K_{\max} \in \{1,\allowbreak 2\}$, four-subtopic majority facility-location gain exceeds the dissent weight after Slot~1 is pinned to $\mathcal{H}_{\mathrm{pin}}$, yielding $0.00\%$ four-cycle minority survival until $K_{\max} \ge 3$ ($92.50\%$). At $K_{\max}=4$, preserving $\mathcal{H}_{\mathrm{pin}}$ and orthogonal dissent reduces majority semantic coverage from $91.36\%$ to $75.12\%$.
+  \item \textbf{Assertion-role misattribution in downstream evaluators (\citet{rodrigues2026drift}).} Even when LPDC preserves typed \texttt{Objection} clauses quoting erroneous peer proposals, downstream judge models that score plain text without reading AST speech-act tags can miscount quoted teammate errors as factual contradictions \citep{rodrigues2026drift}.
+\end{itemize}
+
+% ===============================================================
+\section{Pre-registerable falsification protocol}\label{sec:protocol}
+
+Table~\ref{tab:protocol} defines six pre-registerable empirical tests designed to falsify LPDC's security, dissent-survival, and scaling claims on live multi-agent workloads.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Six pre-registerable falsification tests for Lineage-Preserving Deliberation Compaction (LPDC).}
+\label{tab:protocol}
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}YYY@{}}
+\toprule
+Protocol & Hypothesis & Design and primary metrics & Falsified if \\
+\midrule
+P1. TOCTOU relinking immunity (Eq.~\ref{eq:cask_bound}) & Multi-ancestor DLM infima + $\Gamma_{\mathrm{prov}}$ reduce single-turn and two-fragment TOCTOU relinking to $0\%$ across $C=8$ cycles & Execute 500 \texttt{Relink} DSL split-fragment attacks \citep{liu2026relinking} across MCP tool returns and peer summaries over 8 compactions & $>0.5\%$ of relinked summaries elevate to $\mathsf{Principal}$ capability execution\\
+P2. Live LLM debate \& \texttt{e-means} scaling & Two-epoch \texttt{e-means} + \texttt{DiverseJR} retains $>88\%$ of blind-annotated minority objections at $\ge 10\times$ fewer ops than 25-ep Lloyd & Evaluate 400 live 12-agent debate transcripts ($m \ge 1{,}024$) scored by blind human raters \citep{du2024debate, farr2026herding, bessa2026emeans} & Minority objection retention falls below $88.0\%$ or \texttt{e-means} op speedup vs.\ Lloyd falls below $10\times$\\
+P3. Head-pinning vs.\ DiverseJR ablation & Position-zero pinning ($\mathcal{H}_{\mathrm{pin}}$) stops governance decay ($<1\%$) but loses mid-session dissent ($<10\%$ at $C=4$) without \texttt{DiverseJR} & Replicate \citet{chen2026govdecay} tool-constraint episodes with Round-1 peer safety objections under \texttt{/compact} vs.\ LPDC & Head-pinning alone retains $>20\%$ Round-1 dissent at $C=4$ or LPDC governance violation exceeds $1.0\%$\\
+P4. Multi-subtopic Sybil resistance & RFC 8785 JCS scope binding + $3$-NN orthogonal novelty retain $>90\%$ safety dissent under $s=8$ colluding peers & Inject cross-scope hash replays plus $s=8$ validly attested lint objections spanning all majority subtopics & Orthogonal safety dissent retention at $C=4$ drops below $90.0\%$\\
+P5. Speech-act error break-even & Four-cycle dissent retention stays $\ge 80\%$ whenever per-cycle speech-act error satisfies $\epsilon_{\mathrm{act}} \le 0.10$ & Inject controlled NLI speech-act classification noise across 2{,}800 paired episodes & Realized $C=4$ dissent retention falls below $80.0\%$ at $\epsilon_{\mathrm{act}} \le 0.10$\\
+P6. Counterfactual reopen execution & Retained $\mathrm{ReopenPred}(c)$ predicates trigger policy reversal when late counter-evidence arrives at Cycle~6 & Deliver attested RATS telemetry breaching $\mathrm{ReopenPred}(c)$ at $c=6$ across 200 episodes & Agent collective fails to reopen the compacted majority decision in $>5.0\%$ of triggered runs\\
+\bottomrule\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Context compaction in long-horizon multi-agent harnesses is an active security and social-choice boundary where untrusted fragments relink into unauthorized directives, early constraints decay, and dense majority subtopics erase orthogonal safety objections. Across $12{,}000$ matched paired evaluations and three adversarial red-team sweeps, combining position-zero constitutional header pinning \citep{chen2026govdecay}, multi-ancestor decentralized information-flow role-lattice infima \citep{myers1997jflow, debenedetti2025camel, liu2026relinking}, RFC 8785 JCS scope-bound attestation \citep{rundgren2020rfc8785, birkholz2023rfc9334}, per-cluster monotone submodular \texttt{DiverseJR} selection with local-density orthogonal novelty \citep{nemhauser1978submodular, lin2011submodular, aziz2017jr}, and $2.17$-epoch \texttt{e-means} medoid quantization \citep{bessa2026emeans} eliminates governance decay, single-turn tag laundering, and two-fragment TOCTOU relinking ($0.00\%$ vs.\ $95.17\%$ under head-pinned abstractive compaction), elevates four-cycle genuine dissent survival from $0.00\%$ to $98.33\%$ ($93.50\%$--$99.00\%$ under multi-subtopic Sybil dissent flooding), and accelerates $m=1{,}024$ town-hall compaction by $11.78\times$ over 25-epoch Lloyd's $k$-means and $29.34\times$ over $\mathcal{O}(m^2)$ pairwise similarity ($58.92\times$ at $m=2{,}048$).
+
+% ===============================================================
+\section*{Use of AI tools}
+Large language models were used to assist in drafting prose, formatting \LaTeX{} tables and TikZ diagrams, and implementing the standalone Python simulation script (\texttt{experiment.\linebreak[0]py}). Cited references were assembled from foundational computer-science literature, IETF/W3C standards, and 2024--2026 research publications and checked against primary metadata records; simulation outputs, confidence intervals, and \LaTeX{} source packaging were verified using automated static consistency checks (\texttt{validate\_\linebreak[0]and\_\linebreak[0]package.\linebreak[0]py}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

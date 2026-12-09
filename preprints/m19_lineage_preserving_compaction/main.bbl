@@ -1,0 +1,256 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+
+\bibitem[An et~al.(2026)An, Feng, and Yin]{an2026speccompact}
+Yulu An, Yifei Feng, and Xiangyang Yin.
+\newblock {SpecCompact}: Accelerating {LLM} agent context compaction with {Slot-Parallel} semantic speculative verification.
+\newblock arXiv preprint arXiv:2611.06876, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.06876}.
+
+\bibitem[Aziz et~al.(2017)Aziz, Brill, Conitzer, Elkind, Freeman, and
+  Walsh]{aziz2017jr}
+Haris Aziz, Markus Brill, Vincent Conitzer, Edith Elkind, Rupert Freeman, and
+  Toby Walsh.
+\newblock Justified representation in {Approval-Based} committee voting.
+\newblock Social Choice and Welfare, 48(2):461--485, 2017.
+\newblock URL \url{https://doi.org/10.1007/s00355-016-1019-3}.
+
+\bibitem[Bertalani{\v{c}} and
+  Fortuna(2026)]{bertalanic2026consensus}
+Bla{\v{z}} Bertalani{\v{c}} and Carolina Fortuna.
+\newblock The cost of consensus: Isolated {Self-Correction} prevails over
+  unguided homogeneous {Multi-Agent} debate.
+\newblock arXiv preprint arXiv:2605.00914, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.00914}.
+
+\bibitem[Bessa et~al.(2026)Bessa, Mazar{\'e}, Szilvasy, Cabannes, Touvron, Picard, Douze, and J{\'e}gou]{bessa2026emeans}
+Swann Bessa, Pierre-Emmanuel Mazar{\'e}, Gergely Szilvasy, Loic Cabannes, Hugo Touvron, David Picard, Matthijs Douze, and Herv{\'e} J{\'e}gou.
+\newblock {e-means}: Outperforming {k}-means (in {One-Tenth} the epochs).
+\newblock arXiv preprint arXiv:2611.09501, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.09501}.
+
+\bibitem[Birkholz et~al.(2023)Birkholz, Thaler, Richardson, Smith, and Pan]{birkholz2023rfc9334}
+Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan.
+\newblock Remote {ATtestation} {procedureS} ({RATS}) architecture.
+\newblock RFC 9334, Internet Engineering Task Force (IETF), 2023.
+\newblock URL \url{https://doi.org/10.17487/RFC9334}.
+
+\bibitem[Carbonell and Goldstein(1998)]{carbonell1998mmr}
+Jaime Carbonell and Jade Goldstein.
+\newblock The use of {MMR}, {Diversity-Based} reranking for reordering documents and producing summaries.
+\newblock In \emph{Proceedings of the 21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval}, pages 335--336, 1998.
+\newblock URL \url{https://doi.org/10.1145/290941.291025}.
+
+\bibitem[Chen(2026)]{chen2026govdecay}
+Shiyang Chen.
+\newblock Governance decay: How context compaction silently erases safety
+  constraints in {Long-Horizon} {LLM} agents.
+\newblock arXiv preprint arXiv:2606.22528, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.22528}.
+
+\bibitem[Chen et~al.(2024)Chen, Xiang, Xiao, Song, and Li]{chen2024agentpoison}
+Zhaorun Chen, Zhen Xiang, Chaowei Xiao, Dawn Song, and Bo~Li.
+\newblock {AgentPoison}: {Red-Teaming} {LLM} agents via poisoning memory or knowledge bases.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.12784}.
+
+\bibitem[Costa et~al.(2025)Costa, K{\"o}pf, Kolluri, Paverd, Russinovich,
+  Salem, Tople, Wutschitz, and Zanella-B{\'e}guelin]{costa2025fides}
+Manuel Costa, Boris K{\"o}pf, Aashish Kolluri, Andrew Paverd, Mark Russinovich,
+  Ahmed Salem, Shruti Tople, Lukas Wutschitz, and Santiago
+  Zanella-B{\'e}guelin.
+\newblock Securing {AI} agents with {Information-Flow} control ({FIDES}).
+\newblock arXiv preprint arXiv:2505.23643, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.23643}.
+
+\bibitem[Debenedetti et~al.(2025)Debenedetti, Shumailov, Fan, Hayes, Carlini,
+  Fabian, Kern, Shi, Terzis, and Tram{\`e}r]{debenedetti2025camel}
+Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini,
+  Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian
+  Tram{\`e}r.
+\newblock Defeating prompt injections by design ({CaMeL}).
+\newblock arXiv preprint arXiv:2503.18813, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.18813}.
+
+\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and Mordatch]{du2024debate}
+Yilun Du, Shuang Li, Antonio Torralba, Joshua~B. Tenenbaum, and Igor Mordatch.
+\newblock Improving factuality and reasoning in language models through multiagent debate.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2305.14325}.
+
+\bibitem[Eliav(2026)]{eliav2026divergence}
+Netanel Eliav.
+\newblock The cognitive divergence: {AI} context windows, human attention
+  decline, and the delegation feedback loop.
+\newblock arXiv preprint arXiv:2603.26707, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.26707}.
+
+\bibitem[Elina(2026)]{elina2026maat}
+Uliana Elina.
+\newblock Maat: Independent deterministic {Contract-Based} governance for
+  {Multi-Agent} {LLM} workflows.
+\newblock arXiv preprint arXiv:2609.34017, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.34017}.
+
+\bibitem[Farr et~al.(2026)Farr, Cruickshank, Starbird, and
+  West]{farr2026herding}
+David Farr, Iain Cruickshank, Kate Starbird, and Jevin West.
+\newblock The cost of consensus: Malignant epistemic herding and adaptive
+  gating in distributed {Multi-Agent} search.
+\newblock arXiv preprint arXiv:2605.06988, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.06988}.
+
+\bibitem[Green et~al.(2007)Green, Karvounarakis, and
+  Tannen]{green2007semirings}
+Todd~J. Green, Grigoris Karvounarakis, and Val Tannen.
+\newblock Provenance semirings.
+\newblock ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database Systems
+  (PODS), pages 31--40, 2007.
+\newblock URL \url{https://doi.org/10.1145/1265530.1265535}.
+
+\bibitem[Hardy(1988)]{hardy1988confused}
+Norm Hardy.
+\newblock The confused deputy (or why capabilities might have been invented).
+\newblock ACM SIGOPS Operating Systems Review, 22(4):36--38, 1988.
+\newblock URL \url{https://doi.org/10.1145/54289.871709}.
+
+\bibitem[Itkin(2026)]{itkin2026delayed}
+Igor Itkin.
+\newblock Delayed verification destabilizes {Multi-Agent} {LLM} belief:
+  Instability thresholds and optimal corrector placement.
+\newblock arXiv preprint arXiv:2606.27409, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.27409}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Wu, Lin, Yang, and Qiu]{jiang2023llmlingua}
+Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, and Lili Qiu.
+\newblock {LLMLingua}: Compressing prompts for accelerated inference of large language models.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 13358--13376, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.05736}.
+
+\bibitem[Lai et~al.(2026)Lai, Zhong, Liu, Li, Wang, Yang, Zhao,
+  Tang, and Fan]{lai2026clasharness}
+Yuxiang Lai, Jike Zhong, Chengzhi Liu, Ming Li, Haonan Wang, Xiaofeng Yang,
+  Liang Zhao, Youbao Tang, and Ruixi Fan.
+\newblock {CLASHarness}: Benchmarking {Multi-Agent} conflict in computer use
+  via a controllable and verifiable generation pipeline.
+\newblock arXiv preprint arXiv:2610.19128, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.19128}.
+
+\bibitem[Lin and Bilmes(2011)]{lin2011submodular}
+Hui Lin and Jeff Bilmes.
+\newblock A class of submodular functions for document summarization.
+\newblock In \emph{Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies (ACL-HLT)}, pages 510--520, 2011.
+\newblock URL \url{https://aclanthology.org/P11-1052/}.
+
+\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and Liang]{liu2024lostmiddle}
+Nelson~F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang.
+\newblock Lost in the middle: How language models use long contexts.
+\newblock \emph{Transactions of the Association for Computational Linguistics}, 12:157--173, 2024.
+\newblock URL \url{https://arxiv.org/abs/2307.03172}.
+
+\bibitem[Liu et~al.(2026)Liu, Zhang, and She]{liu2026relinking}
+Zesen Liu, Zihan Zhang, and Dongdong She.
+\newblock Safe to check, unsafe to use: Relinking at the compression boundary of {LLM} agents.
+\newblock arXiv preprint arXiv:2606.21732, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.21732}.
+
+\bibitem[Min et~al.(2023)Min, Krishna, Lyu, Lewis, Yih, Koh, Iyyer,
+  Zettlemoyer, and Hajishirzi]{min2023factscore}
+Sewon Min, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wen-tau Yih, Pang~Wei Koh,
+  Mohit Iyyer, Luke Zettlemoyer, and Hannaneh Hajishirzi.
+\newblock {FActScore}: Fine-grained atomic evaluation of factual precision in
+  long form text generation.
+\newblock Conference on Empirical Methods in Natural Language Processing
+  (EMNLP), pages 12076--12100, 2023.
+\newblock URL \url{https://aclanthology.org/2023.emnlp-main.741/}.
+
+\bibitem[Moreau and Missier(2013)]{moreau2013prov}
+Luc Moreau and Paolo Missier.
+\newblock {PROV-DM}: The {PROV} data model.
+\newblock W3C Recommendation, 2013.
+\newblock URL \url{https://www.w3.org/TR/prov-dm/}.
+
+\bibitem[Myers and Liskov(1997)]{myers1997jflow}
+Andrew~C. Myers and Barbara Liskov.
+\newblock A decentralized model for information flow control.
+\newblock Proceedings of the ACM Symposium on Operating Systems Principles
+  (SOSP), pages 129--142, 1997.
+\newblock URL \url{https://doi.org/10.1145/268998.266669}.
+
+\bibitem[Nemhauser et~al.(1978)Nemhauser, Wolsey, and
+  Fisher]{nemhauser1978submodular}
+George~L. Nemhauser, Laurence~A. Wolsey, and Marshall~L. Fisher.
+\newblock An analysis of approximations for maximizing submodular set
+  functions---{I}.
+\newblock Mathematical Programming, 14(1):265--294, 1978.
+\newblock URL \url{https://doi.org/10.1007/BF01588971}.
+
+\bibitem[Packer et~al.(2023)Packer, Wooders, Lin, Fang, Patil, Stoica, and Gonzalez]{packer2023memgpt}
+Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir~G. Patil, Ion Stoica, and Joseph~E. Gonzalez.
+\newblock {MemGPT}: Towards {LLMs} as operating systems.
+\newblock arXiv preprint arXiv:2310.08560, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.08560}.
+
+\bibitem[Qian et~al.(2025)Qian, Xie, Wang, Liu, Dang, Du, Chen, Yang, Liu, and
+  Sun]{qian2025macnet}
+Chen Qian, Zihao Xie, Yifei Wang, Wei Liu, Yufan Dang, Zhuoyun Du, Weize Chen,
+  Cheng Yang, Zhiyuan Liu, and Maosong Sun.
+\newblock Scaling {Large-Language-Model-Based} {Multi-Agent} collaboration
+  ({MacNet}).
+\newblock International Conference on Learning Representations (ICLR), 2025.
+\newblock URL \url{https://arxiv.org/abs/2406.07155}.
+
+\bibitem[Rodrigues(2026)]{rodrigues2026drift}
+Carson Rodrigues.
+\newblock A contradiction judge counted reported teammate errors as hallucinations: An {Assertion-Aware} {Re-Score} of one {Multi-Agent} {LLM} harness.
+\newblock arXiv preprint arXiv:2606.21666, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.21666}.
+
+\bibitem[Rundgren et~al.(2020)Rundgren, Jordan, and Erdtman]{rundgren2020rfc8785}
+Anders Rundgren, Bret Jordan, and Samuel Erdtman.
+\newblock {JSON} canonicalization scheme ({JCS}).
+\newblock RFC 8785, Internet Engineering Task Force (IETF), 2020.
+\newblock URL \url{https://doi.org/10.17487/RFC8785}.
+
+\bibitem[Shapira et~al.(2026)Shapira, Benade, and
+  Procaccia]{shapira2026sycophancy}
+Itai Shapira, Gerdus Benade, and Ariel~D. Procaccia.
+\newblock How {RLHF} amplifies sycophancy.
+\newblock arXiv preprint arXiv:2602.01002, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.01002}.
+
+\bibitem[Shi et~al.(2025)Shi, He, Wang, Wu, Li, Guo, and Song]{shi2025progent}
+Tianneng Shi, Jingxuan He, Zhun Wang, Linyu Wu, Hongwei Li, Wenbo Guo, and Dawn Song.
+\newblock Progent: Securing {AI} agents with privilege control.
+\newblock arXiv preprint arXiv:2504.11703, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.11703}.
+
+\bibitem[Sorensen et~al.(2024)Sorensen, Moore, Fisher, Gordon,
+  Mireshghallah, Rytting, Ye, Jiang, Lu, Dziri, Althoff, and
+  Choi]{sorensen2024pluralistic}
+Taylor Sorensen, Jared Moore, Jillian Fisher, Mitchell Gordon, Niloofar
+  Mireshghallah, Christopher~Michael Rytting, Andre Ye, Liwei Jiang, Ximing Lu,
+  Nouha Dziri, Tim Althoff, and Yejin Choi.
+\newblock A roadmap to pluralistic alignment.
+\newblock International Conference on Machine Learning (ICML),
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2402.05070}.
+
+\bibitem[Wu et~al.(2025)Wu, Roesner, Kohno, Zhang, and Iqbal]{wu2025isolategpt}
+Yuhao Wu, Franziska Roesner, Tadayoshi Kohno, Ning Zhang, and Umar Iqbal.
+\newblock {IsolateGPT}: An execution isolation architecture for {LLM}-based
+  agentic systems.
+\newblock Network and Distributed System Security Symposium (NDSS), 2025.
+\newblock URL \url{https://arxiv.org/abs/2403.04960}.
+
+\bibitem[Xiao et~al.(2024)Xiao, Tian, Chen, Han, and Lewis]{xiao2024streamingllm}
+Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis.
+\newblock Efficient streaming language models with attention sinks.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2309.17453}.
+\end{thebibliography}
