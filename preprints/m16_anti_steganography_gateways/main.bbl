@@ -1,0 +1,257 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+
+\bibitem[Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan,
+  Madry, et~al.]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, et~al.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.11926}.
+
+\bibitem[Belrose et~al.(2023)Belrose, Schneider-Joseph, Ravfogel, Cotterell,
+  Raff, and Biderman]{belrose2023leace}
+Nora Belrose, David Schneider-Joseph, Shauli Ravfogel, Ryan Cotterell, Edward
+  Raff, and Stella Biderman.
+\newblock {LEACE}: Perfect linear concept erasure in closed form.
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.03819}.
+
+\bibitem[Birkholz et~al.(2023)Birkholz, Thaler, Richardson, Smith, and Pan]{birkholz2023rfc9334}
+Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan.
+\newblock Remote {ATtestation} {procedureS} ({RATS}) architecture.
+\newblock RFC 9334, Internet Engineering Task Force (IETF), 2023.
+\newblock URL \url{https://doi.org/10.17487/RFC9334}.
+
+\bibitem[Cachin(2004)]{cachin2004stego}
+Christian Cachin.
+\newblock An {Information-Theoretic} model for steganography.
+\newblock \emph{Information and Computation}, 192(1):41--56, 2004.
+\newblock URL \url{https://doi.org/10.1016/j.ic.2004.02.003}.
+
+\bibitem[Chen et~al.(2025)Chen, Benton, Radhakrishnan, Uesato,
+  Denison, Schulman, et~al.]{chen2025faithfulness}
+Yanda Chen, Joe Benton, Ansh Radhakrishnan, Jonathan Uesato, Carson Denison,
+  John Schulman, et~al.
+\newblock Reasoning models don't always say what they think,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2505.05410}.
+
+\bibitem[Cover and Thomas(2006)]{cover2006elements}
+Thomas~M. Cover and Joy~A. Thomas.
+\newblock \emph{Elements of Information Theory}.
+\newblock Wiley-Interscience, 2nd edition, 2006.
+\newblock URL \url{https://doi.org/10.1002/047174882X}.
+
+\bibitem[Das and Roy(2026)]{das2026safecontext}
+Akash Das and Ishan Roy.
+\newblock Safe context switching for agents in the wild: Mitigating subspace
+  interference via orthogonal adaptation.
+\newblock International Conference on Learning Representations (ICLR) /
+  arXiv:2610.05219, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.05219}.
+
+\bibitem[David and Fomin(2026)]{david2026prompted}
+Elad David and Max Fomin.
+\newblock Prompted to discriminate: Generalizing {Malicious-Input} probes in
+  the wild.
+\newblock Advances in Neural Information Processing Systems (NeurIPS) /
+  arXiv:2610.02413, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.02413}.
+
+\bibitem[Debenedetti et~al.(2025)Debenedetti, Shumailov, Fan, Hayes, Carlini,
+  Fabian, Kern, Shi, Terzis, and Tram{\`e}r]{debenedetti2025camel}
+Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini,
+  Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian
+  Tram{\`e}r.
+\newblock Defeating prompt injections by design ({CaMeL}).
+\newblock arXiv preprint arXiv:2503.18813, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.18813}.
+
+\bibitem[Denning(1976)]{denning1976lattice}
+Dorothy~E. Denning.
+\newblock A lattice model of secure information flow.
+\newblock Communications of the ACM, 19(5):236--243, 1976.
+\newblock URL \url{https://doi.org/10.1145/360051.360056}.
+
+\bibitem[El~Yagoubi et~al.(2026)El~Yagoubi, Badu-Marfo, and Al~Mallah]{elyagoubi2026agentleak}
+Faouzi El~Yagoubi, Godwin Badu-Marfo, and Ranwa Al~Mallah.
+\newblock {AgentLeak}: A {Full-Stack} benchmark for privacy leakage in {Multi-Agent} {LLM} systems.
+\newblock arXiv preprint arXiv:2602.11510, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.11510}.
+
+\bibitem[Ferreira et~al.(2026)Ferreira, Aziz, and
+  Titov]{ferreira2026outofsight}
+Pedro Ferreira, Wilker Aziz, and Ivan Titov.
+\newblock Does {Out-of-Sight} equal {Out-of-Mind} in {CoT} monitorability?,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2608.04928}.
+
+\bibitem[Fisk et~al.(2003)Fisk, Fisk, Papadopoulos, and Neil]{fisk2003warden}
+Gina Fisk, Mike Fisk, Christos Papadopoulos, and Joshua Neil.
+\newblock Eliminating steganography in {Internet} traffic with active wardens.
+\newblock International Workshop on Information Hiding (IH), LNCS 2578, pages
+  18--35, 2003.
+\newblock URL \url{https://doi.org/10.1007/3-540-36415-3_2}.
+
+\bibitem[Fu et~al.(2026)Fu, Min, Zhang, Yan, Dai, Ouyang, and Wang]{fu2026c2c}
+Tianyu Fu, Zihan Min, Hanling Zhang, Jichao Yan, Guohao Dai, Wanli Ouyang, and
+  Yu~Wang.
+\newblock {Cache-to-Cache}: Direct semantic communication between large
+  language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2026/hash/474ada926b331d78f06d95e8913111cc-Abstract-Conference.html}.
+
+\bibitem[Goguen and Meseguer(1982)]{goguen1982noninterference}
+Joseph~A. Goguen and Jos{\'e} Meseguer.
+\newblock Security policies and security models.
+\newblock IEEE Symposium on Security and Privacy, pages 11--20, 1982.
+\newblock URL \url{https://doi.org/10.1109/SP.1982.10014}.
+
+\bibitem[Guan et~al.(2026)Guan, Wang, Carroll, Dou, Wei,
+  Williams, et~al.]{guan2026monitoring}
+Melody Guan, Miles Wang, Micah Carroll, Zehao Dou, Annie Wei, Marcus Williams,
+  et~al.
+\newblock Monitoring monitorability.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2512.18311}.
+
+\bibitem[Haskins et~al.(2026)Haskins, Chughtai, and
+  Engels]{haskins2026obfuscation}
+Reilly Haskins, Bilal Chughtai, and Joshua Engels.
+\newblock Training on documents about monitoring leads to {CoT} obfuscation,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2605.15257}.
+
+\bibitem[Kaptchuk et~al.(2021)Kaptchuk, Jois, Green, and
+  Rubin]{kaptchuk2021meteor}
+Gabriel Kaptchuk, Tushar~M. Jois, Matthew Green, and Aviel~D. Rubin.
+\newblock Meteor: Cryptographically secure steganography for realistic
+  distributions.
+\newblock ACM SIGSAC Conference on Computer and Communications Security (CCS),
+  pages 1529--1544, 2021.
+\newblock URL \url{https://doi.org/10.1145/3460120.3484550}.
+
+\bibitem[Korbak et~al.(2025)Korbak, Balesni, Barnes, Bengio,
+  Benton, Bloom, et~al.]{korbak2025cotmonitorability}
+Tomek Korbak, Mikita Balesni, Elizabeth Barnes, Yoshua Bengio, Joe Benton,
+  Joseph Bloom, et~al.
+\newblock Chain of thought monitorability: A new and fragile opportunity for
+  {AI} safety, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.11473}.
+
+\bibitem[Motwani et~al.(2024)Motwani, Baranchuk, Strohmeier, Bolina, Torr,
+  Hammond, and Schroeder~de Witt]{motwani2024secret}
+Sumeet~Ramesh Motwani, Mikhail Baranchuk, Martin Strohmeier, Vijay Bolina,
+  Philip H.~S. Torr, Lewis Hammond, and Christian Schroeder~de Witt.
+\newblock Secret collusion among {AI} agents: {Multi-Agent} deception via
+  steganography.
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.07510}.
+
+\bibitem[Pang et~al.(2026)Pang, Smith, and
+  Zheng]{pang2026codetta}
+Qi~Pang, Virginia Smith, and Wenting Zheng.
+\newblock Codetta: {High-Capacity}, keyless, and undetectable {Multi-Agent}
+  collusion.
+\newblock IACR Cryptology ePrint Archive, Report 2218 / arXiv:2609.28900,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2609.28900}.
+
+\bibitem[Ravfogel et~al.(2020)Ravfogel, Elazar, Gonen, Twiton, and
+  Goldberg]{ravfogel2020inlp}
+Shauli Ravfogel, Yanai Elazar, Hila Gonen, Michael Twiton, and Yoav Goldberg.
+\newblock Null it out: Guarding protected attributes by iterative nullspace
+  projection ({INLP}).
+\newblock Proceedings of the Association for Computational Linguistics (ACL),
+  pages 7237--7256, 2020.
+\newblock URL \url{https://aclanthology.org/2020.acl-main.647/}.
+
+\bibitem[Rice(1953)]{rice1953classes}
+Henry~Gordon Rice.
+\newblock Classes of recursively enumerable sets and their decision problems.
+\newblock \emph{Transactions of the American Mathematical Society}, 74(2):358--366, 1953.
+\newblock URL \url{https://doi.org/10.1090/S0002-9947-1953-0053041-6}.
+
+\bibitem[Roger and Greenblatt(2023)]{roger2023preventing}
+Fabien Roger and Ryan Greenblatt.
+\newblock Preventing language models from hiding their reasoning.
+\newblock arXiv preprint arXiv:2310.18512, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.18512}.
+
+\bibitem[Rundgren et~al.(2020)Rundgren, Jordan, and Erdtman]{rundgren2020rfc8785}
+Anders Rundgren, Bret Jordan, and Samuel Erdtman.
+\newblock {JSON} canonicalization scheme ({JCS}).
+\newblock RFC 8785, Internet Engineering Task Force (IETF), 2020.
+\newblock URL \url{https://doi.org/10.17487/RFC8785}.
+
+\bibitem[Schroeder~de Witt et~al.(2023)Schroeder~de Witt, Sokota, Kolter, Foerster, and Strohmeier]{dewitt2023mec}
+Christian Schroeder~de Witt, Samuel Sokota, J.~Zico Kolter, Jakob Foerster, and Martin Strohmeier.
+\newblock Perfectly secure steganography using minimum entropy coupling.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2210.14889}.
+
+\bibitem[Shen et~al.(2025)Shen, Yan, Zhang, Hu, Du, and
+  He]{shen2025codi}
+Zhenyi Shen, Hanqi Yan, Linhai Zhang, Zhanghao Hu, Yali Du, and Yulan He.
+\newblock {CODI}: Compressing {Chain-of-Thought} into continuous space via
+  {Self-Distillation}.
+\newblock In \emph{Proceedings of the Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 677--693, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.21074}.
+
+\bibitem[Simmons(1984)]{simmons1984prisoners}
+Gustavus~J. Simmons.
+\newblock The prisoners' problem and the subliminal channel.
+\newblock In \emph{Advances in Cryptology: Proceedings of Crypto 83}, pages 51--67. Plenum Press, 1984.
+\newblock URL \url{https://doi.org/10.1007/978-1-4684-4730-9_5}.
+
+\bibitem[Tailor(2025)]{tailor2025whisper}
+Om~Tailor.
+\newblock Audit the whisper: Detecting steganographic collusion in
+  {Multi-Agent} {LLMs}.
+\newblock arXiv preprint arXiv:2510.04303, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.04303}.
+
+\bibitem[Willard and Louf(2023)]{willard2023outlines}
+Brandon~T. Willard and R{\'e}mi Louf.
+\newblock Efficient guided generation for large language models.
+\newblock arXiv preprint arXiv:2307.09702, 2023.
+\newblock URL \url{https://arxiv.org/abs/2307.09702}.
+
+\bibitem[Young(2026)]{young2026lietome}
+Richard~J. Young.
+\newblock Lie to me: How faithful is {Chain-of-Thought} reasoning in reasoning models?
+\newblock arXiv preprint arXiv:2603.22582, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.22582}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Tang, Ju, Duan, and
+  Liu]{zhang2025latenttokens}
+Yuyi Zhang, Boyu Tang, Tianjie Ju, Sufeng Duan, and Gongshen Liu.
+\newblock Do latent tokens think? a causal and adversarial analysis of
+  {Chain-of-Continuous-Thought}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.21711}.
+
+\bibitem[Zhao et~al.(2026)Zhao, Li, Zhang, and Sun]{zhao2026clawguard}
+Wei Zhao, Zhe Li, Peixin Zhang, and Jun Sun.
+\newblock {ClawGuard}: A runtime security framework for {Tool-Augmented} {LLM} agents against indirect prompt injection.
+\newblock arXiv preprint arXiv:2604.11790, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.11790}.
+
+\bibitem[Zou et~al.(2026)Zou, Qiu, Li, Yang, Tieu, Lu,
+  et~al.]{zou2026latentmas}
+Jiaru Zou, Ruizhong Qiu, Gaotang Li, Xiyuan Yang, Katherine Tieu, Pan Lu,
+  et~al.
+\newblock Latent collaboration in {Multi-Agent} systems.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2511.20639}.
+\end{thebibliography}

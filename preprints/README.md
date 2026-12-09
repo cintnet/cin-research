@@ -17,6 +17,7 @@ Every package passes `100/100` static arXiv moderation, statistical-interval (ex
 - **`M05` (`m05_digital_footprint_reclamation`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m05_digital_footprint_reclamation/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m05_digital_footprint_reclamation.pdf`).
 - **`M10` (`m10_second_internet_quic_fabric`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m10_second_internet_quic_fabric/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m10_second_internet_quic_fabric.pdf`).
 - **`CIN-Sampled-Replay-Auditing` (`m15_pcc_sampled_replay`):** Proof-carrying receipts, VRF sampled deterministic replay, Becker stake thresholds, and $\lceil \log_2 T \rceil$ Merkle bisection (`main.tex`, `main.bbl`, `references.bib`, `python preprints/m15_pcc_sampled_replay/experiment.py`, JSON outputs, vector PDF figures, and compiled PDF `m15_pcc_sampled_replay.pdf` — Zenodo DOI [`10.5281/zenodo.24710287`](https://doi.org/10.5281/zenodo.24710287)).
+- **`M16` (`m16_anti_steganography_gateways`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m16_anti_steganography_gateways/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m16_anti_steganography_gateways.pdf`).
 - **`M43` (`m43_fluid_division_of_labour`):** LaTeX source (`main.tex`, `main.bbl`, `references.bib`), zero-dependency Python benchmark (`python preprints/m43_fluid_division_of_labour/experiment.py`), JSON outputs, vector PDF figures, and compiled manuscript (`m43_fluid_division_of_labour.pdf`).
 
 ## Reproducing Results
@@ -33,5 +34,6 @@ python preprints/m03_uncertainty_inversion_gate/experiment.py
 python preprints/m05_digital_footprint_reclamation/experiment.py
 python preprints/m10_second_internet_quic_fabric/experiment.py
 python preprints/m15_pcc_sampled_replay/experiment.py
+python preprints/m16_anti_steganography_gateways/experiment.py
 python preprints/m43_fluid_division_of_labour/experiment.py
 ```

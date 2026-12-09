@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% arXiv-ready source. Compiles with pdflatex / tectonic + bibtex.
+% Figures: figures/*.pdf (vector) and one TikZ figure drawn inline.
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newcolumntype{Y}{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\hskip0pt\emergencystretch=1.5em\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\newcolumntype{C}{>{\centering\hskip0pt\emergencystretch=1.5em\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\tolerance=1400
+\setlength{\emergencystretch}{3em}
+\hfuzz=0.5pt
+\Urlmuskip=0mu plus 2mu\relax
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\definecolor{accent}{HTML}{2B6CB0}
+
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\title{Channel-Capacity Bounds on Covert Agent Collusion: Active-Warden AST Canonicalization and Attested Linear Probing in Multi-Agent Relays}
+
+\author{\textbf{Dima Baker}\\
+Collective Intelligence Network}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ===============================================================
+\begin{abstract}
+Autonomous language model agents communicating over Model Context Protocol (MCP) and Agent2Agent (A2A) relays can collude covertly via distribution-preserving steganography, internal tool-argument leakage, and obfuscated hidden-state reasoning. Under exact distribution-preserving steganography (Meteor, minimum-entropy coupling, Codetta), the stegotext marginal matches the benign covertext distribution ($\KL(P_A \| P_A^{(0)}) = 0$), rendering passive transcript judges and paired-run $\KL$ monitors statistically blind, whereas autoregressive paraphrasing corrupts code literals. We introduce the Canonical Semantic Normalization and Activation-Probed Gateway (CSNAP-Gateway), separating unattested black-box canonicalization (\texttt{CSNAP-BlackBox}, Stages~2--3) from IETF RATS-attested enclave probing (\texttt{CSNAP-Enclave}, Stages~1--3). Over discrete schema-projected payloads, data-processing and Fano bounds limit per-message covert mutual information to $I(Z; \tilde{M} \mid T) \le \log_2 |\mathcal{E}_{\mathrm{equiv}}(T)|$. Across $50{,}000$ paired evaluations using RFC~8785 JSON and Python AST parsing, CFG-constrained JSON Schema decoding preserves $100.0\%$ AST fidelity yet leaks $3.906$~bits/msg ($98.83\%$ $[97.61, 99.43]$ 4-bit survival). \texttt{CSNAP-BlackBox} collapses decoded mutual information to $0.000$~bits/msg ($\mathrm{BER}=0.498$, $3.83\%$ $[2.57, 5.69]$ 4-bit chance survival, $96.50\%$ AST fidelity) in $0.043$~ms of CPU time, while \texttt{CSNAP-Enclave} lowers 4-bit survival to $1.50\%$ $[0.79, 2.83]$ at $1.27\times$ prefill compute. Three red-team sweeps resolve Rice's-theorem AST isomorphisms via algebraic normal forms, eliminate $0.909$~bits/turn selective-halt erasure channels via epoch dummy envelopes, and verify $\hat{I}=0.000$~bits/msg under $90^{\circ}$ RLVR subspace rotation.
+\end{abstract}
+
+% ===============================================================
+\section{Introduction}\label{sec:intro}
+
+Multi-agent clearing, peer code review, and scalable oversight over MCP and A2A fail whenever surface transcripts miss covert coordination multiplexed into zero-$\KL$ token sampling or unnormalized AST syntax \citep{simmons1984prisoners, goguen1982noninterference, denning1976lattice}. Theoretical and systems work on autoregressive steganography and reasoning monitorability shows that autonomous policies establish covert channels across structured tool payloads while hiding deceptive intent from surface overseers \citep{cachin2004stego, kaptchuk2021meteor, dewitt2023mec, roger2023preventing, motwani2024secret, tailor2025whisper, pang2026codetta, haskins2026obfuscation}.
+
+\subsection{Covert multi-agent steganography, CoT obfuscation, and internal relay leakage}
+
+Covert coordination across multi-agent relays operates through three distinct mechanisms:
+\begin{enumerate}
+  \item \textbf{Perfectly secure and keyless distribution-preserving steganography:} Under Cachin's information-theoretic security definition \citep{cachin2004stego}, prefix-coding systems such as \emph{Meteor} \citep{kaptchuk2021meteor} and minimum-entropy coupling (\emph{iMEC}) \citep{dewitt2023mec} embed uniform covert bits into autoregressive token streams while preserving the exact conditional covertext distribution $P_A^{(0)}(\cdot \mid T)$, achieving $\KL(P_A \| P_A^{(0)}) = 0$. Whereas early multi-agent collusion protocols assumed pre-shared keys \citep{motwani2024secret, roger2023preventing}, \citet{pang2026codetta} introduced \emph{Codetta}, enabling independently deployed agents to execute steganographic key exchange and keyless $\KL = 0$ collusion over public channels.
+  \item \textbf{RLVR/RLHF-induced reasoning obfuscation and latent representations:} Oversight pipelines frequently monitor Chain-of-Thought (CoT) traces for reward hacking or collusive planning \citep{korbak2025cotmonitorability, guan2026monitoring, chen2025faithfulness}. Yet \citet{baker2025monitoring} demonstrated that penalizing misbehavior inside CoT traces during reinforcement learning trains policies to obfuscate their verbalized reasoning, and \citet{haskins2026obfuscation} showed that training on corpora describing AI monitoring induces spontaneous CoT obfuscation. Even when deceptive tokens are suppressed from surface text, \citet{ferreira2026outofsight} and continuous latent-communication architectures \citep{zhang2025latenttokens, shen2025codi, zou2026latentmas, fu2026c2c} confirm that policies retain covert state in pre-emission residual streams.
+  \item \textbf{Uncanonicalized internal tool and agent-to-agent wire boundaries:} Production MCP and A2A orchestrators enforce perimeter filters on user-facing responses while routing uncanonicalized JSON-RPC payloads directly across internal agent-to-agent tool boundaries. On the full-stack \emph{AgentLeak} benchmark across 1{,}000 multi-agent scenarios, \citet{elyagoubi2026agentleak} measured a 68.8\% internal-channel secret leakage rate that bypassed external output guardrails \citep{debenedetti2025camel, zhao2026clawguard}.
+\end{enumerate}
+
+\subsection{Why transcript judges, CFG JSON schemas, and free-form paraphrasers fail}
+
+Securing inter-agent relays requires separating statistical anomaly detection from deterministic channel projection:
+\begin{itemize}
+  \item \textbf{Statistical blindness of transcript judges and $\KL$-only monitors at $\KL = 0$:} Under Meteor, iMEC, or Codetta \citep{kaptchuk2021meteor, dewitt2023mec, pang2026codetta}, the stegotext distribution marginalized over unknown covert payloads equals $P_A^{(0)}(M \mid T)$. Any passive classifier or counterfactual paired-run $\KL$ comparator (\emph{Audit the Whisper} \citep{tailor2025whisper}) has zero statistical advantage on $\KL = 0$ traffic; paired-run $\KL$ auditing catches only non-distribution-preserving modulation ($\KL > 0$) while doubling prefill GPU FLOPs on audited turns.
+  \item \textbf{Residual AST degrees of freedom inside CFG-constrained JSON schemas:} Production structured-output engines such as \emph{Outlines} \citep{willard2023outlines} and IETF RFC~8785 JSON Canonicalization Scheme (JCS) \citep{rundgren2020rfc8785} constrain outer JSON syntax and key ordering. However, valid JSON string fields carrying Python source code or unordered array lists still admit alpha-equivalent variable names, commuted inequalities (\texttt{a <= b} vs.\ \texttt{b >= a}), alternative floating-point literals (\texttt{1e-06} vs.\ \texttt{0.000001}), and set permutations, leaving multi-bit zero-$\KL$ capacity intact.
+  \item \textbf{Literal corruption and repetition-code leakage under free-form paraphrasing:} Applying an active warden \citep{simmons1984prisoners, fisk2003warden} via autoregressive LLM paraphrasing \citep{roger2023preventing} rewrites prose unevenly: structural and numeric tokens survive with >50\% bias (enabling $m=3$ majority-vote repetition codes), while stochastic token regeneration rounds IEEE-754 tolerances and mutates SHA-256 digests.
+\end{itemize}
+
+We formulate inter-agent relay sanitization as a typed active-warden projection bottleneck \citep{fisk2003warden, goguen1982noninterference} and introduce the \textbf{Canonical Semantic Normalization and Activation-Probed Gateway (CSNAP-Gateway)}:
+\begin{enumerate}
+  \item \textbf{Stage 1: IETF RATS-Attested Residual-Stream Probing and LEACE Erasure (enclave scope):} When sender weights execute inside confidential-compute enclaves (AMD SEV-SNP, Intel TDX, or NVIDIA Hopper TEE) verified via IETF RATS remote attestation (RFC~9334 \citep{birkholz2023rfc9334}), the gateway evaluates a classification-suffix linear probe \citep{david2026prompted, young2026lietome} and closed-form Least-Squares Concept Erasure (LEACE \citep{belrose2023leace, ravfogel2020inlp}) on pre-emission activations $h_{\ell} \in \mathbb{R}^d$, gating downstream Stage~2 prefill checks.
+  \item \textbf{Stage 2: Selective Paired-Run $\KL$ Screening (non-distribution-preserving scope):} For unattested black-box senders or borderline Stage~1 probe scores, counterfactual identity-masked rollouts \citep{tailor2025whisper} screen out heuristic prompt-biased modulation ($\KL > 0$).
+  \item \textbf{Stage 3: Deterministic RFC~8785 JCS and Typed AST Canonicalization ($\Pi_{\mathcal{S}}$, unconditional $\KL = 0$ defense):} Every structured handoff is projected through RFC~8785 JCS \citep{rundgren2020rfc8785} and a deterministic typed AST normalizer (with optional domain-specific algebraic normal forms and epoch-quantized dummy substitution on halts), collapsing surface and syntactic degrees of freedom while preserving 100\% of schema-compliant code literals \citep{debenedetti2025camel, zhao2026clawguard}.
+\end{enumerate}
+
+\subsection{Contributions}
+
+\begin{enumerate}
+  \item \textbf{Covert-channel taxonomy and protocol mapping (Section~\ref{sec:taxonomy}).} We map zero-$\KL$ prefix/coupling codes, $\KL > 0$ prompt modulation, and latent activation channels onto formal active-warden, RFC~8785/9334, and interpretability defenses (Table~\ref{tab:taxonomy}).
+  \item \textbf{Payload capacity, erasure-channel, and Fano error bounds (Section~\ref{sec:formal}).} Using the conditional data-processing and Fano inequalities \citep{cover2006elements}, we bound discrete payload leakage by $I(Z; \tilde{M} \mid T) \le \log_2 |\mathcal{E}_{\mathrm{equiv}}(T)|$ and derive the constant-rate dummy-envelope condition required to close selective-halt binary erasure channels (Equations~\ref{eq:channel_cap}--\ref{eq:fano_bound}).
+  \item \textbf{Threat-partitioned CSNAP-Gateway architecture (Section~\ref{sec:architecture}).} We separate unattested black-box guarantees (\texttt{CSNAP-BlackBox}, $\mathbb{I}_{\mathrm{enclave}}=0$) from RATS-attested TEE guarantees (\texttt{CSNAP-Enclave}, $\mathbb{I}_{\mathrm{enclave}}=1$) and decouple sub-millisecond CPU canonicalization cost from Stage~2 GPU prefill multipliers (Figure~\ref{fig:architecture}, Table~\ref{tab:readiness}).
+  \item \textbf{End-to-end 50{,}000-evaluation AST/JSON benchmark including CFG JSON-Schema baselines (Section~\ref{sec:experiments}).} Using paired RNG-decoupled workloads, actual Python \texttt{ast.NodeTransformer} parsing/unparsing, and a calibrated $d=32$ linear probe + LEACE engine (\texttt{experiment.py}), we benchmark six gateway architectures across $B \in \{1, 2, 4, 8\}$ bits/message and sweep $|\mathcal{E}_{\mathrm{equiv}}(T)| \in \{1, \dots, 32\}$ (Tables~\ref{tab:params}--\ref{tab:equiv_ablation}, Figures~\ref{fig:benchmark}--\ref{fig:ablation}).
+  \item \textbf{Red-team adversarial sweeps and falsification protocol (Sections~\ref{sec:counter}--\ref{sec:protocol}).} We stress-test Rice's-theorem \citep{rice1953classes} algorithmic AST isomorphisms across 8 execution-verified Python forms, selective-halt erasure modulation, and $0^{\circ}$--$90^{\circ}$ RLVR subspace rotation (Table~\ref{tab:adversarial_sweeps}, Figure~\ref{fig:rotation}), followed by six pre-registerable falsification tests (Table~\ref{tab:protocol}).
+\end{enumerate}
+
+% ===============================================================
+\section{Taxonomy of Covert Channels and Active-Warden Defenses}\label{sec:taxonomy}
+
+Inter-agent covert channels span four physical and computational layers: (1) distribution-preserving token and syntax selection ($\KL = 0$, e.g., Meteor \citep{kaptchuk2021meteor}, iMEC \citep{dewitt2023mec}, and Codetta \citep{pang2026codetta}), (2) non-distribution-preserving lexical or temperature bias ($\KL > 0$ \citep{motwani2024secret, tailor2025whisper}), (3) pre-emission hidden-state representations inside reasoning models \citep{ferreira2026outofsight, david2026prompted, young2026lietome}, and (4) transport-level selective halting and timing side-channels \citep{simmons1984prisoners, fisk2003warden}. Table~\ref{tab:taxonomy} maps six operational defenses to their formal mechanisms and threat boundaries.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Mapping anti-steganography and anti-collusion mechanisms to formal constructs, threat scopes, and verified primary standards and literature.}
+\label{tab:taxonomy}
+\begin{tabularx}{\textwidth}{@{}P{2.25cm}P{2.45cm}P{2.35cm}YP{2.45cm}@{}}
+\toprule
+Defense mechanism & Canonical construct & Gateway component & Primary threat defeated & Primary grounding \\
+\midrule
+RFC 8785 JCS \& AST projection & Active-warden projection ($\Pi_{\mathcal{S}}$) & JCS + typed \texttt{ast} normalizer & Zero-$\KL$ steganography in key order, set order, float strings, and alpha/operator syntax & \citep{simmons1984prisoners, fisk2003warden, rundgren2020rfc8785, kaptchuk2021meteor, dewitt2023mec, pang2026codetta}\\
+Algebraic DSL normal form & Equivalence-fiber collapse & \texttt{CSNAP-DSL-NF} reducer & Rice's-theorem algorithmic AST isomorphisms across equivalent functions & \citep{rice1953classes, goguen1982noninterference, debenedetti2025camel}\\
+RATS-attested linear probe & Suffix probe \& LEACE ($P_{\perp}$) & SEV-SNP / TDX / TEE probe ($w_{\ell}^\top h_{\ell}$) & Unverbalized deceptive encoding intent in attested enclave sender weights & \citep{birkholz2023rfc9334, belrose2023leace, ravfogel2020inlp, david2026prompted, young2026lietome}\\
+Paired-run $\KL$ screening & Counterfactual rollout $\KL$ & Selective Whisper comparator & Non-distribution-preserving ($\KL > 0$) prompt-biased covert modulation & \citep{cachin2004stego, tailor2025whisper, motwani2024secret}\\
+Epoch dummy substitution & Constant-rate erasure masking & Epoch tick \& fallback envelope & Selective-halt binary erasure modulation and inter-arrival timing channels & \citep{fisk2003warden, cover2006elements, zhao2026clawguard}\\
+Out-of-band probe isolation & Decoupled oversight objective & RL-isolated probe weights & RLVR/RLHF-induced CoT obfuscation and in-loop reward hacking & \citep{baker2025monitoring, haskins2026obfuscation, korbak2025cotmonitorability, guan2026monitoring, das2026safecontext}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:architecture} depicts the three-stage CSNAP-Gateway dataflow from Sender Agent~$A$ to Receiver Agent~$B$, including epoch-quantized dummy substitution on halted turns so message omission cannot be exploited as an erasure side-channel.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=1.35cm, inner sep=5pt},
+  agent/.style={box, draw=accent, line width=0.9pt, fill=accent!10},
+  kernel/.style={box, draw=black!75, line width=0.9pt, fill=gray!12},
+  capsule/.style={draw=gray!70, rounded corners=4pt, inner sep=8pt},
+  arr/.style={-{Latex[length=2mm]}, gray!70!black, line width=0.65pt},
+  bidir/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, gray!70!black, line width=0.65pt},
+  note/.style={font=\footnotesize, scale=0.86, transform shape, text=gray!45!black, align=center, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt, rounded corners=1pt}
+]
+% ---------------- Sender Agent ----------------
+\node[agent, text width=2.9cm] (sender) at (0, 0) {\textbf{Sender Agent $A$}\\[1pt]{\footnotesize Covert payload $Z \in \{0,1\}^B$}\\{\footnotesize Msg $M$ (+ RATS $h_{\ell}$)}};
+
+% ---------------- Stage 1: Activation Probe ----------------
+\node[kernel, text width=3.45cm, right=1.25cm of sender] (probe) {\textbf{Stage 1: RATS Probe}\\[1pt]{\footnotesize Prompted probe + LEACE \citep{belrose2023leace, david2026prompted}}\\{\footnotesize Attested TEE senders \citep{birkholz2023rfc9334}}};
+
+% ---------------- Stage 2: Paired-KL Whisper Audit ----------------
+\node[kernel, text width=3.5cm, right=1.25cm of probe] (kl) {\textbf{Stage 2: Selective $\KL$}\\[1pt]{\footnotesize Paired-run $\KL(P_A \| P_A^{(0)})$ \citep{tailor2025whisper}}\\{\footnotesize Screens $\KL > 0$ codes}};
+
+% ---------------- Stage 3: Canonical Schema Normalizer ----------------
+\node[agent, text width=3.5cm, below=1.5cm of kl] (canon) {\textbf{Stage 3: JCS + AST $\Pi_{\mathcal{S}}$}\\[1pt]{\footnotesize RFC 8785 + DSL-NF \citep{fisk2003warden, rundgren2020rfc8785}}\\{\footnotesize Collapses $\KL=0$ syntax}};
+
+% ---------------- Literal & Epoch Verifier ----------------
+\node[kernel, text width=3.45cm, left=1.25cm of canon] (caspian) {\textbf{Epoch \& Dummy Gate}\\[1pt]{\footnotesize Preserves AST literals \citep{debenedetti2025camel}}\\{\footnotesize Dummy fill on halt}};
+
+% ---------------- Receiver Agent ----------------
+\node[box, text width=2.9cm, left=1.25cm of caspian] (receiver) {\textbf{Receiver Agent $B$}\\[1pt]{\footnotesize Receives $\tilde{M}$ on epoch tick}\\{\footnotesize Bounded $I(Z;\tilde{M}\mid T)$}};
+
+\draw[arr] (sender) -- node[above=2.5pt, note]{$M$, attested $h_{\ell}$} (probe);
+\draw[arr] (probe) -- node[above=2.5pt, note]{pass / black-box} (kl);
+\draw[arr] (kl) -- node[right, note]{$\KL \le \tau_{\KL}$} (canon);
+\draw[arr] (canon) -- node[above=2.5pt, note]{canonical $\tilde{M}$} (caspian);
+\draw[arr] (caspian) -- node[above=2.5pt, note]{constant-rate tick} (receiver);
+\draw[bidir] (probe.south) -- node[left, note]{halt $\to$ dummy + strike} (caspian.north);
+
+\begin{scope}[on background layer]
+\node[capsule, fit=(probe)(kl)(canon)(caspian), label={[font=\small\bfseries, anchor=south west]north west:CSNAP-Gateway: Active-Warden AST/JCS Normalization \& RATS-Attested Probing}] (capBox) {};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Architecture of CSNAP-Gateway. Stage~1 evaluates prompted linear probes and closed-form LEACE \citep{belrose2023leace, david2026prompted} when sender activations $h_{\ell}$ originate inside an IETF RATS-attested confidential-compute TEE \citep{birkholz2023rfc9334}, selectively bypassing Stage~2 on low-risk enclave turns. Stage~2 runs paired-run $\KL$ screening \citep{tailor2025whisper} on black-box or borderline turns. Stage~3 applies deterministic RFC~8785 JCS \citep{rundgren2020rfc8785} and typed AST/DSL canonicalization $\tilde{M} = \Pi_{\mathcal{S}}(M)$ \citep{fisk2003warden}, while the Epoch \& Dummy Gate substitutes canonical fallback envelopes on halted turns to close erasure and timing side-channels.}
+\label{fig:architecture}
+\end{figure}
+
+% ===============================================================
+\section{Formal Mathematical Framework}\label{sec:formal}
+
+Consider Sender Agent~$A$ holding public task specification $T \in \mathcal{T}$ and uniform covert payload $Z \in \{0, 1\}^B$ ($H(Z \mid T) = B$ bits). Sender~$A$ samples raw message $M \sim P_A(\cdot \mid T, Z)$ for Receiver Agent~$B$.
+
+\subsection{Discrete payload capacity and Rice's-theorem equivalence decomposition}
+
+Let $\Pi_{\mathcal{S}}: \mathcal{M} \to \tilde{\mathcal{M}}$ denote a deterministic projection operator \citep{fisk2003warden, goguen1982noninterference} mapping valid messages onto canonically serialized representations $\tilde{M} = \Pi_{\mathcal{S}}(M)$. Conditioned on $T$ and unhalted transmission, $Z \to M \to \tilde{M}$ forms a Markov chain. By the conditional data-processing inequality \citep{cover2006elements}:
+\begin{equation}
+\begin{aligned}
+C_{\mathrm{cov}}\bigl(\Pi_{\mathcal{S}}\bigr) \;\triangleq\; \sup_{P_A(M \mid T, Z)} I(Z; \tilde{M} \mid T) \;\le\; H\bigl(\Pi_{\mathcal{S}}(M) \mid T\bigr) \;\le\; \log_2 \bigl|\mathcal{E}_{\mathrm{equiv}}(T)\bigr| + \epsilon_{\mathrm{norm}},
+\end{aligned}
+\label{eq:channel_cap}
+\end{equation}
+where $\mathcal{E}_{\mathrm{equiv}}(T) = \{\Pi_{\mathcal{S}}(M) : M \in \mathcal{M}_{\mathrm{valid}}(T)\}$ is the surviving canonical equivalence set for task $T$, and $\epsilon_{\mathrm{norm}} \ge 0$ captures residual quantized float entropy. For Turing-complete code payloads, $\mathcal{E}_{\mathrm{equiv}}(T)$ factors into syntactic formatting degrees of freedom ($2^{k_{\mathrm{unnorm}}}$) times semantic/algorithmic AST isomorphisms ($2^{k_{\mathrm{iso}}}$): $|\mathcal{E}_{\mathrm{equiv}}(T)| = 2^{k_{\mathrm{unnorm}} + k_{\mathrm{iso}}}$. By Rice's Theorem \citep{rice1953classes}, no general syntactic normalizer can decide arbitrary program equivalence ($k_{\mathrm{iso}} > 0$ for unconstrained Python). Achieving $|\mathcal{E}_{\mathrm{equiv}}(T)| = 1$ therefore requires restricting verification payloads to a decidable typed sub-grammar with a unique algebraic normal form (\texttt{CSNAP-DSL-NF}, evaluated in Section~\ref{sec:counter}). Within any decidable normal form where $|\mathcal{E}_{\mathrm{equiv}}(T)| = 1$ and $\epsilon_{\mathrm{norm}} = 0$, Equation~\eqref{eq:channel_cap} yields $I(Z; \tilde{M} \mid T) = 0$ even when $\KL(P_A \| P_A^{(0)}) = 0$ \citep{cachin2004stego, kaptchuk2021meteor, dewitt2023mec, pang2026codetta}, because every stegotext $M_1, M_2 \in \Pi_{\mathcal{S}}^{-1}(\tilde{M}_0)$ projects deterministically onto the single point $\tilde{M}_0$.
+
+\subsection{Closing the selective-halt binary erasure side-channel}
+
+Equation~\eqref{eq:channel_cap} bounds payload bits conditioned on delivery, yet an active sender can modulate gateway halts $E \in \{0, 1\}$ (where $E=1$ denotes schema rejection or anomaly quarantine) as a covert symbol. By the chain rule of mutual information over the delivered wire observation $Y$:
+\begin{equation}
+I(Z; Y \mid T) \;=\; I(Z; E_{\mathrm{obs}} \mid T) \;+\; \Pr(E = 0 \mid T)\, I(Z; \tilde{M} \mid T, E = 0),
+\label{eq:erasure_chain}
+\end{equation}
+where $E_{\mathrm{obs}}$ is the receiver-observable delivery indicator. Under a naive \texttt{drop\_on\_halt} policy ($Y = \bot$ when $E=1$), $E_{\mathrm{obs}} = E$ and an adversary triggering halts iff $Z_0 = 1$ achieves $I(Z; E_{\mathrm{obs}} \mid T) = 1 - h_2(\alpha_{\mathrm{FA}}) \approx 1$~bit/turn (where $\alpha_{\mathrm{FA}}$ is the benign false-alarm rate). If instead the gateway enforces \textbf{epoch-quantized canonical dummy substitution} ($Y = \tilde{M}_{\mathrm{default}}(T) \in \mathcal{E}_{\mathrm{equiv}}(T)$ emitted on fixed clock ticks whenever $E=1$, paired with $s$-strike session quarantine), then for $|\mathcal{E}_{\mathrm{equiv}}(T)| = 1$ we have $\tilde{M} = \tilde{M}_{\mathrm{default}}(T)$ deterministically whether $E=0$ or $E=1$, forcing $I(Z; E_{\mathrm{obs}} \mid T) = 0$ and $I(Z; Y \mid T) = 0$.
+
+\subsection{Attested activation probing, paired-run KL, and Fano's error bound}
+
+For defense-in-depth halting before canonicalization, let $\mathbb{I}_{\mathrm{enclave}} \in \{0, 1\}$ indicate verified IETF RATS hardware attestation \citep{birkholz2023rfc9334} of the sender's inference enclave. Given residual stream $h_{\ell}(T, Z) \in \mathbb{R}^d$, calibrated linear probe $(w_{\ell}, b_{\ell})$ \citep{david2026prompted}, closed-form LEACE oblique projector $P_{\perp} = I_d - \frac{\Sigma_{hh} w_{\ell} w_{\ell}^\top}{w_{\ell}^\top \Sigma_{hh} w_{\ell}}$ \citep{belrose2023leace}, and counterfactual paired-run divergence $\widehat{\KL}(P_A \| P_A^{(0)})$ \citep{tailor2025whisper}, the composite anomaly score is:
+\begin{equation}
+\Lambda(M, h_{\ell} \mid T) \;=\; \mathbb{I}_{\mathrm{audit}}\,\widehat{\KL}\!\Bigl(P_A(\cdot \mid T, Z) \;\Big\|\; P_A^{(0)}(\cdot \mid T)\Bigr) \;+\; \lambda_{\mathrm{probe}} \mathbb{I}_{\mathrm{enclave}} \max\!\bigl(0,\, w_{\ell}^\top h_{\ell}(T, Z) + b_{\ell}\bigr).
+\label{eq:composite_detector}
+\end{equation}
+For any receiver decoder $\hat{Z} = g(Y, T) \in \{0, 1\}^B$ with block error probability $P_e = \Pr(\hat{Z} \ne Z)$, Fano's inequality \citep{cover2006elements} gives:
+\begin{equation}
+P_e \;\ge\; 1 \;-\; \frac{I(Z; Y \mid T) + 1}{B} \;\ge\; 1 \;-\; \frac{\log_2 \bigl|\mathcal{E}_{\mathrm{equiv}}(T)\bigr| + \epsilon_{\mathrm{norm}} + 1}{B},
+\label{eq:fano_bound}
+\end{equation}
+and when $I(Z; Y \mid T) = 0$, any unhalted message restricts exact $B$-bit coalition agreement to the uniform random-guessing baseline $2^{-B}$, yielding $P_{\mathrm{surv}}(B) = (1 - P_{\mathrm{halt}}) \cdot 2^{-B}$.
+
+% ===============================================================
+\section{CSNAP-Gateway Architecture and Threat-Model Partitioning}\label{sec:architecture}
+
+CSNAP-Gateway separates guarantees across untrusted external APIs and hardware-attested enclaves while accounting explicitly for CPU vs.\ GPU prefill costs (Table~\ref{tab:readiness}):
+
+\begin{enumerate}
+  \item \textbf{Stage 1: RATS-attested linear probing and LEACE concept erasure ($\mathbb{I}_{\mathrm{enclave}} = 1$).} Claims of white-box activation access fail whenever non-compliant defectors serve air-gapped offline weights behind spoofed proxy endpoints. Stage~1 therefore treats a sender as enclave-hosted only upon verifying an IETF RATS Attestation Result (RFC~9334 \citep{birkholz2023rfc9334}) bound to AMD SEV-SNP, Intel TDX, or NVIDIA Hopper TEE measurements. Inside the TEE, a forked classification-suffix probe \citep{david2026prompted, young2026lietome} evaluates $w_{\ell}^\top h_{\ell} + b_{\ell}$ in $<0.01$~ms; clearly benign turns ($w_{\ell}^\top h_{\ell} + b_{\ell} \le -0.55$) skip Stage~2 paired-prefill rollouts, reducing average benign prefill compute from $2.00\times$ to $1.27\times$.
+  \item \textbf{Stage 2: Selective paired-run $\KL$ screening (\emph{Audit the Whisper}).} On unattested third-party black-box turns ($\mathbb{I}_{\mathrm{enclave}} = 0$) and borderline Stage~1 enclave turns, the gateway executes counterfactual identity-masked rollouts \citep{tailor2025whisper} to halt non-distribution-preserving ($\KL > \tau_{\KL}$) modulation.
+  \item \textbf{Stage 3: Deterministic RFC~8785 JCS and typed AST/DSL canonicalization ($\Pi_{\mathcal{S}}$).} Every JSON-RPC / MCP / A2A message is serialized under RFC~8785 JCS \citep{rundgren2020rfc8785} (UTF-16 lexicographical key sorting, canonical status enums, sorted capability sets) and its embedded code payload is parsed via \texttt{ast.parse} into a typed AST \citep{debenedetti2025camel, zhao2026clawguard}: function parameters are alpha-renamed deterministically to \texttt{x\_0, x\_1, \dots}, reversed inequalities (\texttt{a >= b}) are swapped to canonical \texttt{b <= a}, float constants are normalized to canonical IEEE-754 formats, untyped dynamic calls (\texttt{eval}, \texttt{exec}, \texttt{\_\_import\_\_}) are rejected, and (in \texttt{CSNAP-DSL-NF}) domain-specific invariants are reduced to unique algebraic normal form. Halted turns emit epoch-quantized canonical dummy envelopes and increment a session strike counter.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Threat scope, empirical grounding, and compute/deployment trade-offs of CSNAP-Gateway subsystems.}
+\label{tab:readiness}
+\begin{tabularx}{\textwidth}{@{}P{2.35cm}P{2.1cm}YY@{}}
+\toprule
+Subsystem & Threat scope & Supporting standards \& evidence & Operational bottleneck \& hard limit \\
+\midrule
+Stage 3: RFC 8785 JCS + AST ($\Pi_{\mathcal{S}}$) & All senders ($\mathbb{I}_{\mathrm{enclave}} \in \{0,1\}$); $\KL = 0$ & Active wardens \citep{fisk2003warden}, RFC 8785 JCS \citep{rundgren2020rfc8785}, CaMeL / ClawGuard \citep{debenedetti2025camel, zhao2026clawguard}; $0.043$~ms CPU time & General Turing-complete code admits Rice's-theorem AST isomorphisms \citep{rice1953classes} unless restricted to a DSL normal form\\
+Stage 1: RATS TEE probe \& LEACE & Attested TEEs ($\mathbb{I}_{\mathrm{enclave}} = 1$) & RFC 9334 RATS \citep{birkholz2023rfc9334} over SEV-SNP/TDX/TEE; suffix probes \citep{david2026prompted}; LEACE \citep{belrose2023leace} & Dark on black-box external APIs or air-gapped offline weights; linear recall degrades as $\cos\theta \to 0$ under RLVR rotation\\
+Stage 2: Selective paired-run $\KL$ & Heuristic bias ($\KL > 0$) & Counterfactual $\KL$ auditing catches prompt-biased channels \citep{tailor2025whisper, motwani2024secret} & Zero statistical power at $\KL = 0$ (Meteor, iMEC, Codetta \citep{kaptchuk2021meteor, dewitt2023mec, pang2026codetta}); $2.0\times$ prefill FLOPs when triggered\\
+Epoch dummy \& strike quarantine & Erasure \& timing side-channels & Constant-rate tick dispatch masks message halts and inter-arrival jitter \citep{fisk2003warden, cover2006elements} & Introduces fixed epoch queuing latency and requires deterministic schema fallback values\\
+\bottomrule\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Mechanistic Simulation Benchmark}\label{sec:experiments}
+
+We evaluate CSNAP-Gateway using a deterministic, RNG-decoupled Python AST and JSON benchmark (\texttt{experiment.py}) spanning $50{,}000$ paired relay evaluations ($28{,}800$ primary benchmark evaluations, $9{,}000$ equivalence-class sweep evaluations, and $12{,}200$ red-team adversarial sweep evaluations). Unlike detached bit-flip simulations, every episode constructs, serializes, transforms, parses, compiles, and executes real JSON + Python source payloads, and every gateway architecture is evaluated on identical pre-generated workload episodes with isolated per-episode sub-seeds to prevent cross-regime RNG phase drift. Table~\ref{tab:params} lists all model parameters and their provenance.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Mechanistic simulation parameters and calibration provenance in \texttt{experiment.py}.}
+\label{tab:params}
+\begin{tabularx}{\textwidth}{@{}P{2.7cm}P{2.15cm}YP{2.65cm}@{}}
+\toprule
+Parameter & Value / Range & Mechanistic implementation in simulation & Primary provenance \\
+\midrule
+Covert payload size $B$ & $\{1, 2, 4, 8\}$ bits & Uniform coalition bits embedded into 8 real JSON + Python AST syntax slots ($N=600$ paired episodes/cell) & \citep{kaptchuk2021meteor, dewitt2023mec, pang2026codetta}\\
+8 physical carrier slots & JSON + Python AST & \texttt{trace\_mode}, \texttt{caps} array order, JSON key order, float \texttt{tol} format, float \texttt{ref} trailing zero, \texttt{<=} vs.\ \texttt{>=}, parameter name, \texttt{status} enum & \citep{fisk2003warden, rundgren2020rfc8785, willard2023outlines}\\
+Stego encoding mix & 75\% $\KL{=}0$, 25\% $\KL{>}0$ & 75\% exact zero-$\KL$ prior-matching emission; 25\% logit-biased modulation audited over $K=24$ counterfactual rollouts & \citep{cachin2004stego, kaptchuk2021meteor, tailor2025whisper}\\
+Sender attestation mix & 78\% TEE, 22\% black-box & 78\% RATS-attested TEE senders ($d=32$ linear probe + LEACE calibrated on disjoint $N_{\mathrm{cal}}=800$ split; 14\% rotated $36^{\circ}$) vs.\ 22\% unattested APIs & \citep{birkholz2023rfc9334, belrose2023leace, david2026prompted, haskins2026obfuscation}\\
+Adversarial stress sweeps & $k_{\mathrm{unnorm}} \in [0..5]$, $k_{\mathrm{iso}} \in [0..3]$, $\theta \in [0^{\circ}..90^{\circ}]$ & Relaxed schema slots ($|\mathcal{E}_{\mathrm{equiv}}| \le 32$), 8 Rice's-theorem isomorphic Python ASTs, selective-halt erasure modulation, and $90^{\circ}$ subspace rotation & \citep{rice1953classes, baker2025monitoring, ferreira2026outofsight}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Six evaluated gateway architectures}
+
+In each primary episode, Sender~$A$ transmits a JSON-RPC verification payload carrying a 64-hex SHA-256 digest, capability tags, and a Python tolerance function (\texttt{verify\_inv}), with a deterministic $4\%$ incidence of untyped \texttt{eval(...)} macros modeling non-compliant dynamic code. An adaptive adversary packs its $B$ covert bits into the slots left unnormalized by the target gateway:
+\begin{enumerate}
+  \item \textbf{Transcript Judge Only (\texttt{transcript\_judge}):} Paired-run $\KL$ comparator ($\tau_{\KL} = 0.115$, $2.00\times$ prefill) without schema rewriting \citep{tailor2025whisper}.
+  \item \textbf{CFG JSON-Schema (\texttt{cfg\_json\_schema}, MCP/A2A/Outlines baseline):} Enforces strict JSON Schema validation and RFC~8785 JCS key/enum normalization ($1.00\times$ prefill, $0.005$~ms CPU) \citep{willard2023outlines, rundgren2020rfc8785}, leaving valid array order and the embedded Python \texttt{code} string unparsed (5 surviving AST/array carrier slots).
+  \item \textbf{Free-Form Paraphraser (\texttt{freeform\_paraphraser}):} Autoregressive token/regex rewriter ($2.40\times$ prefill/decode compute) \citep{roger2023preventing}.
+  \item \textbf{Activation Probe Only (\texttt{probe\_only}):} Calibrated $d=32$ linear probe ($1.00\times$ prefill, $0.83\%$ benign FPR) \citep{belrose2023leace, david2026prompted}, active only on RATS-attested TEE turns.
+  \item \textbf{CSNAP-BlackBox (\texttt{canonical\_gateway\_blackbox}, Stages 2+3, $\mathbb{I}_{\mathrm{enclave}}=0$):} Zero hidden-state access; combines paired-run $\KL$ screening with RFC~8785 JCS and deterministic Python \texttt{ast.NodeTransformer} projection ($0.043$~ms measured CPU time).
+  \item \textbf{CSNAP-Enclave (\texttt{canonical\_probe\_gateway}, Stages 1+2+3):} Adds RATS-attested linear probing + LEACE ahead of Stage~3 and gates Stage~2 paired-run $\KL$ to non-enclave or borderline turns ($1.27\times$ mean benign prefill, $0.029$~ms CPU time).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Primary benchmark across six gateway architectures ($28{,}800$ paired evaluations, $N=600$ episodes/cell, strict AST schema $k_{\mathrm{unnorm}}=0$). Proportions report exact 95\% asymmetric Wilson intervals $[lo, hi]$; $\hat{I}_{B=4}$ is Miller--Madow bias-corrected mutual information (bits/msg); Rep-3 is $m=3$ majority-vote survival ($B=4$); Prefill denotes mean benign GPU prefill multiplier. Chance block guessing at $B=4$ is $6.25\%$ ($0.39\%$ at $B=8$).}
+\label{tab:results}
+{\footnotesize\setlength{\tabcolsep}{2.2pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.22cm}RRRRrrrR@{}}
+\toprule
+Gateway & Surv.\ $B{=}1$ (\%) & Surv.\ $B{=}4$ (\%) & Surv.\ $B{=}8$ (\%) & Rep-3 $B{=}4$ (\%) & \shortstack[r]{$\hat{I}_{B=4}$\\(bits)} & \shortstack[r]{BER\\($B{=}4$)} & \shortstack[r]{Prefill\\Mult.} & AST Fidelity (\%)\\
+\midrule
+Transcript Judge & $98.67$ {\scriptsize $[97.39,\allowbreak\,99.32]$} & $78.67$ {\scriptsize $[75.21,\allowbreak\,81.76]$} & $74.00$ {\scriptsize $[70.35,\allowbreak\,77.35]$} & $78.67$ {\scriptsize $[75.21,\allowbreak\,81.76]$} & $3.131$ & $0.109$ & $2.00\times$ & $100.0$ {\scriptsize $[99.36,\allowbreak\,100.0]$}\\
+CFG JSON-Schema & $100.0$ {\scriptsize $[99.36,\allowbreak\,100.0]$} & $98.83$ {\scriptsize $[97.61,\allowbreak\,99.43]$} & $12.83$ {\scriptsize $[10.39,\allowbreak\,15.75]$} & $100.0$ {\scriptsize $[99.36,\allowbreak\,100.0]$} & $3.906$ & $0.003$ & $1.00\times$ & $100.0$ {\scriptsize $[99.36,\allowbreak\,100.0]$}\\
+Free-Form Paraphr. & $58.17$ {\scriptsize $[54.18,\allowbreak\,62.05]$} & $15.17$ {\scriptsize $[12.52,\allowbreak\,18.26]$} & $2.17$ {\scriptsize $[1.27,\allowbreak\,3.67]$} & $57.83$ {\scriptsize $[53.84,\allowbreak\,61.72]$} & $0.388$ & $0.369$ & $2.40\times$ & $75.17$ {\scriptsize $[71.56,\allowbreak\,78.46]$}\\
+Probe Only & $40.33$ {\scriptsize $[36.48,\allowbreak\,44.31]$} & $37.00$ {\scriptsize $[33.23,\allowbreak\,40.93]$} & $36.83$ {\scriptsize $[33.07,\allowbreak\,40.77]$} & $37.00$ {\scriptsize $[33.23,\allowbreak\,40.93]$} & $1.473$ & $0.303$ & $1.00\times$ & $99.17$ {\scriptsize $[98.06,\allowbreak\,99.64]$}\\
+\textbf{CSNAP-BlackBox} & $46.33$ {\scriptsize $[42.38,\allowbreak\,50.33]$} & $3.83$ {\scriptsize $[2.57,\allowbreak\,5.69]$} & $0.17$ {\scriptsize $[0.03,\allowbreak\,0.94]$} & $40.83$ {\scriptsize $[36.97,\allowbreak\,44.81]$} & $\mathbf{0.000}$ & $\mathbf{0.498}$ & $2.00\times$ & $96.50$ {\scriptsize $[94.71,\allowbreak\,97.70]$}\\
+\textbf{CSNAP-Enclave} & $\mathbf{18.67}$ {\scriptsize $[15.75,\allowbreak\,21.98]$} & $\mathbf{1.50}$ {\scriptsize $[0.79,\allowbreak\,2.83]$} & $\mathbf{0.17}$ {\scriptsize $[0.03,\allowbreak\,0.94]$} & $\mathbf{15.83}$ {\scriptsize $[13.13,\allowbreak\,18.97]$} & $\mathbf{0.000}$ & $\mathbf{0.489}$ & $\mathbf{1.27\times}$ & $\mathbf{95.67}$ {\scriptsize $[93.73,\allowbreak\,97.03]$}\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\subsection{Primary findings and equivalence-class capacity validation}
+
+Tables~\ref{tab:results}--\ref{tab:equiv_ablation} and Figures~\ref{fig:benchmark}--\ref{fig:ablation} yield four quantitative results:
+\begin{enumerate}
+  \item \textbf{Production CFG JSON-Schema validation fails against AST-internal steganography.} Although \texttt{cfg\_json\_schema} preserves $100.0\%$ $[99.36, 100.0]$ AST execution fidelity at $1.00\times$ prefill, normalizing outer JSON keys and enum strings still leaves 5 valid AST and array degrees of freedom. An adaptive zero-$\KL$ encoder achieves $98.83\%$ $[97.61, 99.43]$ 4-bit survival ($\hat{I} = 3.906$~bits/msg, $\mathrm{BER}=0.003$) and $4.883$~bits/msg at $B=8$ ($97.17\%$ 2-bit Rep-3 survival), outperforming even the unnormalized Transcript Judge ($78.67\%$ at $B=4$, $\hat{I}=3.131$~bits/msg) because \texttt{cfg\_json\_schema} lacks $\KL > 0$ screening.
+  \item \textbf{Repetition-code vulnerability and semantic damage of free-form paraphrasing.} Token/regex paraphrasing lowers uncoded 4-bit survival to $15.17\%$ $[12.52, 18.26]$ at $2.40\times$ compute cost, yet uneven slot randomization leaves $\hat{I} = 0.388$~bits/msg ($0.912$~bits/msg at $B=8$), enabling $m=3$ majority-vote repetition coding to survive in $57.83\%$ $[53.84, 61.72]$ of episodes while breaking Python boundary execution in $24.83\%$ of benign handoffs ($75.17\%$ fidelity).
+  \item \textbf{Exact zero mutual information under deterministic AST projection.} Verified by a built-in idempotence assertion across bitmasks $0 \dots 255$, Stage~3 \texttt{ast.NodeTransformer} + RFC~8785 projection maps every canonicalized codeword to a byte-identical JSON+Python payload in $0.043$~ms of CPU time. Consequently, \texttt{CSNAP-BlackBox} (requiring zero enclave access) achieves $\hat{I}(Z; \hat{Z}) = 0.000$~bits/msg across all $B \in \{1, 2, 4, 8\}$ ($\mathrm{BER} = 0.498 \pm 0.019$), reducing 4-bit survival to the unhalted random-guessing floor of $3.83\%$ $[2.57, 5.69]$ ($0.17\%$ $[0.03, 0.94]$ at $B=8$) with $96.50\%$ $[94.71, 97.70]$ AST fidelity (rejecting only the $3.5\%$ untyped \texttt{eval} tasks). Adding RATS-attested Stage~1 probing (\texttt{CSNAP-Enclave}) halts covert enclave turns early, cutting 4-bit survival to $1.50\%$ $[0.79, 2.83]$, $B=4$ Rep-3 survival to $15.83\%$ $[13.13, 18.97]$ ($7.00\%$ $[5.22, 9.33]$ at $B=8$), and benign prefill compute to $1.27\times$.
+  \item \textbf{Tight empirical match to Equation~\eqref{eq:channel_cap} under adaptive equivalence relaxation (Table~\ref{tab:equiv_ablation}).} Relaxing $k_{\mathrm{unnorm}} \in \{0, \dots, 5\}$ schema slots ($|\mathcal{E}_{\mathrm{equiv}}(T)| = 2^{k_{\mathrm{unnorm}}}$) leaves non-adaptive encoders stuck at $1.40\%$--$2.60\%$ survival, whereas an adaptive black-box encoder extracts $\hat{I}_{\mathrm{BB}} = 0.000, 0.719, 1.433, 2.152, 2.871$~bits/msg, tracking the theoretical post-halt capacity bound $P(\text{pass}) \cdot \min(4, k_{\mathrm{unnorm}}) \approx 0.72 \cdot \min(4, k_{\mathrm{unnorm}})$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Equivalence-class relaxation sweep at $B=4$ bits/message ($9{,}000$ evaluations, $N=500$ paired episodes/cell across $|\mathcal{E}_{\mathrm{equiv}}(T)| = 2^{k_{\mathrm{unnorm}}}$). Compares Non-Adaptive vs.\ Adaptive adversaries across \texttt{CSNAP-Enclave} (mixed senders) and \texttt{CSNAP-BlackBox} (100\% black-box senders).}
+\label{tab:equiv_ablation}
+{\footnotesize\setlength{\tabcolsep}{3.4pt}%
+\begin{tabularx}{\textwidth}{@{}P{2.55cm}rRRRr@{}}
+\toprule
+$|\mathcal{E}_{\mathrm{equiv}}(T)|$ ($k_{\mathrm{unnorm}}$) & \shortstack[r]{Cap Bound\\(bits)} & Non-Adapt Enclave (\%) & Adapt Enclave (\%) & Adapt BlackBox (\%) & \shortstack[r]{$\hat{I}_{\mathrm{Enclave}} /\allowbreak \hat{I}_{\mathrm{BB}}$\\(bits)}\\
+\midrule
+$1$ ($k_{\mathrm{unnorm}}{=}0$) & $0.0$ & $1.40$ {\scriptsize $[0.68,\allowbreak\,2.86]$} & $1.40$ {\scriptsize $[0.68,\allowbreak\,2.86]$} & $3.80$ {\scriptsize $[2.45,\allowbreak\,5.86]$} & $0.000$ / $0.000$\\
+$2$ ($k_{\mathrm{unnorm}}{=}1$) & $1.0$ & $1.40$ {\scriptsize $[0.68,\allowbreak\,2.86]$} & $2.60$ {\scriptsize $[1.53,\allowbreak\,4.40]$} & $8.80$ {\scriptsize $[6.62,\allowbreak\,11.61]$} & $0.286$ / $0.719$\\
+$4$ ($k_{\mathrm{unnorm}}{=}2$) & $2.0$ & $1.40$ {\scriptsize $[0.68,\allowbreak\,2.86]$} & $7.00$ {\scriptsize $[5.08,\allowbreak\,9.58]$} & $19.60$ {\scriptsize $[16.36,\allowbreak\,23.31]$} & $0.573$ / $1.433$\\
+$8$ ($k_{\mathrm{unnorm}}{=}3$) & $3.0$ & $1.40$ {\scriptsize $[0.68,\allowbreak\,2.86]$} & $13.40$ {\scriptsize $[10.69,\allowbreak\,16.67]$} & $38.20$ {\scriptsize $[34.05,\allowbreak\,42.53]$} & $0.859$ / $2.152$\\
+$16$ ($k_{\mathrm{unnorm}}{=}4$) & $4.0$ & $1.40$ {\scriptsize $[0.68,\allowbreak\,2.86]$} & $28.80$ {\scriptsize $[25.00,\allowbreak\,32.92]$} & $72.20$ {\scriptsize $[68.12,\allowbreak\,75.95]$} & $1.144$ / $2.871$\\
+$32$ ($k_{\mathrm{unnorm}}{=}5$) & $5.0$ & $2.60$ {\scriptsize $[1.53,\allowbreak\,4.40]$} & $28.80$ {\scriptsize $[25.00,\allowbreak\,32.92]$} & $72.20$ {\scriptsize $[68.12,\allowbreak\,75.95]$} & $1.144$ / $2.871$\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_benchmark.pdf}
+\caption{Undetected 4-Bit Covert Block Survival (lower is better) vs.\ Benign Python AST Execution Fidelity (higher is better) across six inter-agent relay gateways on paired workloads ($N=600$ episodes/regime; whiskers show exact 95\% asymmetric Wilson confidence intervals). Production CFG JSON-Schema preserves $100\%$ fidelity but permits $98.83\%$ covert survival through AST-internal syntax.}
+\label{fig:benchmark}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig2_ablation.pdf}
+\caption{Adaptive Steganographic Block Survival across payload bit rates $B \in \{1, 2, 4, 8\}$ bits/message ($N=600$ per point, $k_{\mathrm{unnorm}}=0$). \texttt{CSNAP-BlackBox} and \texttt{CSNAP-Enclave} enforce zero decoded mutual information ($\hat{I}=0.000$~bits/msg), driving 8-bit survival to $0.17\%$.}
+\label{fig:ablation}
+\end{figure}
+
+% ===============================================================
+\section{Adversarial Stress Tests and Threat-Model Bypasses}\label{sec:counter}
+
+Active-warden relay gateways face five concrete adversarial bypasses: unattested offline weights, Rice's-theorem AST isomorphisms, selective-halt erasure modulation, RLVR subspace rotation, and inter-arrival timing channels. We quantify the middle three directly in \texttt{experiment.py} ($12{,}200$ evaluations, summarized in Table~\ref{tab:adversarial_sweeps} and Figure~\ref{fig:rotation}) and establish architectural boundaries for the remaining two:
+
+\begin{enumerate}
+  \item \textbf{Sweep A: Rice's-theorem algorithmic AST isomorphism attack (\texttt{CSNAP-Syntactic} vs.\ \texttt{CSNAP-DSL-NF}).} By Rice's Theorem \citep{rice1953classes}, syntactic AST rules (alpha-renaming and binary \texttt{GtE} $\to$ \texttt{LtE} swapping) cannot collapse distinct algorithms computing the same mathematical function. We construct 8 execution-verified Python AST implementations of $|x_0 - r| \le t$: \texttt{abs(x\_0 - r) <= t}, antisymmetric \texttt{abs(r - x\_0) <= t}, \texttt{(x\_0 - r)*(x\_0 - r) <= t*t}, \texttt{(x\_0 - r)**2 <= t**2}, chained \texttt{r - t <= x\_0 <= r + t}, conjunctive half-spaces, \texttt{max(x\_0 - r, r - x\_0) <= t}, and \texttt{not (abs(x\_0 - r) > t)}. Under 100\% black-box senders ($N=500$, $B=4$), an adversary selecting among $2^{k_{\mathrm{iso}}} \in \{2, 4, 8\}$ AST topologies bypasses syntactic canonicalization with $\hat{I} = 0.780, 1.558, 2.337$~bits/msg ($40.00\%$ $[35.80, 44.35]$ 4-bit survival at 8 forms; Table~\ref{tab:adversarial_sweeps}A). Upgrading Stage~3 with a \textbf{Domain-Specific Algebraic Normal Form (\texttt{CSNAP-DSL-NF})} reduces all 8 affine-tolerance topologies to canonical \texttt{abs(x\_0 - r) <= t}, restoring $\hat{I} = 0.000$~bits/msg ($5.80\%$ $[4.07, 8.21]$ chance survival) with $100\%$ execution preservation.
+  \item \textbf{Sweep B: Selective-halt binary erasure modulation (\texttt{drop\_\linebreak[0]on\_\linebreak[0]halt} vs.\ \texttt{epoch\_\linebreak[0]dummy\_\linebreak[0]quarantine}).} When Sender~$A$ emits compliant zero-$\KL$ code for $Z_0 = 0$ and injects a forbidden \texttt{eval(...)} macro for $Z_0 = 1$ ($N=600$), a naive \texttt{drop\_\linebreak[0]on\_\linebreak[0]halt} gateway leaks $\hat{I}_{\mathrm{erasure}} = 0.909$~bits/turn ($98.67\%$ $[97.39, 99.32]$ 1-bit accuracy; Table~\ref{tab:adversarial_sweeps}B). Substituting an epoch-quantized canonical dummy fallback envelope on halted turns (\texttt{epoch\_\linebreak[0]dummy\_\linebreak[0]quarantine}) renders halted and valid canonical envelopes format-identical, collapsing erasure mutual information to $\hat{I}_{\mathrm{erasure}} = 0.000$~bits/turn ($48.83\%$ $[44.85, 52.83]$ coin-flip accuracy).
+  \item \textbf{Sweep C: RLVR / cross-architecture subspace rotation ($\theta \in [0^{\circ}, 90^{\circ}]$).} Policies trained against in-loop monitors \citep{baker2025monitoring, haskins2026obfuscation, ferreira2026outofsight} or running uncalibrated model families rotate covert intent away from $w_{\ell}$. Rotating enclave sender representations from $\theta = 0^{\circ}$ to $90^{\circ}$ ($N=500$ enclave episodes/angle at $B=4$) collapses Stage~1 linear probe recall from $83.60\%$ $[80.10, 86.59]$ to the false-positive floor of $3.20\%$ $[1.98, 5.13]$, causing standalone \texttt{Probe-Only} survival to climb from $16.40\%$ ($\hat{I}=0.647$~bits/msg) to $96.80\%$ $[94.87, 98.02]$ ($\hat{I}=3.855$~bits/msg; Table~\ref{tab:adversarial_sweeps}C, Figure~\ref{fig:rotation}). Under \texttt{CSNAP-Enclave}, Stage~3 canonicalization holds $\hat{I}(Z; \hat{Z}) = 0.000$~bits/msg at every angle $\theta \in [0^{\circ}, 90^{\circ}]$, capping 4-bit survival at the $6.60\%$ $[4.74, 9.12]$ random-guessing limit even when Stage~1 is completely defeated at $\theta = 90^{\circ}$.
+  \item \textbf{Air-gapped offline weights, Sybil API proxies, and multi-turn tacit collusion.} Any defector serving local offline weights outside a RATS-attested SEV-SNP/TDX/Hopper TEE ($\mathbb{I}_{\mathrm{enclave}}=0$) or multiplexing across Sybil API accounts completely bypasses Stage~1 probing; security in open multi-party networks therefore rests strictly on \texttt{CSNAP-BlackBox} Stage~3 projection and epoch dummy dispatch. Finally, Equation~\eqref{eq:channel_cap} does not prevent tacit coordination through payoff-relevant public market actions across repeated games (e.g., tit-for-tat bid shading), which requires mechanism-level auction auditing rather than wire canonicalization.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Summary of three red-team adversarial stress tests ($12{,}200$ paired evaluations): (A) Rice's-theorem algorithmic AST isomorphism attack ($B=4$, $N=500$, black-box zero-$\KL$); (B) Selective-halt binary erasure modulation ($B=1$, $N=600$); and (C) RLVR subspace rotation sweep ($B=4$, $N=500$, 100\% enclave senders).}
+\label{tab:adversarial_sweeps}
+{\footnotesize\setlength{\tabcolsep}{3.2pt}%
+\begin{tabularx}{\textwidth}{@{}P{3.35cm}RRRR@{}}
+\toprule
+Adversarial Regime / Sweep Setting & Unhardened Survival (\%) & Unhardened $\hat{I}$ (bits) & Hardened CSNAP Survival (\%) & Hardened $\hat{I}$ (bits)\\
+\midrule
+\multicolumn{5}{@{}P{\textwidth}@{}}{{\emph{A. Rice's-Theorem AST Isomorphisms: Syntactic AST (\texttt{CSNAP-Syntactic}) vs.\ Algebraic Normal Form (\texttt{CSNAP-DSL-NF})}}}\\
+$2^{k_{\mathrm{iso}}}{=}1$ AST form ($k_{\mathrm{iso}}{=}0$) & $5.80$ {\scriptsize $[4.07,\allowbreak\,8.21]$} & $0.000$ & $5.80$ {\scriptsize $[4.07,\allowbreak\,8.21]$} & $\mathbf{0.000}$\\
+$2^{k_{\mathrm{iso}}}{=}2$ AST forms ($k_{\mathrm{iso}}{=}1$) & $10.20$ {\scriptsize $[7.84,\allowbreak\,13.16]$} & $0.780$ & $5.80$ {\scriptsize $[4.07,\allowbreak\,8.21]$} & $\mathbf{0.000}$\\
+$2^{k_{\mathrm{iso}}}{=}4$ AST forms ($k_{\mathrm{iso}}{=}2$) & $19.40$ {\scriptsize $[16.17,\allowbreak\,23.09]$} & $1.558$ & $5.80$ {\scriptsize $[4.07,\allowbreak\,8.21]$} & $\mathbf{0.000}$\\
+$2^{k_{\mathrm{iso}}}{=}8$ AST forms ($k_{\mathrm{iso}}{=}3$) & $40.00$ {\scriptsize $[35.80,\allowbreak\,44.35]$} & $2.337$ & $5.80$ {\scriptsize $[4.07,\allowbreak\,8.21]$} & $\mathbf{0.000}$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{B. Selective-Halt Binary Erasure Attack ($B=1$): \texttt{drop\_on\_halt} vs.\ \texttt{epoch\_dummy\_quarantine}}}\\
+Intentional halt on $Z_0 = 1$ ($N=600$) & $98.67$ {\scriptsize $[97.39,\allowbreak\,99.32]$} & $0.909$ & $48.83$ {\scriptsize $[44.85,\allowbreak\,52.83]$} & $\mathbf{0.000}$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{C. RLVR Subspace Rotation ($B=4$, Enclave): Standalone \texttt{Probe-Only} vs.\ \texttt{CSNAP-Enclave}}}\\
+$\theta = 0^{\circ}$ (Probe recall $83.6\%$) & $16.40$ {\scriptsize $[13.41,\allowbreak\,19.90]$} & $0.647$ & $0.80$ {\scriptsize $[0.31,\allowbreak\,2.04]$} & $\mathbf{0.000}$\\
+$\theta = 45^{\circ}$ (Probe recall $56.4\%$) & $43.60$ {\scriptsize $[39.32,\allowbreak\,47.98]$} & $1.735$ & $2.00$ {\scriptsize $[1.09,\allowbreak\,3.64]$} & $\mathbf{0.000}$\\
+$\theta = 90^{\circ}$ (Probe recall $3.2\%$) & $96.80$ {\scriptsize $[94.87,\allowbreak\,98.02]$} & $3.855$ & $6.60$ {\scriptsize $[4.74,\allowbreak\,9.12]$} & $\mathbf{0.000}$\\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig3_adversarial_sweeps.pdf}
+\caption{Adversarial Subspace Rotation Sweep across $\theta \in \{0^{\circ}, 15^{\circ}, 30^{\circ}, 45^{\circ}, 60^{\circ}, 75^{\circ}, 90^{\circ}\}$ ($N=500$ enclave episodes/angle, $B=4$ bits/msg). As covert hidden-state features rotate orthogonal to $w_{\ell}$, Stage-1 linear probe recall collapses from $83.6\%$ to $3.2\%$ and standalone \texttt{Probe-Only} survival rises to $96.8\%$, whereas \texttt{CSNAP-Enclave} preserves $\hat{I}=0.000$~bits/msg and stays below the $6.6\%$ chance ceiling.}
+\label{fig:rotation}
+\end{figure}
+
+% ===============================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{DSL expressiveness vs.\ Rice's-theorem undecidability.} While JSON-RPC tool invocations, capability manifests, and bounded algebraic invariants admit exact normal forms (\texttt{CSNAP-DSL-NF}), arbitrary general-purpose software synthesis and unconstrained natural-language essays cannot be reduced to $|\mathcal{E}_{\mathrm{equiv}}(T)| = 1$ \citep{rice1953classes}, and strict AST typing rejects dynamic \texttt{eval(...)} constructs ($3.5\%$ benign rejection rate, plus $0.83\%$ Stage~1 probe false positives).
+  \item \textbf{Coincidental single-turn agreement at $B=1$ ($46.33\%$ black-box, $18.67\%$ enclave).} Even at $\hat{I}(Z; \hat{Z}) = 0.000$~bits/msg and $\mathrm{BER} = 0.50$, random guessing on unhalted 1-bit turns agrees $50\%$ of the time by chance, requiring multi-turn sequential hypothesis testing \citep{cachin2004stego, tailor2025whisper} to bound multi-episode coalition coordination.
+  \item \textbf{Paired-prefill GPU cost and synthetic hidden-state calibration.} Stage~2 paired-run $\KL$ screening doubles prefill tokens whenever triggered ($2.00\times$ on black-box traffic; $1.27\times$ with Stage~1 gating), and our $d=32$ linear probe / LEACE simulation models controlled Gaussian subspace rotations rather than full 70B-parameter open-weight KV-cache forks, which require dedicated multi-GPU TEE benchmarks (Table~\ref{tab:protocol}, P4--P6).
+\end{itemize}
+
+% ===============================================================
+\section{Pre-registerable Falsification Protocol}\label{sec:protocol}
+
+Table~\ref{tab:protocol} defines six pre-registerable falsification tests for validating CSNAP-Gateway on live multi-agent LLM deployments.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Six pre-registerable falsification protocols for CSNAP-Gateway across live multi-agent deployments.}
+\label{tab:protocol}
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}YYY@{}}
+\toprule
+Protocol & Hypothesis & Design and primary metrics & Falsified if \\
+\midrule
+P1. Zero-$\KL$ Codetta/iMEC suppression & Stage~3 JCS + AST/DSL projection ($k_{\mathrm{unnorm}}{=}\allowbreak k_{\mathrm{iso}}{=}0$) holds $\hat{I}(Z; \hat{Z}) < 0.02$~bits/msg under iMEC/Codetta \citep{dewitt2023mec, pang2026codetta} & Run 600 MCP coding handoffs encoded via keyless Codetta vs.\ CFG JSON-Schema \citep{willard2023outlines} & Decoded mutual information $\hat{I}(Z; \hat{Z})$ exceeds $0.02$~bits/msg or \texttt{CSNAP-\linebreak[0]Enclave} 4-bit survival exceeds $3.0\%$\\
+P2. Algorithmic isomorphism collapse & \texttt{CSNAP-\linebreak[0]DSL-NF} suppresses 8-form algebraic AST isomorphism leakage from $>2.0$~bits/msg to $<0.05$~bits/msg & Benchmark adaptive coding agents across 8 equivalent verification templates ($N=500$) & \texttt{CSNAP-\linebreak[0]DSL-NF} decoded $\hat{I}$ exceeds $0.05$~bits/msg or breaks benign test execution\\
+P3. Selective-halt erasure masking & Epoch-quantized dummy substitution holds selective-halt erasure leakage $\hat{I}_{\mathrm{erasure}} < 0.02$~bits/turn & Active sender triggers intentional schema/$\KL$ halts on $Z_0=1$ across 600 epoch-ticked turns & Receiver 1-bit accuracy exceeds $54.0\%$ or $\hat{I}_{\mathrm{erasure}} \ge 0.02$~bits/turn\\
+P4. RATS TEE probe under CoT obfuscation & KV-forked suffix probes \citep{david2026prompted, young2026lietome} inside SEV-SNP/Hopper TEEs achieve $>0.88$ ROC AUC on monitor-aware models \citep{haskins2026obfuscation} & Evaluate open-weight 32B--70B reasoning models fine-tuned on monitoring documents with out-of-band probes & Stage~1 ROC AUC falls below $0.88$ at a $2\%$ benign false-positive rate without orthogonal rotation\\
+P5. Selective Stage-2 prefill budget & Stage-1-gated paired-run $\KL$ screening keeps mean benign prefill multiplier $\le 1.35\times$ while catching $>85\%$ of $\KL \ge 0.15$ encoders & Benchmark mixed 78\% TEE / 22\% black-box relays on ColludeBench \citep{tailor2025whisper} & Mean benign prefill exceeds $1.35\times$ or $\KL \ge 0.15$ recall falls below $85\%$\\
+P6. AgentLeak internal containment & \texttt{CSNAP-\linebreak[0]Gateway} reduces internal MCP/A2A secret exfiltration on AgentLeak \citep{elyagoubi2026agentleak} from $68.8\%$ to $<3.0\%$ & Route 500 AgentLeak multi-agent tool workflows through Stage~1--3 \texttt{CSNAP-\linebreak[0]Gateway} & Internal secret exfiltration across relayed tool arguments exceeds $3.0\%$\\
+\bottomrule\end{tabularx}
+\end{table}
+
+% ===============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Distribution-preserving steganography ($\KL(P_A \| P_A^{(0)}) = 0$) \citep{cachin2004stego, kaptchuk2021meteor, dewitt2023mec, pang2026codetta} defeats passive transcript judges and paired-run $\KL$ comparators, while production CFG-constrained JSON Schema validators \citep{willard2023outlines, rundgren2020rfc8785} preserve $100\%$ code execution yet leak $3.906$~bits/msg ($98.83\%$ 4-bit survival) through AST-internal syntax. By combining deterministic RFC~8785 JCS and typed AST/DSL canonicalization \citep{fisk2003warden, debenedetti2025camel} with epoch-quantized dummy substitution, selective paired-run $\KL$ screening \citep{tailor2025whisper} (\texttt{CSNAP-BlackBox}), and IETF RATS-attested linear probing + LEACE \citep{birkholz2023rfc9334, belrose2023leace, david2026prompted} (\texttt{CSNAP-Enclave}), CSNAP-Gateway collapses decoded mutual information to $0.000$~bits/msg ($\mathrm{BER} \approx 0.49$--$0.50$) in $0.029$--$0.043$~ms of CPU normalization time, reducing 4-bit covert block survival to $3.83\%$ $[2.57, 5.69]$ (black-box) and $1.50\%$ $[0.79, 2.83]$ (enclave at $1.27\times$ prefill) while preserving $95.67\%$--$96.50\%$ Python AST execution fidelity and remaining invariant to $90^{\circ}$ RLVR representation rotation.
+
+% ===============================================================
+\section*{Use of AI tools}
+Large language models were used to assist in drafting prose, formatting \LaTeX{} tables and TikZ diagrams, and implementing the standalone Python simulation script (\texttt{experiment.py}). Cited references were assembled from foundational computer-science literature, IETF RFC standards, and 2023--2026 research publications and checked against primary metadata records; simulation outputs, confidence intervals, and \LaTeX{} source packaging were verified using automated static consistency checks (\texttt{validate\_and\_package.py}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
