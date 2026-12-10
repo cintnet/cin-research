@@ -1,0 +1,277 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+
+\bibitem[Achiam et~al.(2017)Achiam, Held, Tamar, and Abbeel]{achiam2017cpo}
+Joshua Achiam, David Held, Aviv Tamar, and Pieter Abbeel.
+\newblock Constrained policy optimization ({CPO}).
+\newblock International Conference on Machine Learning (ICML), pages 22--31,
+  2017.
+\newblock URL \url{https://arxiv.org/abs/1705.10528}.
+
+\bibitem[Altman(1999)]{altman1999cmdp}
+Eitan Altman.
+\newblock \emph{Constrained {Markov} Decision Processes}.
+\newblock Chapman and Hall/CRC, 1999.
+\newblock URL \url{https://doi.org/10.1201/9781315140223}.
+
+\bibitem[Amodei et~al.(2016)Amodei, Olah, Steinhardt, Christiano, Schulman, and
+  Man{\'e}]{amodei2016concrete}
+Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, and
+  Dan Man{\'e}.
+\newblock Concrete problems in {AI} safety.
+\newblock arXiv preprint arXiv:1606.06565, 2016.
+\newblock URL \url{https://arxiv.org/abs/1606.06565}.
+
+\bibitem[Ariq and Ahmad(2026)]{ariq2026worldmodels}
+Ahanaf~Hasan Ariq and Hasaan Ahmad.
+\newblock World models need not be right to rank policies right: Relative
+  bounds and audit limits.
+\newblock Advances in Neural Information Processing Systems (NeurIPS) /
+  arXiv:2611.01139, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.01139}.
+
+\bibitem[Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan,
+  Madry, et~al.]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, et~al.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.11926}.
+
+\bibitem[Cao et~al.(2026)Cao, Li, Fu, and Bayen]{cao2026lira}
+Xiaoyang Cao, Jingqi Li, Zhe Fu, and Alexandre~M. Bayen.
+\newblock Who bears the burden? learning responsibility for shared constraints
+  in {Multi-Agent} reinforcement learning ({LiRA}).
+\newblock arXiv preprint arXiv:2610.07491, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.07491}.
+
+\bibitem[Costa et~al.(2025)Costa, K{\"o}pf, Kolluri, Paverd, Russinovich,
+  Salem, Tople, Wutschitz, and Zanella-B{\'e}guelin]{costa2025fides}
+Manuel Costa, Boris K{\"o}pf, Aashish Kolluri, Andrew Paverd, Mark Russinovich,
+  Ahmed Salem, Shruti Tople, Lukas Wutschitz, and Santiago
+  Zanella-B{\'e}guelin.
+\newblock Securing {AI} agents with {Information-Flow} control ({FIDES}).
+\newblock arXiv preprint arXiv:2505.23643, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.23643}.
+
+\bibitem[Dai et~al.(2024)Dai, Pan, Sun, Ji, Xu, Liu, Wang, and
+  Yang]{dai2024saferlhf}
+Josef Dai, Xuehai Pan, Ruiyang Sun, Jiaming Ji, Xinbo Xu, Mickel Liu, Yizhou
+  Wang, and Yaodong Yang.
+\newblock Safe {RLHF}: Safe reinforcement learning from human feedback.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2310.12773}.
+
+\bibitem[Debenedetti et~al.(2025)Debenedetti, Shumailov, Fan, Hayes, Carlini,
+  Fabian, Kern, Shi, Terzis, and Tram{\`e}r]{debenedetti2025camel}
+Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini,
+  Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian
+  Tram{\`e}r.
+\newblock Defeating prompt injections by design ({CaMeL}).
+\newblock arXiv preprint arXiv:2503.18813, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.18813}.
+
+\bibitem[Denison et~al.(2024)Denison, MacDiarmid, Barez, Duvenaud, Kravec,
+  Marks, Schiefer, Soklaski, Tamkin, Kaplan, Shlegeris, Bowman, Perez, and
+  Hubinger]{denison2024subterfuge}
+Carson Denison, Monte MacDiarmid, Fazl Barez, David Duvenaud, Shauna Kravec,
+  Samuel Marks, Nicholas Schiefer, Ryan Soklaski, Alex Tamkin, Jared Kaplan,
+  Buck Shlegeris, Samuel~R. Bowman, Ethan Perez, and Evan Hubinger.
+\newblock Sycophancy to subterfuge: Investigating {Reward-Tampering} in large
+  language models.
+\newblock arXiv preprint arXiv:2406.10162, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.10162}.
+
+\bibitem[Goodhart(1984)]{goodhart1984monetary}
+Charles A.~E. Goodhart.
+\newblock Problems of monetary management: The {UK} experience.
+\newblock In \emph{Monetary Theory and Practice: The {UK} Experience}, pages
+  91--121. Palgrave Macmillan, 1984.
+\newblock URL \url{https://doi.org/10.1007/978-1-349-17295-5_4}.
+
+\bibitem[Guo et~al.(2025)Guo, Yang, Zhang, Song, Wang, Zhu, Xu, Zhang, Ma, Bi,
+  et~al.]{guo2025deepseekr1}
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang, Qihao Zhu,
+  Runxin Xu, Ruoyu Zhang, Shirong Ma, Xiao Bi, et~al.
+\newblock {DeepSeek-R1}: Incentivizing reasoning capability in {LLMs} via
+  reinforcement learning.
+\newblock arXiv preprint arXiv:2501.12948, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.12948}.
+
+\bibitem[Huang et~al.(2026)Huang, Xu, Ma, Wang, Liu, Xu, Chen, Galley, Lin,
+  Feuerriegel, Poovendran, Sra, Pentland, Zhang, and
+  Chen]{huang2026rewardhacking}
+Yue Huang, Zhangchen Xu, Yuchen Ma, Wenjie Wang, Zheyuan Liu, Ziwei Xu, Pin-Yu
+  Chen, Michel Galley, Zinan Lin, Stefan Feuerriegel, Radha Poovendran, Misha
+  Sra, Alex Pentland, Xiangliang Zhang, and Zichen Chen.
+\newblock Reward hacking challenges oversight of autonomous research agents.
+\newblock arXiv preprint arXiv:2609.28614, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.28614}.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2024swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve {Real-World} {GitHub}
+  issues?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2310.06770}.
+
+\bibitem[Kim et~al.(2026)Kim, Lee, and Yoon]{flatrlvr2026}
+Yeonbum Kim, Hyun~Kyu Lee, and Sung~Whan Yoon.
+\newblock {Flat-RLVR}: {Sharpness-Aware} reinforcement learning with verifiable
+  rewards for reasoning capacity in {LLMs}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.29281}.
+
+\bibitem[Korbak et~al.(2025)Korbak, Balesni, Barnes, Bengio,
+  Benton, Bloom, et~al.]{korbak2025cotmonitorability}
+Tomek Korbak, Mikita Balesni, Elizabeth Barnes, Yoshua Bengio, Joe Benton,
+  Joseph Bloom, et~al.
+\newblock Chain of thought monitorability: A new and fragile opportunity for
+  {AI} safety, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.11473}.
+
+\bibitem[Krakovna et~al.(2018)Krakovna, Orseau, Kumar, Martic, and
+  Legg]{krakovna2018reachability}
+Victoria Krakovna, Laurent Orseau, Ramana Kumar, Miljan Martic, and Shane Legg.
+\newblock Penalizing side effects using stepwise relative reachability.
+\newblock arXiv preprint arXiv:1806.01186, 2018.
+\newblock URL \url{https://arxiv.org/abs/1806.01186}.
+
+\bibitem[Krakovna et~al.(2020)Krakovna, Orseau, Ngo, Martic, and
+  Legg]{krakovna2020futuretasks}
+Victoria Krakovna, Laurent Orseau, Richard Ngo, Miljan Martic, and Shane Legg.
+\newblock Avoiding side effects by considering future tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, pages 19064--19074, 2020.
+\newblock URL \url{https://arxiv.org/abs/2010.07877}.
+
+\bibitem[Leike et~al.(2017)Leike, Martic, Krakovna, Ortega, Everitt, Lefrancq,
+  Orseau, and Legg]{leike2017gridworlds}
+Jan Leike, Miljan Martic, Victoria Krakovna, Pedro~A. Ortega, Tom Everitt,
+  Andrew Lefrancq, Laurent Orseau, and Shane Legg.
+\newblock {AI} safety gridworlds.
+\newblock arXiv preprint arXiv:1711.09883, 2017.
+\newblock URL \url{https://arxiv.org/abs/1711.09883}.
+
+\bibitem[Li et~al.(2026)Li, Zhang, Hu, Zhang, Gao, Dai, and
+  Liu]{rlvr2_2026}
+Hao Li, Zhengkun Zhang, Gangqiang Hu, Zhen Zhang, Yude Gao, Dai Dai, and Jing
+  Liu.
+\newblock {RLVR$^{2}$}: Reinforcement learning with verifiable rubric-based
+  ranking, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.23457}.
+
+\bibitem[Rezk et~al.(2025)Rezk, Pan, Foo, Xu, Chen, Gouk, and
+  Hospedales]{rezk2026rewardmodel}
+Fady Rezk, Yuangang Pan, Chuan-Sheng Foo, Xun Xu, Nancy Chen, Henry Gouk, and
+  Timothy Hospedales.
+\newblock The reward model selection crisis in personalized alignment,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2512.23067}.
+
+\bibitem[Sahoo and Shenk(2026)]{sahoo2026bettercall}
+Subramanyam Sahoo and Justin Shenk.
+\newblock Better call reward: Reward hacking as strategic abstention in legal
+  reasoning models.
+\newblock International Conference on Machine Learning (ICML) /
+  arXiv:2610.06439, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.06439}.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo]{shao2024deepseekmath}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei
+  Zhang, Mingchuan Zhang, Y.~K. Li, Y.~Wu, and Daya Guo.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock arXiv preprint arXiv:2402.03300, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.03300}.
+
+\bibitem[Shi et~al.(2025)Shi, He, Wang, Wu, Li, Guo, and Song]{shi2025progent}
+Tianneng Shi, Jingxuan He, Zhun Wang, Linyu Wu, Hongwei Li, Wenbo Guo, and Dawn
+  Song.
+\newblock Progent: Securing {AI} agents with privilege control.
+\newblock arXiv preprint arXiv:2504.11703, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.11703}.
+
+\bibitem[Skalse et~al.(2022)Skalse, Howe, Krasheninnikov, and
+  Krueger]{skalse2022rewardhacking}
+Joar Skalse, Nikolaus H.~R. Howe, Dmitrii Krasheninnikov, and David Krueger.
+\newblock Defining and characterizing reward gaming.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~35, pages 9460--9471, 2022.
+\newblock URL \url{https://arxiv.org/abs/2209.13085}.
+
+\bibitem[Stooke et~al.(2020)Stooke, Achiam, and Abbeel]{stooke2020pid}
+Adam Stooke, Joshua Achiam, and Pieter Abbeel.
+\newblock Responsive safety in reinforcement learning by {PID} {Lagrangian}
+  methods.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning (ICML)}, pages 9133--9143, 2020.
+\newblock URL \url{https://arxiv.org/abs/2007.03964}.
+
+\bibitem[Sun et~al.(2026)Sun, Liu, Wang, Lin, Jiang, Wang, Wang,
+  and Chu]{sun2026saver2}
+Yichen Sun, Qirui Liu, Yan Wang, Jianan Lin, Linbo Jiang, Shiyu Wang, Zhibo
+  Wang, and Zhixuan Chu.
+\newblock {SAVeR$^{2}$}: {Reasoning-Based} safety alignment for large reasoning
+  models via verifiable rewards.
+\newblock Advances in Neural Information Processing Systems (NeurIPS) /
+  arXiv:2611.07482, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.07482}.
+
+\bibitem[Turner et~al.(2020)Turner, Hadfield-Menell, and
+  Tadepalli]{turner2020aup}
+Alexander~Matt Turner, Dylan Hadfield-Menell, and Prasad Tadepalli.
+\newblock Conservative agency via attainable utility preservation ({AUP}).
+\newblock AAAI/ACM Conference on AI, Ethics, and Society (AIES), pages
+  385--391, 2020.
+\newblock URL \url{https://arxiv.org/abs/1902.09725}.
+
+\bibitem[Turner et~al.(2021)Turner, Smith, Shah, Critch, and
+  Tadepalli]{turner2021power}
+Alexander~Matt Turner, Logan Smith, Rohin Shah, Andrew Critch, and Prasad
+  Tadepalli.
+\newblock Optimal policies tend to seek power.
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2021.
+\newblock URL \url{https://arxiv.org/abs/1912.01683}.
+
+\bibitem[Tyagi et~al.(2026)Tyagi, Guo, Rezaei, George, Mahmoud,
+  Lee, et~al.]{pow3r2026}
+Utkarsh Tyagi, Xingang Guo, MohammadHossein Rezaei, Daniel George, Anas
+  Mahmoud, Jackson Lee, et~al.
+\newblock Not every rubric teaches equally: {Policy-Aware} rubric rewards for
+  {RLVR}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.20164}.
+
+\bibitem[Wu et~al.(2025)Wu, Roesner, Kohno, Zhang, and Iqbal]{wu2025isolategpt}
+Yuhao Wu, Franziska Roesner, Tadayoshi Kohno, Ning Zhang, and Umar Iqbal.
+\newblock {IsolateGPT}: An execution isolation architecture for {LLM}-based
+  agentic systems.
+\newblock Network and Distributed System Security Symposium (NDSS), 2025.
+\newblock URL \url{https://arxiv.org/abs/2403.04960}.
+
+\bibitem[Yu et~al.(2020)Yu, Kumar, Gupta, Levine, Hausman, and
+  Finn]{yu2020pcgrad}
+Tianhe Yu, Saurabh Kumar, Abhishek Gupta, Sergey Levine, Karol Hausman, and
+  Chelsea Finn.
+\newblock Gradient surgery for {Multi-Task} learning ({PCGrad}).
+\newblock Advances in Neural Information Processing Systems (NeurIPS), pages
+  5824--5836, 2020.
+\newblock URL \url{https://arxiv.org/abs/2001.06782}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Peng, Jiang, and
+  Zhang]{zhang2026actgov}
+Kaiyuan Zhang, Yuke Peng, Ke~Jiang, and Yinqian Zhang.
+\newblock {ActGov}: Governing {LLM} agent actions via {Policy-Constrained}
+  validation.
+\newblock arXiv preprint arXiv:2609.24446, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.24446}.
+\end{thebibliography}
