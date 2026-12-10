@@ -1,0 +1,298 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+
+\bibitem[Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan,
+  Madry, et~al.]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, et~al.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.11926}.
+
+\bibitem[Bertalani{\v{c}} and
+  Fortuna(2026)]{bertalanic2026consensus}
+Bla{\v{z}} Bertalani{\v{c}} and Carolina Fortuna.
+\newblock The cost of consensus: Isolated {Self-Correction} prevails over
+  unguided homogeneous {Multi-Agent} debate.
+\newblock arXiv preprint arXiv:2605.00914, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.00914}.
+
+\bibitem[Blum(1983)]{blum1983coin}
+Manuel Blum.
+\newblock Coin flipping by telephone: A protocol for solving impossible
+  problems.
+\newblock \emph{{ACM} {SIGACT} News}, 15\penalty0 (1):\penalty0 23--27, 1983.
+\newblock \doi{10.1145/1008908.1008911}.
+
+\bibitem[Cantelli(1929)]{cantelli1929confini}
+Francesco~Paolo Cantelli.
+\newblock Sui confini della probabilit{\`a}.
+\newblock In \emph{Atti del Congresso Internazionale dei Matematici (Bologna,
+  1928)}, volume~6, pages 47--60, 1929.
+
+\bibitem[Demarta and McNeil(2005)]{demarta2005tcopula}
+Stefano Demarta and Alexander~J. McNeil.
+\newblock The {$t$} copula and related copulas.
+\newblock \emph{International Statistical Review}, 73\penalty0 (1):\penalty0
+  111--129, 2005.
+\newblock \doi{10.1111/j.1751-5823.2005.tb00254.x}.
+
+\bibitem[Denison et~al.(2024)Denison, MacDiarmid, Barez, Duvenaud, Kravec,
+  Marks, Schiefer, Soklaski, Tamkin, Kaplan, Shlegeris, Bowman, Perez, and
+  Hubinger]{denison2024subterfuge}
+Carson Denison, Monte MacDiarmid, Fazl Barez, David Duvenaud, Shauna Kravec,
+  Samuel Marks, Nicholas Schiefer, Ryan Soklaski, Alex Tamkin, Jared Kaplan,
+  Buck Shlegeris, Samuel~R. Bowman, Ethan Perez, and Evan Hubinger.
+\newblock Sycophancy to subterfuge: Investigating {Reward-Tampering} in large
+  language models.
+\newblock arXiv preprint arXiv:2406.10162, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.10162}.
+
+\bibitem[Eleftheriou et~al.(2026)Eleftheriou, Pallis, and
+  Constantinides]{eleftheriou2026confidence}
+Elena Eleftheriou, George Pallis, and Marios Constantinides.
+\newblock Confidence without competence in {AI}-assisted knowledge work.
+\newblock In \emph{Proceedings of CHIWORK '26}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.09444}.
+
+\bibitem[Embrechts et~al.(2002)Embrechts, McNeil, and
+  Straumann]{embrechts2002correlation}
+Paul Embrechts, Alexander~J. McNeil, and Daniel Straumann.
+\newblock Correlation and dependence in risk management: Properties and
+  pitfalls.
+\newblock In \emph{Risk Management: Value at Risk and Beyond}, pages 176--223.
+  Cambridge University Press, 2002.
+\newblock \doi{10.1017/CBO9780511615337.008}.
+
+\bibitem[Ferreira et~al.(2026)Ferreira, Aziz, and
+  Titov]{ferreira2026outofsight}
+Pedro Ferreira, Wilker Aziz, and Ivan Titov.
+\newblock Does {Out-of-Sight} equal {Out-of-Mind} in {CoT} monitorability?,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2608.04928}.
+
+\bibitem[Goel et~al.(2025)Goel, Str{\"u}ber, Auzina, Chandra, Kumaraguru, Kiela,
+  Prabhu, Bethge, and Geiping]{goel2025correlated}
+Shashwat Goel, Joschka Str{\"u}ber, Ilze~Amanda Auzina, Karuna~K. Chandra,
+  Ponnurangam Kumaraguru, Douwe Kiela, Ameya Prabhu, Matthias Bethge, and Jonas
+  Geiping.
+\newblock Great models think alike and this undermines {AI} oversight.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning (ICML)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.04313}.
+
+\bibitem[Goodhart(1984)]{goodhart1984monetary}
+Charles A.~E. Goodhart.
+\newblock Problems of monetary management: The {UK} experience.
+\newblock In \emph{Monetary Theory and Practice: The {UK} Experience}, pages
+  91--121. Palgrave Macmillan, 1984.
+\newblock URL \url{https://doi.org/10.1007/978-1-349-17295-5_4}.
+
+\bibitem[Greenblatt et~al.(2024)Greenblatt, Shlegeris, Sachan, and
+  Roger]{greenblatt2024aicontrol}
+Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, and Fabien Roger.
+\newblock {AI} control: Improving safety despite intentional subversion.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, pages 16295--16336, 2024.
+\newblock URL \url{https://arxiv.org/abs/2312.06942}.
+
+\bibitem[Hong and Page(2004)]{hong2004diverse}
+Lu~Hong and Scott~E. Page.
+\newblock Groups of diverse problem solvers can outperform groups of
+  {High-Ability} problem solvers.
+\newblock \emph{Proceedings of the National Academy of Sciences ({PNAS})},
+  101\penalty0 (46):\penalty0 16385--16389, 2004.
+\newblock URL \url{https://doi.org/10.1073/pnas.0403723101}.
+
+\bibitem[Huang et~al.(2026)Huang, Xu, Ma, Wang, Liu, Xu, Chen, Galley, Lin,
+  Feuerriegel, Poovendran, Sra, Pentland, Zhang, and
+  Chen]{huang2026rewardhacking}
+Yue Huang, Zhangchen Xu, Yuchen Ma, Wenjie Wang, Zheyuan Liu, Ziwei Xu, Pin-Yu
+  Chen, Michel Galley, Zinan Lin, Stefan Feuerriegel, Radha Poovendran, Misha
+  Sra, Alex Pentland, Xiangliang Zhang, and Zichen Chen.
+\newblock Reward hacking challenges oversight of autonomous research agents.
+\newblock arXiv preprint arXiv:2609.28614, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.28614}.
+
+\bibitem[Irving et~al.(2018)Irving, Christiano, and Amodei]{irving2018debate}
+Geoffrey Irving, Paul Christiano, and Dario Amodei.
+\newblock {AI} safety via debate.
+\newblock arXiv preprint arXiv:1805.00899, 2018.
+\newblock URL \url{https://arxiv.org/abs/1805.00899}.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2024swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve {Real-World} {GitHub}
+  issues?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2310.06770}.
+
+\bibitem[Korbak et~al.(2025)Korbak, Balesni, Barnes, Bengio,
+  Benton, Bloom, et~al.]{korbak2025cotmonitorability}
+Tomek Korbak, Mikita Balesni, Elizabeth Barnes, Yoshua Bengio, Joe Benton,
+  Joseph Bloom, et~al.
+\newblock Chain of thought monitorability: A new and fragile opportunity for
+  {AI} safety, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.11473}.
+
+\bibitem[Kuncheva and Whitaker(2003)]{kuncheva2003diversity}
+Ludmila~I. Kuncheva and Christopher~J. Whitaker.
+\newblock Measures of diversity in classifier ensembles and their relationship
+  with the ensemble accuracy.
+\newblock \emph{Machine Learning}, 51\penalty0 (2):\penalty0 181--207, 2003.
+\newblock \doi{10.1023/A:1022859003006}.
+
+\bibitem[Ladha(1992)]{ladha1992condorcet}
+Krishna~K. Ladha.
+\newblock The {Condorcet} jury theorem, free speech, and correlated votes.
+\newblock \emph{American Journal of Political Science}, 36\penalty0
+  (3):\penalty0 617--634, 1992.
+\newblock \doi{10.2307/2111584}.
+
+\bibitem[Lee et~al.(2025)Lee, Sarkar, Tankelevitch, Drosos, Rintel, Banks, and
+  Wilson]{lee2025critical}
+Hao-Ping Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard
+  Banks, and Nicholas Wilson.
+\newblock The impact of generative {AI} on critical thinking: {Self-Reported}
+  reductions in cognitive effort and confidence effects from a survey of
+  knowledge workers.
+\newblock In \emph{Proceedings of the CHI Conference on Human Factors in
+  Computing Systems}, 2025.
+\newblock \doi{10.1145/3706598.3713778}.
+
+\bibitem[Li et~al.(2026)Li, Zhang, Hu, Zhang, Gao, Dai, and
+  Liu]{rlvr2_2026}
+Hao Li, Zhengkun Zhang, Gangqiang Hu, Zhen Zhang, Yude Gao, Dai Dai, and Jing
+  Liu.
+\newblock {RLVR$^{2}$}: Reinforcement learning with verifiable rubric-based
+  ranking, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.23457}.
+
+\bibitem[Mei and Douglas(2026)]{mei2026autoform}
+Anna Mei and Michael~R. Douglas.
+\newblock Beyond {LLM} judge: Mechanical verification for agentic
+  autoformalization.
+\newblock arXiv preprint arXiv:2610.20573, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.20573}.
+
+\bibitem[Min et~al.(2023)Min, Krishna, Lyu, Lewis, Yih, Koh, Iyyer,
+  Zettlemoyer, and Hajishirzi]{min2023factscore}
+Sewon Min, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wen-tau Yih, Pang~Wei Koh,
+  Mohit Iyyer, Luke Zettlemoyer, and Hannaneh Hajishirzi.
+\newblock {FActScore}: Fine-grained atomic evaluation of factual precision in
+  long form text generation.
+\newblock Conference on Empirical Methods in Natural Language Processing
+  (EMNLP), pages 12076--12100, 2023.
+\newblock URL \url{https://aclanthology.org/2023.emnlp-main.741/}.
+
+\bibitem[Motwani et~al.(2024)Motwani, Baranchuk, Strohmeier, Bolina, Torr,
+  Hammond, and Schroeder~de Witt]{motwani2024secret}
+Sumeet~Ramesh Motwani, Mikhail Baranchuk, Martin Strohmeier, Vijay Bolina,
+  Philip H.~S. Torr, Lewis Hammond, and Christian Schroeder~de Witt.
+\newblock Secret collusion among {AI} agents: {Multi-Agent} deception via
+  steganography.
+\newblock Advances in Neural Information Processing Systems (NeurIPS), 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.07510}.
+
+\bibitem[Panickssery et~al.(2024)Panickssery, Bowman, and
+  Feng]{panickssery2024selfpref}
+Arjun Panickssery, Samuel~R. Bowman, and Shi Feng.
+\newblock {LLM} evaluators recognize and favor their own generations.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~37, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.13076}.
+
+\bibitem[Roger and Greenblatt(2023)]{roger2023preventing}
+Fabien Roger and Ryan Greenblatt.
+\newblock Preventing language models from hiding their reasoning.
+\newblock arXiv preprint arXiv:2310.18512, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.18512}.
+
+\bibitem[Rosu and Wang(2026)]{anthropicauditors2026}
+Paul Rosu and Rowan Wang.
+\newblock Training alignment auditors via reinforcement learning,
+  2026.
+\newblock URL
+  \url{https://alignment.anthropic.com/2026/training-alignment-auditors}.
+\newblock Anthropic Alignment Science blog, 15 October.
+
+\bibitem[Shapira et~al.(2026)Shapira, Benade, and
+  Procaccia]{shapira2026sycophancy}
+Itai Shapira, Gerdus Benade, and Ariel~D. Procaccia.
+\newblock How {RLHF} amplifies sycophancy.
+\newblock arXiv preprint arXiv:2602.01002, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.01002}.
+
+\bibitem[Sharma et~al.(2024)Sharma, Tong, Korbak, Duvenaud, Askell, Bowman,
+  Cheng, Durmus, Hatfield-Dodds, Johnston, Kravec, Maxwell, McCandlish,
+  Ndousse, Rausch, Schiefer, Yan, Zhang, and Perez]{sharma2023sycophancy}
+Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell,
+  Samuel~R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott~R.
+  Johnston, Shauna Kravec, Timothy Maxwell, Sam McCandlish, Kamal Ndousse,
+  Oliver Rausch, Nicholas Schiefer, Da~Yan, Miranda Zhang, and Ethan Perez.
+\newblock Towards understanding sycophancy in language models.
+\newblock International Conference on Learning Representations (ICLR), 2024.
+\newblock URL \url{https://arxiv.org/abs/2310.13548}.
+
+\bibitem[Shi et~al.(2025)Shi, He, Wang, Wu, Li, Guo, and Song]{shi2025progent}
+Tianneng Shi, Jingxuan He, Zhun Wang, Linyu Wu, Hongwei Li, Wenbo Guo, and Dawn
+  Song.
+\newblock Progent: Programmable privilege control for {LLM} agents.
+\newblock arXiv preprint arXiv:2504.11703, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.11703}.
+
+\bibitem[Skalse et~al.(2022)Skalse, Howe, Krasheninnikov, and
+  Krueger]{skalse2022rewardhacking}
+Joar Skalse, Nikolaus H.~R. Howe, Dmitrii Krasheninnikov, and David Krueger.
+\newblock Defining and characterizing reward gaming.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~35, pages 9460--9471, 2022.
+\newblock URL \url{https://arxiv.org/abs/2209.13085}.
+
+\bibitem[Verga et~al.(2024)Verga, Hofst{\"a}tter, Althammer, Su, Piktus,
+  Arkhangorodsky, Xu, White, and Lewis]{verga2024poll}
+Pat Verga, Sebastian Hofst{\"a}tter, Sophia Althammer, Yixuan Su, Aleksandra
+  Piktus, Arkady Arkhangorodsky, Minjie Xu, Naomi White, and Patrick Lewis.
+\newblock Replacing judges with juries: Evaluating {LLM} generations with a
+  panel of diverse models.
+\newblock arXiv preprint arXiv:2404.18796, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.18796}.
+
+\bibitem[Vovk et~al.(2005)Vovk, Gammerman, and Shafer]{vovk2005conformal}
+Vladimir Vovk, Alex Gammerman, and Glenn Shafer.
+\newblock Algorithmic learning in a random world.
+\newblock Springer, 2005.
+\newblock URL \url{https://doi.org/10.1007/b106715}.
+
+\bibitem[Young(2026)]{young2026lietome}
+Richard~J. Young.
+\newblock Lie to me: How faithful is {Chain-of-Thought} reasoning in
+  {Open-Weight} reasoning models?, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.22582}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Peng, Jiang, and
+  Zhang]{zhang2026actgov}
+Kaiyuan Zhang, Yuke Peng, Ke~Jiang, and Yinqian Zhang.
+\newblock {ActGov}: Governing {LLM} agent actions via {Policy-Constrained}
+  validation.
+\newblock arXiv preprint arXiv:2609.24446, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.24446}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{zheng2023mtbench}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM-as-a-Judge} with {MT-Bench} and {Chatbot Arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~36, pages 46595--46623, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.05685}.
+\end{thebibliography}
